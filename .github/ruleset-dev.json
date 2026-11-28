@@ -1,0 +1,34 @@
+{
+  "name": "Dev Branch Protection",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": ["refs/heads/dev"]
+    }
+  },
+  "rules": [
+    {"type": "deletion"},
+    {"type": "non_fast_forward"},
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {"context": "ci/lint-typecheck"},
+          {"context": "ci/unit-integration"},
+          {"context": "ci/contract-tests"},
+          {"context": "ci/e2e-critical"},
+          {"context": "ci/clinical-regression"},
+          {"context": "ci/accessibility"},
+          {"context": "ci/security"},
+          {"context": "ci/docs-validation"},
+          {"context": "ci/pr-size"},
+          {"context": "ci/build-verification"}
+        ]
+      }
+    }
+  ]
+}
