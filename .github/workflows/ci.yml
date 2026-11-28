@@ -390,6 +390,65 @@ jobs:
           retention-days: 7
 
   # ──────────────────────────────────────────────────────────────
+  # Clinical Regression (Golden Prompts)
+  # ──────────────────────────────────────────────────────────────
+  clinical-regression:
+    name: Clinical Regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: lint-typecheck
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: 1.1.38
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Clinical regression tests
+        run: bun test:clinical --run
+
+  # ──────────────────────────────────────────────────────────────
+  # Accessibility (axe-core)
+  # ──────────────────────────────────────────────────────────────
+  accessibility:
+    name: Accessibility (WCAG 2.2 AA)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: lint-typecheck
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: 1.1.38
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build Tauri (debug)
+        run: bunx tauri build --debug
+        env:
+          TAURI_SKIP_UPDATE_CHECK: 'true'
+
+      - name: Axe accessibility tests
+        run: bun test:a11y --run
+
+      - name: Upload axe report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axe-report
+          path: test-results/axe-results.json
+          retention-days: 7
+
+  # ──────────────────────────────────────────────────────────────
   # Release Gate (all checks must pass)
   # ──────────────────────────────────────────────────────────────
   release-gate:
