@@ -411,8 +411,12 @@ jobs:
     steps:
       - name: All checks passed
         run: |
-      - name: Install dependencies
-        run: bun install
+          echo "  - Lint + Typecheck"
+          echo "  - Unit + Integration Tests"
+          echo "  - Contract Tests"
+          echo "  - E2E Critical CUJs"
+          echo "  - Clinical Regression"
+          echo "  - Accessibility"
           echo "  - Security (SAST, Deps, Secrets)"
           echo "  - Documentation Format"
           echo "  - PR Size ≤ 400 lines"
