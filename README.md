@@ -411,6 +411,16 @@ MIT — see [LICENSE](LICENSE). Free forever, independent by choice.
 
 ---
 
+<div align="center">
+
+<a href="https://github.com/Gentleman-Programming/gentle-ai">
+  <img width="220" src="https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/docs/assets/brand/built-with-gentle-ai.png" alt="Built with Gentle-AI" />
+</a>
+
+</div>
+
+---
+
 ## Trademarks
 
 Gentle Health Care, Gentle-AI, Gentle Shell, Gentle Dot, Engram, ODD, RDD are trademarks of Gentleman Programming. See [TRADEMARKS.md](TRADEMARKS.md).
