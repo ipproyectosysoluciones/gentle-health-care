@@ -1,27 +1,26 @@
-# Proceso de Release y Tag (Release Process)
+# Release and Tag Process (Release Process)
 
-**Versión:** 0.1
-**Estado:** Borrador para revisión
-**Documento de referencia:** PRD v0.2 / SAD v0.2 / TDD v0.2 / Development Guidelines v0.2
+**Version:** 0.1
+**Status:** Draft for review
+**Source document:** PRD v0.2 / SAD v0.2 / TDD v0.2 / Development Guidelines v0.2
 
-## Alcance
+## Scope
 
-Este documento define el proceso de release y etiquetado (`tag release`) de Gentle Health Care, y el flujo de integración de ramas (`dev` -> `main`).
+This document defines the release and tagging process (`tag release`) of Gentle Health Care, and the branch integration flow (`dev` -> `main`).
 
-## Flujo de integración de PRs
+## Branch integration flow
 
-- La rama `feature/<scope>-<short-desc>` abre un PR hacia la rama `dev`.
-- La rama `dev` se integra a `main` mediante PR de release cuando corresponde.
-- No se usan long-lived release branches en esta fase.
+- The `feature/<scope>-<short-desc>` branch opens a PR into the `dev` branch.
+- The `dev` branch is integrated into `main` via a release PR when appropriate.
 
-## Proceso de tag release
+## Release and tag process
 
-- Versionado semántivo: `MAJOR.MINOR.PATCH` (por ejemplo, `v0.3.0`).
-- El proceso de tag se prepara tomando como ejemplo los contratos de release del repositorio `gentle-ai`.
+- Semantic versioning: `MAJOR.MINOR.PATCH` (for example, `v0.3.0`).
+- The tag process is prepared taking the release contracts of the `gentle-ai` repository as an example.
 
-## Checklist de release
+## Release checklist
 
-- [ ] PR de release `dev` -> `main` con checklist GREEN (build, lint, tests, coverage, seguridad, docs).
-- [ ] Versión actualizada.
-- [ ] Tag `vX.Y.Z` creado desde el commit de release.
-- [ ] CHANGELOG generado.
+- [ ] Release PR `dev` -> `main` with the GREEN checklist (build, lint, tests, coverage, security, docs).
+- [ ] Version updated.
+- [ ] Tag `vX.Y.Z` created from the release commit.
+- [ ] CHANGELOG generated.
