@@ -70,7 +70,7 @@ No investors, no paywalls. Gentle Health Care is funded by the people who use it
 
 ```mermaid
 graph TB
-    subgraph Client["🖥️ User Device (Tauri v2 + React 18)"]
+    subgraph Client["User Device (Tauri v2 + React 18)"]
         UI[React + Tailwind 4 + Design System]
         CONV[Conversation Skill + NLU Local]
         PAUSE[Active Pauses + Scheduler]
@@ -79,14 +79,14 @@ graph TB
         CRISIS[Crisis Support + Safety Agent]
     end
     
-    subgraph LocalInfra["🔒 Local Infrastructure (Sidecars)"]
+    subgraph LocalInfra["Local Infrastructure (Sidecars)"]
         PG[(PostgreSQL 16 + pgcrypto)]
         OLLAMA[Ollama LLM Local]
         ENGRAM[Engram Memory]
         VECTOR[sqlite-vec / pgvector]
     end
     
-    subgraph Knowledge["📚 Knowledge Layer"]
+    subgraph Knowledge["Knowledge Layer"]
         RAG[RAG Local + Verified Licenses]
         DOCS[Psychology / Burnout / Safety Docs]
     end
@@ -119,14 +119,14 @@ graph TB
 
 ```mermaid
 graph TD
-    User[👤 Usuario] --> Assistant[🤖 Asistente Principal]
+    User[Usuario] --> Assistant[Asistente Principal]
     
-    Assistant --> NLU[NLU Agent<br/>Intent + Entities + Sentiment]
-    Assistant --> DM[Dialog Manager<br/>Strategy Selection]
-    Assistant --> RAG[Knowledge Agent<br/>RAG Local]
-    Assistant --> SAF[Safety Agent<br/>Clinical Guardrails]
-    Assistant --> SCH[Scheduler Agent<br/>Pausas + Check-ins]
-    Assistant --> SYS[System Agent<br/>Health + Updates]
+    Assistant --> NLU[NLU Agent\nIntent + Entities + Sentiment]
+    Assistant --> DM[Dialog Manager\nStrategy Selection]
+    Assistant --> RAG[Knowledge Agent\nRAG Local]
+    Assistant --> SAF[Safety Agent\nClinical Guardrails]
+    Assistant --> SCH[Scheduler Agent\nPausas + Check-ins]
+    Assistant --> SYS[System Agent\nHealth + Updates]
     
     NLU --> DM
     DM -->|Action Plan| Assistant
@@ -135,8 +135,8 @@ graph TD
     SCH -->|Triggers| Assistant
     SYS -->|Health/Config| Assistant
     
-    DM -.->|Safety Override<br/>Nivel ≥ 2| SAF
-    SAF -.->|Crisis Template<br/>CRI-001/002| User
+    DM -.->|Safety Override\nNivel >= 2| SAF
+    SAF -.->|Crisis Template\nCRI-001/002| User
     
     style Assistant fill:#2D6A4F,stroke:#F095C8,stroke-width:2px,color:#fff
     style SAF fill:#B3261E,stroke:#F2B8B5,stroke-width:2px,color:#fff
@@ -147,17 +147,17 @@ graph TD
 
 ```mermaid
 graph LR
-    A[🎯 Authorize] --> B[🔍 Explore]
-    B --> C[❓ Resolve Uncertainty]
-    C --> D[📏 Classify Size]
+    A[Authorize] --> B[Explore]
+    B --> C[Resolve Uncertainty]
+    C --> D[Classify Size]
     D --> E{Small?}
-    E -->|Yes| F[⚡ Inline<br/>Read → Red → Green → Refactor]
-    E -->|No| G[📋 Track<br/>Feature Doc + Engram + Todo]
-    G --> H[🔨 Implement Task by Task<br/>Work-unit Commits ~400 lines]
-    H --> I[✅ Verify<br/>Tests + Lint + Typecheck]
-    I --> J[🚀 Close<br/>Report + Next Steps]
+    E -->|Yes| F[Inline\nRead -> Red -> Green -> Refactor]
+    E -->|No| G[Track\nFeature Doc + Engram + Todo]
+    G --> H[Implement Task by Task\nWork-unit Commits ~400 lines]
+    H --> I[Verify\nTests + Lint + Typecheck]
+    I --> J[Close\nReport + Next Steps]
     F --> I
-    J -.->|Authorized work<br/>continues| A
+    J -.->|Authorized work\ncontinues| A
     
     style A fill:#F095C8,stroke:#1A1218,stroke-width:2px,color:#1A1218
     style E fill:#FFD6A5,stroke:#1A1218,stroke-width:2px
@@ -170,17 +170,17 @@ graph LR
 
 ```mermaid
 flowchart TD
-    A[Check-in Diario<br/>Energía ≤ 4 x3 días] --> B{WHO-5 Semanal<br/>≤ 13 + Carga ≥ 8?}
-    B -->|Sí| C[🚩 Flag: Prevención Burnout]
+    A[Check-in Diario\nEnergia <= 4 x3 dias] --> B{WHO-5 Semanal\n<= 13 + Carga >= 8?}
+    B -->|Si| C[Flag: Prevencion Burnout]
     B -->|No| D[Monitoreo Continuo]
-    C --> E[Plan 14 Días<br/>BUR-002]
-    E --> F[Día 1: Check-in Profundo<br/>+ Psicoeducación]
-    F --> G[Días 2-6: Pausas + Límites<br/>+ Valores + Autocompasión]
-    G --> H[Día 7: Checkpoint WHO-5]
-    H -->|≥ 14| I[Continuar Días 8-14]
-    H -->|≤ 13| J[🔄 Escalar: Derivación Profesional]
-    I --> K[Día 14: Cierre + Evaluación]
-    K -->|Mejora ≥ +3| L[✅ Hábitos Mantenidos]
+    C --> E[Plan 14 Dias\nBUR-002]
+    E --> F[Dia 1: Check-in Profundo\n+ Psicoeducacion]
+    F --> G[Dias 2-6: Pausas + Limites\n+ Valores + Autocompasión]
+    G --> H[Dia 7: Checkpoint WHO-5]
+    H -->|>= 14| I[Continuar Dias 8-14]
+    H -->|<= 13| J[Escalar: Derivacion Profesional]
+    I --> K[Dia 14: Cierre + Evaluacion]
+    K -->|Mejora >= +3| L[Habitos Mantenidos]
     K -->|Sin Mejora| J
     J --> M[Recursos Locales + Safety Follow-up]
     
@@ -194,15 +194,15 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A[Input Usuario] --> B{NLU + Safety<br/>Keywords Crisis?}
-    B -->|Suicidio/Autolesión<br/>Inminente| C[🚨 NIVEL 1<br/>Template Fijo CRI-001]
-    B -->|PHQ-2 ≥ 3 /<br/>WHO-5 ≤ 13| D[⚠️ NIVEL 2<br/>Recursos + Derivación]
-    B -->|Energía ≤ 3 x3 días| E[📋 NIVEL 3<br/>Plan Acción 14d]
-    B -->|Mención Salud Mental| F[👁️ NIVEL 4<br/>Tag Follow-up 24h]
+    A[Input Usuario] --> B{NLU + Safety\nKeywords Crisis?}
+    B -->|Suicidio/Autolesion\nInminente| C[NIVEL 1\nTemplate Fijo CRI-001]
+    B -->|PHQ-2 >= 3 /\nWHO-5 <= 13| D[NIVEL 2\nRecursos + Derivacion]
+    B -->|Energia <= 3 x3 dias| E[NIVEL 3\nPlan Accion 14d]
+    B -->|Mencion Salud Mental| F[NIVEL 4\nTag Follow-up 24h]
     
-    C --> G[Banner Crisis No Cerrar<br/>024 / 112 / 911 / Local]
-    G --> H[Grounding TIPP<br/>CRI-002]
-    H --> I[Log Cifrado<br/>Timestamp + Level + Hash]
+    C --> G[Banner Crisis No Cerrar\n024 / 112 / 911 / Local]
+    G --> H[Grounding TIPP\nCRI-002]
+    H --> I[Log Cifrado\nTimestamp + Level + Hash]
     I --> J[Follow-up 24h + 7d]
     
     D --> G
