@@ -306,32 +306,32 @@ jobs:
               repo: context.repo.repo,
               pull_number: context.payload.pull_request.number
             });
-            
+
             let totalAdded = 0;
             let totalRemoved = 0;
-            
+
             for (const file of files) {
               totalAdded += file.additions;
               totalRemoved += file.deletions;
             }
-            
+
             const totalChanged = totalAdded + totalRemoved;
             const LIMIT = 400;
-            
+
             console.log(`📊 PR Stats: +${totalAdded} -${totalRemoved} = ${totalChanged} lines`);
-            
+
             if (totalChanged > LIMIT) {
               const msg = `❌ **PR size exceeds ${LIMIT} lines** (${totalChanged} changed)\n` +
                 `This PR must be split into chained PRs per the golden rule.\n` +
                 `See: https://github.com/ipproyectosysoluciones/gentle-health-care/blob/dev/.github/PULL_REQUEST_TEMPLATE.md`;
-              
+
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: context.payload.pull_request.number,
                 body: msg
               });
-              
+
               core.setFailed(`PR size ${totalChanged} > ${LIMIT}`);
             } else {
               console.log(`✅ PR size ${totalChanged} ≤ ${LIMIT}`);
