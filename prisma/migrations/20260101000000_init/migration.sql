@@ -1,0 +1,1 @@
+-- Initial migration for Gentle Health Care local-first setup.
