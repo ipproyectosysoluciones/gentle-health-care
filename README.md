@@ -3,8 +3,6 @@
 
 <div align="center">
 
-<img width="100%" alt="Gentle Health Care banner" src="docs/assets/brand/banner.gif" />
-
 <h1>Gentle Health Care</h1>
 
 <p><strong>The human side of technology.</strong> A local-first emotional accompaniment app for tech professionals.</p>
@@ -42,13 +40,13 @@ Tech professionals face chronic stress, cognitive overload, and burnout risk dai
 
 </div>
 
-<div align="center"><img src="docs/assets/brand/rose.png" width="28" alt="" /></div>
+<div align="center"><img src="https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/docs/assets/brand/rose.png" width="28" alt="" /></div>
 
 ## Support the project
 
 <div align="center">
 
-<a href="https://github.com/sponsors/ipproyectosysoluciones"><img width="100%" src="docs/assets/brand/sponsor-banner.svg" alt="Free forever, independent by choice. Sponsor on GitHub."></a>
+<a href="https://github.com/sponsors/ipproyectosysoluciones"><strong>Sponsor on GitHub →</strong></a>
 
 <p>
 No investors, no paywalls. Gentle Health Care is funded by the people who use it. Donations through <a href="https://github.com/sponsors/ipproyectosysoluciones"><strong>GitHub Sponsors</strong></a> go straight into maintenance, new features, and keeping everything free.
@@ -60,7 +58,7 @@ No investors, no paywalls. Gentle Health Care is funded by the people who use it
 
 </div>
 
-<div align="center"><img src="docs/assets/brand/rose.png" width="28" alt="" /></div>
+<div align="center"><img src="https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/docs/assets/brand/rose.png" width="28" alt="" /></div>
 
 ## Architecture at a glance
 
@@ -421,7 +419,7 @@ Gentle Health Care, Gentle-AI, Gentle Shell, Gentle Dot, Engram, ODD, RDD are tr
 
 <div align="center">
 
-<img src="docs/assets/brand/rose.png" width="28" alt="" />
+<img src="https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/docs/assets/brand/rose.png" width="28" alt="" />
 
 <p><strong>Built with <a href="https://github.com/Gentleman-Programming/gentle-ai">Gentle-AI</a> · <a href="https://github.com/Gentleman-Programming/gentle-shell">Gentle Shell</a> · <a href="https://github.com/Gentleman-Programming/gentle-dot">Gentle Dot</a></strong></p>
 
