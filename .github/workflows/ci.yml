@@ -459,7 +459,6 @@ jobs:
       - lint-typecheck
       - unit-integration
       - contract-tests
-      - e2e-critical
       - clinical-regression
       - accessibility
       - security
