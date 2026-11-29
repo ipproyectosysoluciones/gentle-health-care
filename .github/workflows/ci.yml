@@ -411,7 +411,7 @@ jobs:
           echo "install complete"
 
       - name: Axe accessibility tests
-        run: bun test:a11y --run --pass-with-no-tests
+        run: bun test:a11y --pass-with-no-tests
 
       - name: Upload axe report
         if: always()

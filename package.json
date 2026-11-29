@@ -14,7 +14,7 @@
 		"test:integration": "bun test --run --test-name-pattern=integration",
 		"test:contracts": "bun test --run --test-name-pattern=contract",
 		"test:clinical": "bun test --run --test-name-pattern=clinical",
-		"test:a11y": "bunx playwright test --project=chromium --grep=a11y",
+		"test:a11y": "bunx playwright test --project=chromium --grep=a11y --reporter=list",
 		"test:perf": "bun test --run --test-name-pattern=perf",
 		"lint": "bunx biome check --error-on-warnings .",
 		"lint:fix": "bunx biome check --write .",
