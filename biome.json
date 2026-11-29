@@ -1,151 +1,21 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true
-  },
-  "files": {
-    "ignoreUnknown": false,
-    "includes": [
-      "**/*.ts",
-      "**/*.tsx",
-      "**/*.js",
-      "**/*.jsx",
-      "**/*.json",
-      "**/*.jsonc",
-      "**/*.css",
-      "**/*.md"
-    ]
-  },
-  "formatter": {
-    "enabled": true,
-    "formatWithErrors": false,
-    "indentStyle": "space",
-    "indentWidth": 2,
-    "lineEnding": "lf",
-    "lineWidth": 100,
-    "attributePosition": "auto",
-    "bracketSpacing": true,
-    "expand": "auto",
-    "useEditorConfig": true
-  },
-  "organizeImports": {
-    "enabled": true
-  },
-  "linter": {
-    "enabled": true,
-    "rules": {
-      "recommended": true,
-      "correctness": {
-        "noUnusedVariables": "error",
-        "noUnusedImports": "error",
-        "noUnreachable": "error",
-        "noEmptyPattern": "error",
-        "noVoidElementsWithChildren": "error"
-      },
-      "suspicious": {
-        "noExplicitAny": "warn",
-        "noFallthroughSwitchClause": "error",
-        "noEmptyBlockStatements": "warn",
-        "noConsoleLog": "warn",
-        "noDebugger": "error",
-        "noDoubleEquals": "error",
-        "noMisleadingInstantiator": "error"
-      },
-      "complexity": {
-        "noForEach": "warn",
-        "noUselessTypeConstraint": "warn",
-        "noUselessCatch": "warn",
-        "useArrowFunction": "warn",
-        "noStaticOnlyClass": "warn"
-      },
-      "style": {
-        "noNamespace": "warn",
-        "useConst": "error",
-        "useEnumInitializers": "warn",
-        "useSelfClosingElements": "warn",
-        "useNumberNamespace": "warn",
-        "useAsConstAssertion": "warn",
-        "noInferrableTypes": "warn",
-        "noParameterAssign": "error",
-        "noNonNullAssertion": "warn"
-      },
-      "security": {
-        "noDangerousGlobalThis": "error",
-        "noGlobalEval": "error"
-      },
-      "a11y": {
-        "noNonInteractiveElementInteractions": "error",
-        "noClickEventsHaveNoKeyEvents": "warn",
-        "noMouseEventsHaveNoKeyEvents": "warn",
-        "noLabelWithoutControl": "error",
-        "noPositiveTabIndex": "warn",
-        "noInteractiveElementToNonInteractiveRole": "error",
-        "noNonInteractiveElementToInteractiveRole": "error",
-        "noRedundantAltAttribute": "warn",
-        "noRedundantRoleAttribute": "warn",
-        "noInvalidAriaAttribute": "error",
-        "noInvalidAriaAttributeValue": "error",
-        "useKeyWithClickEvents": "warn",
-        "useKeyWithMouseEvents": "warn"
-      }
-    }
-  },
-  "javascript": {
-    "formatter": {
-      "semicolons": "always",
-      "trailingCommas": "es5",
-      "quoteStyle": "single",
-      "jsxQuoteStyle": "double",
-      "bracketSameLine": false,
-      "arrowParentheses": "asNeeded"
-    },
-    "globals": ["console", "process", "Buffer", "__dirname", "__filename", "global", "module", "require"]
-  },
-  "typescript": {
-    "formatter": {
-      "semicolons": "always",
-      "trailingCommas": "es5",
-      "quoteStyle": "single",
-      "jsxQuoteStyle": "double",
-      "bracketSameLine": false,
-      "arrowParentheses": "asNeeded"
-    }
-  },
-  "json": {
-    "formatter": {
-      "trailingCommas": "none"
-    }
-  },
-  "css": {
-    "formatter": {
-      "indentStyle": "space",
-      "indentWidth": 2
-    },
-    "linter": {
-      "rules": {
-        "recommended": true,
-        "suspicious": {
-          "noUnknownProperty": "warn",
-          "noInvalidAtImport": "error"
-        }
-      }
-    }
-  },
-  "markdown": {
-    "formatter": {
-      "enabled": true,
-      "indentStyle": "space",
-      "indentWidth": 2
-    },
-    "linter": {
-      "rules": {
-        "recommended": true,
-        "correctness": {
-          "noEmptyLinks": "error"
-        }
-      }
-    }
-  }
+	"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"ignoreUnknown": false,
+		"include": [
+			"**/*.ts",
+			"**/*.tsx",
+			"**/*.js",
+			"**/*.jsx",
+			"**/*.json",
+			"**/*.jsonc",
+			"**/*.css",
+			"**/*.md"
+		]
+	}
 }

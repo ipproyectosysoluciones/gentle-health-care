@@ -1,76 +1,72 @@
 {
-  "name": "gentle-health-care",
-  "version": "0.2.0",
-  "description": "Local-first emotional accompaniment app for tech professionals — The human side of technology.",
-  "private": true,
-  "workspaces": [
-    "packages/*",
-    "apps/*"
-  ],
-  "scripts": {
-    "install": "bun install",
-    "dev": "bunx tauri dev",
-    "build": "bunx tauri build",
-    "build:debug": "bunx tauri build --debug",
-    "test": "bun test --run",
-    "test:watch": "bun test --watch",
-    "test:coverage": "bun test --run --coverage",
-    "test:integration": "bun test --run --test-name-pattern=integration",
-    "test:contracts": "bun test --run --test-name-pattern=contract",
-    "test:clinical": "bun test --run --test-name-pattern=clinical",
-    "test:a11y": "bunx playwright test --project=chromium --grep=a11y",
-    "test:perf": "bun test --run --test-name-pattern=perf",
-    "lint": "bunx biome check --error-on-warnings .",
-    "lint:fix": "bunx biome check --write .",
-    "format": "bunx biome format --write .",
-    "typecheck": "bunx tsc --noEmit --project tsconfig.base.json",
-    "prisma:generate": "bunx prisma generate",
-    "prisma:migrate": "bunx prisma migrate dev",
-    "prisma:migrate:deploy": "bunx prisma migrate deploy",
-    "prisma:studio": "bunx prisma studio",
-    "prisma:validate": "bunx prisma validate",
-    "check:pr-size": "bunx .github/scripts/check-pr-size.cjs",
-    "docs:validate": "bun run scripts/validate-docs.ts",
-    "prepare": "bunx husky install",
-    "pre-commit": "bun run lint && bun run typecheck",
-    "pre-push": "bun run check:pr-size"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "1.9.4",
-    "@playwright/test": "1.48.0",
-    "@types/node": "22.7.0",
-    "husky": "9.1.6",
-    "typescript": "5.6.0",
-    "vitest": "4.1.11"
-  },
-  "engines": {
-    "bun": ">=1.1.0",
-    "node": ">=20.0.0"
-  },
-  "packageManager": "bun@1.1.0",
-  "author": "IP Proyectos y Soluciones | Bladimir Gerson Parra Bermúdez",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/ipproyectosysoluciones/gentle-health-care.git"
-  },
-  "bugs": {
-    "url": "https://github.com/ipproyectosysoluciones/gentle-health-care/issues"
-  },
-  "homepage": "https://gentlehealthcare.app",
-  "keywords": [
-    "local-first",
-    "mental-health",
-    "burnout-prevention",
-    "emotional-wellbeing",
-    "tauri",
-    "rust",
-    "react",
-    "postgresql",
-    "ollama",
-    "engram",
-    "gentle-ai",
-    "gentle-shell",
-    "gentle-dot"
-  ]
+	"name": "gentle-health-care",
+	"version": "0.2.0",
+	"description": "Local-first emotional accompaniment app for tech professionals — The human side of technology.",
+	"private": true,
+	"workspaces": ["packages/*", "apps/*"],
+	"scripts": {
+		"dev": "bunx tauri dev",
+		"build": "bunx tauri build",
+		"build:debug": "bunx tauri build --debug",
+		"test": "bun test --run",
+		"test:watch": "bun test --watch",
+		"test:coverage": "bun test --run --coverage",
+		"test:integration": "bun test --run --test-name-pattern=integration",
+		"test:contracts": "bun test --run --test-name-pattern=contract",
+		"test:clinical": "bun test --run --test-name-pattern=clinical",
+		"test:a11y": "bunx playwright test --project=chromium --grep=a11y",
+		"test:perf": "bun test --run --test-name-pattern=perf",
+		"lint": "bunx biome check --error-on-warnings .",
+		"lint:fix": "bunx biome check --write .",
+		"format": "bunx biome format --write .",
+		"typecheck": "bunx tsc --noEmit --project tsconfig.base.json",
+		"prisma:generate": "bunx prisma generate",
+		"prisma:migrate": "bunx prisma migrate dev",
+		"prisma:migrate:deploy": "bunx prisma migrate deploy",
+		"prisma:studio": "bunx prisma studio",
+		"prisma:validate": "bunx prisma validate",
+		"check:pr-size": "bunx .github/scripts/check-pr-size.cjs",
+		"docs:validate": "bun run scripts/validate-docs.ts",
+		"prepare": "bunx husky install",
+		"pre-commit": "bun run lint && bun run typecheck",
+		"pre-push": "bun run check:pr-size"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "1.9.4",
+		"@playwright/test": "1.48.0",
+		"@types/node": "22.7.0",
+		"husky": "9.1.6",
+		"typescript": "5.8.3",
+		"vitest": "4.1.11"
+	},
+	"engines": {
+		"bun": ">=1.1.0",
+		"node": ">=20.0.0"
+	},
+	"packageManager": "bun@1.1.0",
+	"author": "IP Proyectos y Soluciones | Bladimir Gerson Parra Bermúdez",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/ipproyectosysoluciones/gentle-health-care.git"
+	},
+	"bugs": {
+		"url": "https://github.com/ipproyectosysoluciones/gentle-health-care/issues"
+	},
+	"homepage": "https://gentlehealthcare.app",
+	"keywords": [
+		"local-first",
+		"mental-health",
+		"burnout-prevention",
+		"emotional-wellbeing",
+		"tauri",
+		"rust",
+		"react",
+		"postgresql",
+		"ollama",
+		"engram",
+		"gentle-ai",
+		"gentle-shell",
+		"gentle-dot"
+	]
 }
