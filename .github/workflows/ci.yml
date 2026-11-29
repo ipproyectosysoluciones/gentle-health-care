@@ -165,7 +165,6 @@ jobs:
     permissions:
       pull-requests: read
       contents: read
-      issues: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -200,13 +199,7 @@ jobs:
                 `This PR must be split into chained PRs per the golden rule.\n` +
                 `See: https://github.com/ipproyectosysoluciones/gentle-health-care/blob/dev/.github/PULL_REQUEST_TEMPLATE.md`;
 
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.payload.pull_request.number,
-                body: msg
-              });
-
+              console.log(msg);
               core.setFailed(`PR size ${totalChanged} > ${LIMIT}`);
             } else {
               console.log(`✅ PR size ${totalChanged} ≤ ${LIMIT}`);
