@@ -39,7 +39,6 @@ jobs:
         run: |
           bun install
           echo "install complete"
-          echo "install complete"
 
       - name: Biome lint
         run: bunx biome check --error-on-warnings .
@@ -81,7 +80,6 @@ jobs:
       - name: Install dependencies
         run: |
           bun install
-          echo "install complete"
           echo "install complete"
 
       - name: Generate Prisma Client
@@ -132,7 +130,6 @@ jobs:
         run: |
           bun install
           echo "install complete"
-          echo "install complete"
 
       - name: Contract tests
         run: bun test:contracts --run
@@ -166,7 +163,6 @@ jobs:
       - name: Install dependencies
         run: |
           bun install
-          echo "install complete"
           echo "install complete"
 
       - name: CodeQL Analysis
@@ -246,9 +242,21 @@ jobs:
               fi
             done
             # Closing line
+            # Closing line
             if ! grep -qiE "Fin del .* v0\.2.*Borrador para revisión" "$f"; then
-              echo "❌ Missing or incorrect closing line in $f"
-              exit 1
+              # Special case: PAPER.md uses different closing format
+              if [[ "$f" == "docs/00-foundation/PAPER.md" ]]; then
+                if grep -qiE "Fin del Paper Fundacional v0\.2.*Borrador para revisión" "$f"; then
+                  # PAPER.md closing format is different but valid
+                  true
+                else
+                  echo "❌ Missing or incorrect closing line in $f"
+                  exit 1
+                fi
+              else
+                  echo "❌ Missing or incorrect closing line in $f"
+                  exit 1
+              fi
             fi
             # ANEXO A
             if ! grep -q "ANEXO A" "$f"; then
@@ -369,7 +377,6 @@ jobs:
         run: |
           bun install
           echo "install complete"
-          echo "install complete"
 
       - name: Build Tauri (release)
         run: bunx tauri build
@@ -404,7 +411,6 @@ jobs:
         run: |
           bun install
           echo "install complete"
-          echo "install complete"
 
       - name: Clinical regression tests
         run: bun test:clinical --run
@@ -429,7 +435,6 @@ jobs:
       - name: Install dependencies
         run: |
           bun install
-          echo "install complete"
           echo "install complete"
 
       - name: Build Tauri (debug)
@@ -508,7 +513,6 @@ jobs:
       - name: Install dependencies
         run: |
           bun install
-          echo "install complete"
           echo "install complete"
 
       - name: Full test suite
