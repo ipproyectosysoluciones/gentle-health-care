@@ -41,7 +41,13 @@ jobs:
         run: bunx biome check --error-on-warnings .
 
       - name: TypeScript typecheck
-        run: bunx tsc --noEmit --project tsconfig.base.json
+        run: |
+          if find . -name "*.ts" -o -name "*.tsx" | grep -qv node_modules; then
+            bunx tsc --noEmit --project tsconfig.base.json
+          else
+            echo "No TypeScript files found, skipping typecheck"
+            exit 0
+          fi
 
   # ──────────────────────────────────────────────────────────────
   # Unit Tests
