@@ -165,6 +165,7 @@ jobs:
     permissions:
       pull-requests: read
       contents: read
+      issues: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
