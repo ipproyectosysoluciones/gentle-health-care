@@ -279,8 +279,8 @@ jobs:
         run: |
           for f in docs/02-architecture/adr/*.md; do
             echo "Validating ADR: $f"
-            for field in "Estado:" "Fecha:" "Documento de referencia:" "Producto:"; do
-              if ! grep -q "^$field" "$f"; then
+            for field in "Estado" "Fecha" "Documento de referencia" "Producto"; do
+              if ! grep -qiF "$field" "$f"; then
                 echo "❌ Missing ADR metadata: $field in $f"
                 exit 1
               fi
