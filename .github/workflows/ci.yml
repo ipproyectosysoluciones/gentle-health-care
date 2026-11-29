@@ -144,11 +144,6 @@ jobs:
           languages: javascript, typescript, rust
           queries: +security-and-quality
 
-      - name: CodeQL Build (Tauri)
-        run: bunx tauri build --debug
-        env:
-          TAURI_SKIP_UPDATE_CHECK: 'true'
-
       - name: CodeQL Analyze
         uses: github/codeql-action/analyze@v3
         with:
