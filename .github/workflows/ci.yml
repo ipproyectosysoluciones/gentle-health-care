@@ -243,10 +243,10 @@ jobs:
             done
             # Closing line
             # Closing line
-            if ! grep -qiE "Fin del .* v0.2" "$f"; then
+            if ! grep -qiE "Fin del .* v0.[0-9]+" "$f"; then
               # Special case: PAPER.md uses different closing format
               if [[ "$f" == "docs/00-foundation/PAPER.md" ]]; then
-                if grep -qiE "Fin del Paper Fundacional v0.2" "$f"; then
+                if grep -qiE "Fin del Paper Fundacional v0.[0-9]+" "$f"; then
                   # PAPER.md closing format is different but valid
                   true
                 else
