@@ -1,4 +1,5 @@
 import type { UserPreferences, UserProfile } from "@ghc/domain";
+import { DEFAULT_USER_PREFERENCES } from "@ghc/domain";
 import type { PreferencesRepository } from "@ghc/repositories/preferences-repository";
 import type { UserRepository } from "@ghc/repositories/user-repository";
 import type { Result } from "@ghc/types";
@@ -6,7 +7,6 @@ import { isOk } from "@ghc/types";
 import { beforeEach, describe, expect, it } from "vitest";
 import { UserService } from "./user-service.js";
 import type { CreateUserInput } from "./user-service.js";
-import { DEFAULT_USER_PREFERENCES } from "@ghc/domain";
 
 const createMockUserRepo = () => {
 	const storage = new Map<string, UserProfile>();
