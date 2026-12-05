@@ -1,0 +1,27 @@
+{
+	"name": "@ghc/core",
+	"version": "0.1.0",
+	"description": "Core domain logic and contracts for Gentle Health Care.",
+	"private": true,
+	"type": "module",
+	"main": "./src/index.ts",
+	"types": "./src/index.ts",
+	"exports": {
+		".": "./src/index.ts",
+		"./domain": "./src/domain/index.ts",
+		"./events": "./src/events/index.ts",
+		"./types": "./src/types/index.ts",
+		"./repositories": "./src/repositories/index.ts",
+		"./repositories/*": "./src/repositories/*.ts",
+		"./utils": "./src/utils/index.ts"
+	},
+	"scripts": {
+		"test": "bun test --run",
+		"test:watch": "bun test --watch",
+		"typecheck": "bunx tsc --noEmit"
+	},
+	"devDependencies": {
+		"typescript": "5.8.3",
+		"vitest": "4.1.11"
+	}
+}
