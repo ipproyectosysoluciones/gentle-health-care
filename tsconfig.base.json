@@ -17,7 +17,14 @@
 		"noEmit": true,
 		"baseUrl": ".",
 		"paths": {
-			"@ghc/*": ["packages/*/src"]
+			"@ghc/*": ["packages/*/src"],
+			"@ghc/types": ["packages/core/src/types"],
+			"@ghc/domain": ["packages/core/src/domain"],
+			"@ghc/repositories": ["packages/core/src/repositories"],
+			"@ghc/repositories/*": ["packages/core/src/repositories/*"],
+			"@ghc/events": ["packages/core/src/events"],
+			"@ghc/services": ["packages/core/src/services"],
+			"@ghc/adapters": ["packages/core/src/adapters"]
 		}
 	},
 	"include": [
