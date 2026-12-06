@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gentle Health Care - Settings Privacy & Memory</title>
+<style>
+:root {
+  --bg-primary: #FAFAFA;
+  --bg-secondary: #F5F5F5;
+  --bg-tertiary: #EEEEEE;
+  --text-primary: #1A1A2E;
+  --text-secondary: #4A4A6A;
+  --text-muted: #8888A0;
+  --accent-calm: #6B9BD1;
+  --accent-calm-hover: #5A8BCC;
+  --accent-calm-light: #E8F0F8;
+  --accent-warm: #E8A87C;
+  --accent-green: #7DBE7D;
+  --accent-amber: #E8C47C;
+  --accent-rose: #E88D8D;
+  --border-subtle: #E0E0E8;
+  --shadow-soft: 0 2px 8px rgba(26,26,46,0.06);
+  --shadow-medium: 0 4px 16px rgba(26,26,46,0.1);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --font-sans: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --leading-tight: 1.3;
+  --leading-normal: 1.6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #16161E;
+    --bg-secondary: #1E1E2A;
+    --bg-tertiary: #2A2A3A;
+    --text-primary: #F5F5FA;
+    --text-secondary: #C8C8D8;
+    --text-muted: #9898A8;
+    --accent-calm: #8DC8F8;
+    --accent-calm-light: #1E2D3D;
+    --accent-green: #9DEE9D;
+    --accent-amber: #F8E49C;
+    --accent-rose: #F8B8B8;
+    --border-subtle: #4A4A5A;
+    --shadow-soft: 0 2px 8px rgba(0,0,0,0.3);
+    --text-on-accent: #16161E;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: var(--leading-normal);
+  min-height: 100vh;
+}
+.page { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 280px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-subtle);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-header {
+  padding: var(--space-3) var(--space-2);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+}
+.nav { list-style: none; flex: 1; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background 150ms ease, color 150ms ease;
+  min-height: 44px;
+}
+.nav-item:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.nav-item.active {
+  background: var(--accent-calm-light);
+  color: var(--accent-calm);
+}
+.nav-icon { width: 20px; height: 20px; flex-shrink: 0; }
+.main { flex: 1; padding: var(--space-6); overflow-y: auto; background: var(--bg-primary); }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-6);
+}
+.page-title { font-size: var(--text-2xl); font-weight: 600; }
+.topbar-actions { display: flex; gap: var(--space-3); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 150ms ease;
+  min-height: 44px;
+}
+.btn-primary { background: var(--accent-calm); color: white; }
+.btn-primary:hover { filter: brightness(1.05); }
+@media (prefers-color-scheme: dark) { .btn-primary { color: var(--bg-primary); } }
+.btn-ghost { background: transparent; color: var(--text-secondary); }
+.btn-ghost:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+.btn-danger { background: var(--accent-rose); color: var(--text-on-accent, var(--text-primary)); }
+.btn-danger:hover { filter: brightness(1.05); }
+.btn-sm { padding: var(--space-4) var(--space-4); font-size: var(--text-xs); min-width: 44px; min-height: 44px; flex-shrink: 0; }
+
+.settings-tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--space-2);
+}
+.settings-tab {
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 150ms ease;
+  min-height: 44px;
+}
+.settings-tab:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+.settings-tab.active { background: var(--accent-calm-light); color: var(--accent-calm); }
+
+.settings-panel { display: none; }
+.settings-panel.active { display: block; animation: fadeIn 200ms ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.section-title { font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-1); }
+.section-desc { color: var(--text-secondary); margin-bottom: var(--space-5); }
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-info { flex: 1; }
+.setting-label { font-weight: 500; margin-bottom: var(--space-1); }
+.setting-desc { font-size: var(--text-sm); color: var(--text-secondary); }
+
+.toggle {
+  position: relative;
+  width: 56px;
+  height: 32px;
+}
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  transition: all 150ms ease;
+}
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 24px;
+  width: 24px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 150ms ease;
+}
+.toggle input:checked + .toggle-slider { background: var(--accent-calm); border-color: var(--accent-calm); }
+.toggle input:checked + .toggle-slider:before { transform: translateX(24px); }
+.toggle input:focus-visible + .toggle-slider { outline: 2px solid var(--accent-calm); outline-offset: 2px; }
+
+.storage-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+.storage-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+.storage-card.active { border-color: var(--accent-calm); box-shadow: 0 0 0 2px var(--accent-calm-light); }
+.storage-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.storage-icon { width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+.storage-card-title { font-weight: 600; }
+.storage-badge { margin-left: auto; font-size: var(--text-xs); padding: 2px 8px; border-radius: var(--radius-full); background: var(--accent-calm-light); color: var(--accent-calm); }
+.storage-features { list-style: none; font-size: var(--text-sm); color: var(--text-secondary); }
+.storage-features li { padding: var(--space-2) 0; display: flex; align-items: center; gap: var(--space-2); }
+.storage-features li::before { content: "✓"; color: var(--accent-green); font-weight: 600; }
+
+.danger-zone {
+  border-top: 2px solid var(--accent-rose);
+  padding-top: var(--space-6);
+  margin-top: var(--space-6);
+}
+.danger-title { font-size: var(--text-lg); font-weight: 600; color: var(--accent-rose); margin-bottom: var(--space-1); }
+.danger-desc { color: var(--text-secondary); margin-bottom: var(--space-4); }
+.danger-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .storage-comparison { grid-template-columns: 1fr; }
+  .setting-row { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<aside class="sidebar" role="navigation" aria-label="Navegación principal">
+<div class="sidebar-header">Gentle Health Care</div>
+<nav class="nav" aria-label="Navegación principal">
+<a href="/" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></a>
+<a href="/tracking" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Seguimiento</span></a>
+<a href="/breaks" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Pausas</span></a>
+<a href="/companion" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Acompañamiento</span></a>
+<a href="/burnout" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Burnout</span></a>
+<a href="/voice" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="23" x2="16" y2="23"/></svg><span>Voz</span></a>
+<a href="/settings" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 1-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H21a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H7a2 2 0 0 0 2 2v.09a1.65 1.65 0 0 1 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2-2V7a2 2 0 0 0 2-2h.09a1.65 1.65 0 0 1 .33-1.82l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H17a2 2 0 0 0 2-2v-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 1-1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H7"/></svg><span>Configuración</span></a>
+</nav>
+</aside>
+<main class="main" role="main">
+<header class="topbar">
+<h1 class="page-title">Configuración</h1>
+<div class="topbar-actions">
+<button class="btn btn-ghost btn-sm" aria-label="Tema"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="M4.22 4.22l1.42 1.42"/><path d="M18.36 18.36l1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="M4.22 19.78l1.42-1.42"/><path d="M18.36 5.64l1.42-1.42"/></svg></button>
+<button class="btn btn-ghost btn-sm" aria-label="Notificaciones"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+<div style="width:36px;height:36px;border-radius:50%;background:var(--accent-calm-light);display:flex;align-items:center;justify-content:center;color:var(--accent-calm);">AL</div>
+</div>
+</header>
+
+<div class="settings-tabs" role="tablist" aria-label="Secciones de configuración">
+<button class="settings-tab active" role="tab" aria-selected="true" aria-controls="panel-privacy" id="tab-privacy">Privacidad y Memoria</button>
+<button class="settings-tab" role="tab" aria-selected="false" aria-controls="panel-voice" id="tab-voice">Voz</button>
+<button class="settings-tab" role="tab" aria-selected="false" aria-controls="panel-general" id="tab-general">General</button>
+</div>
+
+<div class="settings-panel active" id="panel-privacy" role="tabpanel" aria-labelledby="tab-privacy">
+<article class="section-card">
+<h2 class="section-title">Almacenamiento de Datos</h2>
+<p class="section-desc">Elige dónde se guardan tus datos de check-ins, conversaciones y preferencias. Engram es local-first; PostgreSQL permite sincronización entre dispositivos.</p>
+<div class="storage-comparison" role="radiogroup" aria-label="Tipo de almacenamiento">
+<article class="storage-card active" role="radio" aria-checked="true" tabindex="0">
+<div class="storage-card-header">
+<div class="storage-icon" style="background: var(--accent-calm-light); color: var(--accent-calm);" aria-hidden="true">🧠</div>
+<div class="storage-card-title">Engram (Local-First)</div>
+<span class="storage-badge">Actual</span>
+</div>
+<ul class="storage-features">
+<li>Cifrado en dispositivo (AES-256)</li>
+<li>Sin servidores externos</li>
+<li>Control total de tus datos</li>
+<li>Funciona offline</li>
+<li>Exportación JSON en cualquier momento</li>
+</ul>
+</article>
+<article class="storage-card" role="radio" aria-checked="false" tabindex="0">
+<div class="storage-card-header">
+<div class="storage-icon" style="background: var(--accent-warm); color: #1A1A2E;" aria-hidden="true">🐘</div>
+<div class="storage-card-title">PostgreSQL (Cloud)</div>
+</div>
+<ul class="storage-features">
+<li>Sincronización multi-dispositivo</li>
+<li>Backups automáticos</li>
+<li>Colaboración con terapeuta</li>
+<li>Requiere cuenta y conexión</li>
+<li>Datos en servidor gestionado</li>
+</ul>
+</article>
+</div>
+</article>
+
+<article class="section-card">
+<h2 class="section-title">Datos que se Almacenan</h2>
+<p class="section-desc">Controla qué categorías de datos se guardan. Desactivar una opción elimina datos existentes de esa categoría.</p>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Check-ins emocionales</div>
+<div class="setting-desc">Estado emocional, energía, estrés, etiquetas y notas diarias</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Conversaciones con Gentle</div>
+<div class="setting-desc">Historial de chat, respuestas de IA y contexto de sesión</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Registros de estrés y pausas</div>
+<div class="setting-desc">Niveles de estrés, sesiones de pausa y ejercicios completados</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Ejercicios de impostor y reflexiones</div>
+<div class="setting-desc">Respuestas a ejercicios cognitivos y reflexiones guiadas</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Datos de voz (STT/TTS)</div>
+<div class="setting-desc">Grabaciones temporales para reconocimiento y síntesis de voz</div>
+</div>
+<label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+</div>
+</article>
+
+<article class="section-card">
+<h2 class="section-title">Memoria y Contexto (Engram)</h2>
+<p class="section-desc">Gestiona qué recuerda Gentle entre sesiones para personalizar el acompañamiento.</p>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Memoria a largo plazo</div>
+<div class="setting-desc">Patrones emocionales, preferencias, contexto de trabajo</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Compartir con compañeros (anónimo)</div>
+<div class="setting-desc">Contribuye a mejorar el modelo con datos agregados y anonimizados</div>
+</div>
+<label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Auto-limpieza (90 días)</div>
+<div class="setting-desc">Elimina automáticamente conversaciones antiguas > 90 días</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+</article>
+
+<div class="section-card danger-zone">
+<h3 class="danger-title">⚠️ Zona de Peligro</h3>
+<p class="danger-desc">Estas acciones son irreversibles. Los datos eliminados no se pueden recuperar.</p>
+<div class="danger-actions">
+<button class="btn btn-ghost" type="button">Exportar todos mis datos (JSON)</button>
+<button class="btn btn-danger" type="button">Eliminar mi cuenta y todos los datos</button>
+</div>
+</div>
+</div>
+
+<div class="settings-panel" id="panel-voice" role="tabpanel" aria-labelledby="tab-voice">
+<article class="section-card">
+<h2 class="section-title">Voz - Reconocimiento (STT)</h2>
+<p class="section-desc">Configura cómo Gentle te escucha y transcribe.</p>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Motor STT</div>
+<div class="setting-desc">Modelo de reconocimiento de voz</div>
+</div>
+<select style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px;">
+<option>Whisper local (privado, offline)</option>
+<option>Whisper API (más preciso, requiere red)</option>
+<option>Vosk (ligero, offline)</option>
+</select>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Idioma principal</div>
+<div class="setting-desc">Idioma para transcripción</div>
+</div>
+<select style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px;">
+<option>Español (ES)</option>
+<option>Inglés (EN)</option>
+<option>Auto-detectar</option>
+</select>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Palabra de activación (Wake word)</div>
+<div class="setting-desc">Palabra para activar escucha continua</div>
+</div>
+<input type="text" value="Hey Gentle" style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px; width: 200px;">
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Escucha continua</div>
+<div class="setting-desc">Mantiene micrófono activo para detectar wake word</div>
+</div>
+<label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Procesar en dispositivo</div>
+<div class="setting-desc">Nunca envía audio a servidores externos</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+</article>
+
+<article class="section-card">
+<h2 class="section-title">Voz - Síntesis (TTS)</h2>
+<p class="section-desc">Configura cómo Gentle te responde por voz.</p>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Motor TTS</div>
+<div class="setting-desc">Modelo de síntesis de voz</div>
+</div>
+<select style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px;">
+<option>Piper local (privado, offline)</option>
+<option>Coqui TTS (calidad alta, local)</option>
+<option>Edge TTS (requiere red, muy natural)</option>
+</select>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Voz</div>
+<div class="setting-desc">Selecciona la voz de Gentle</div>
+</div>
+<select style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px;">
+<option>es_ES-carlfm (masculino, calmado)</option>
+<option>es_ES-female (femenino, cálido)</option>
+<option>en_US-lessac (inglés, neutral)</option>
+</select>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Velocidad</div>
+<div class="setting-desc">1.0 = normal</div>
+</div>
+<input type="range" min="0.5" max="1.5" step="0.1" value="1.0" style="width: 200px;">
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Respuestas por voz automáticas</div>
+<div class="setting-desc">Gentle responde por voz en el chat</div>
+</div>
+<label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+</div>
+</article>
+</div>
+
+<div class="settings-panel" id="panel-general" role="tabpanel" aria-labelledby="tab-general">
+<article class="section-card">
+<h2 class="section-title">General</h2>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Tema</div>
+<div class="setting-desc">Apariencia de la aplicación</div>
+</div>
+<select style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px;">
+<option>Sistema (auto)</option>
+<option>Claro</option>
+<option>Oscuro</option>
+</select>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Idioma de la interfaz</div>
+<div class="setting-desc">Idioma para menús y textos</div>
+</div>
+<select style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px;">
+<option>Español</option>
+<option>English</option>
+</select>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Notificaciones de pausa</div>
+<div class="setting-desc">Recordatorios para tomar micro-pausas</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Notificaciones de check-in</div>
+<div class="setting-desc">Recordatorio matutino para registro emocional</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Reducir movimiento</div>
+<div class="setting-desc">Desactiva animaciones y transiciones</div>
+</div>
+<label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+</div>
+</article>
+</div>
+</main>
+</div>
+<script>
+document.querySelectorAll('.settings-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.settings-tab').forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+    const panelId = tab.getAttribute('aria-controls');
+    document.getElementById(panelId).classList.add('active');
+  });
+});
+
+document.querySelectorAll('.storage-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.storage-card').forEach(c => {
+      c.classList.remove('active');
+      c.setAttribute('aria-checked', 'false');
+    });
+    card.classList.add('active');
+    card.setAttribute('aria-checked', 'true');
+  });
+  card.addEventListener('keypress', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } });
+});
+</script>
+</body>
+</html>
