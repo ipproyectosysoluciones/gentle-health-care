@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gentle Health Care - Check-in Modal</title>
+<style>
+:root {
+  --bg-primary: #FAFAFA; --bg-secondary: #F5F5F5; --bg-tertiary: #EEEEEE;
+  --text-primary: #1A1A2E; --text-secondary: #4A4A6A; --text-muted: #8888A0;
+  --accent-calm: #6B9BD1; --accent-calm-hover: #5A8BCC; --accent-calm-light: #E8F0F8;
+  --accent-warm: #E8A87C; --accent-green: #7DBE7D; --accent-rose: #E88D8D;
+  --border-subtle: #E0E0E8; --border-medium: #D0D0DD; --border-focus: #6B9BD1;
+  --shadow-soft: 0 2px 8px rgba(26,26,46,0.06); --shadow-medium: 0 4px 16px rgba(26,26,46,0.1); --shadow-strong: 0 8px 32px rgba(26,26,46,0.15);
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 9999px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
+  --font-sans: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.125rem; --text-xl: 1.25rem; --text-2xl: 1.5rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg-primary: #16161E; --bg-secondary: #1E1E2A; --bg-tertiary: #2A2A3A; --text-primary: #F5F5FA; --text-secondary: #C8C8D8; --text-muted: #9898A8; --accent-calm: #8DC8F8; --accent-calm-light: #1E2D3D; --accent-green: #9DEE9D; --accent-rose: #F8B8B8; --border-subtle: #4A4A5A; --shadow-soft: 0 2px 8px rgba(0,0,0,0.3); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'IBM Plex Sans', 'Inter', system-ui, sans-serif; background: rgba(0,0,0,0.4); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; padding: 16px; animation: fadeIn 200ms ease-out; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal { width: 100%; max-width: 520px; background: var(--bg-primary); border-radius: var(--radius-xl); box-shadow: 0 8px 32px rgba(26,26,46,0.15); overflow: hidden; animation: slideUp 200ms ease-out; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.modal-header { padding: 20px 24px 12px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: flex-start; }
+.modal-title { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); }
+.modal-subtitle { font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px; }
+.close-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 150ms ease; min-width: 44px; min-height: 44px; }
+.close-btn:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+.modal-body { padding: 24px; }
+.section { margin-bottom: 24px; }
+.section:last-of-type { margin-bottom: 0; }
+.section-title { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+.emotional-states { display: flex; gap: 8px; flex-wrap: wrap; }
+.emotional-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 16px; border: 2px solid var(--border-subtle); border-radius: 12px; background: transparent; cursor: pointer; transition: all 150ms ease; min-width: 72px; }
+.emotional-btn:hover { border-color: var(--accent-calm); background: var(--accent-calm-light); }
+.emotional-btn.selected { border-color: var(--accent-calm); background: var(--accent-calm-light); box-shadow: 0 0 0 2px var(--accent-calm); }
+.emotional-btn .icon { font-size: 1.5rem; margin-bottom: 4px; }
+.emotional-btn .label { font-size: 0.75rem; font-weight: 500; color: var(--text-secondary); }
+.emotional-btn.selected .label { color: var(--accent-calm); font-weight: 600; }
+.slider-group { display: flex; flex-direction: column; gap: 8px; }
+.slider-label { display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 500; color: var(--text-primary); }
+.slider-value { color: var(--accent-calm); font-weight: 600; }
+.slider { -webkit-appearance: none; width: 100%; height: 44px; border-radius: 22px; background: var(--border-subtle); outline: none; }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-calm); cursor: pointer; box-shadow: 0 2px 6px rgba(107,155,209,0.3); transition: transform 150ms ease; }
+.slider::-webkit-slider-thumb:hover { transform: scale(1.1); }
+.slider::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-calm); border: none; cursor: pointer; }
+.tags-input { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 40px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--accent-calm-light); color: var(--accent-calm); border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+.tag-remove { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.1); border: none; cursor: pointer; font-size: 10px; line-height: 1; min-width: 44px; min-height: 44px; padding: 10px; }
+.tag-remove:hover { background: var(--accent-rose); color: white; }
+.tag-input { flex: 1; min-width: 120px; border: none; outline: none; font: inherit; font-size: 0.875rem; padding: 14px 12px; background: transparent; min-height: 44px; }
+.tag-input::placeholder { color: var(--text-muted); }
+.textarea { width: 100%; min-height: 120px; padding: 16px; border: 2px solid var(--border-subtle); border-radius: 8px; font: inherit; font-size: 1rem; resize: vertical; transition: border-color 150ms, box-shadow 150ms; }
+.textarea:focus { outline: none; border-color: var(--accent-calm); box-shadow: 0 0 0 3px var(--accent-calm-light); }
+.modal-footer { display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px 20px; border-top: 1px solid var(--border-subtle); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: 8px; font-size: 0.875rem; font-weight: 500; border: none; cursor: pointer; transition: all 150ms ease; min-width: 100px; }
+.btn-primary { background: var(--accent-calm); color: white; }
+.btn-primary:hover { filter: brightness(1.05); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--text-secondary); min-height: 44px; }
+.btn-ghost:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+.btn-danger { background: var(--accent-rose); color: white; }
+.btn-sm { padding: var(--space-4) var(--space-4); font-size: var(--text-xs); min-width: 44px; min-height: 44px; flex-shrink: 0; }
+@media (prefers-color-scheme: dark) { :root { --bg-primary: #16161E; --bg-secondary: #1E1E2A; --bg-tertiary: #2A2A3A; --text-primary: #F5F5FA; --text-secondary: #C8C8D8; --text-muted: #9898A8; --accent-calm: #8DC8F8; --accent-calm-light: #1E2D3D; --accent-green: #9DEE9D; --accent-rose: #F8B8B8; --border-subtle: #4A4A5A; --shadow-soft: 0 2px 8px rgba(0,0,0,0.3); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+@media (max-width: 480px) { .modal { width: 95vw; max-width: none; margin: 10px; border-radius: 12px; } .modal-body { padding: 16px; } .modal-header { padding: 16px 20px 8px; } .section { margin-bottom: 16px; } .emotional-btn { padding: 10px 12px; min-width: 60px; } .emotional-btn .label { font-size: 0.7rem; } .slider { height: 36px; } .slider::-webkit-slider-thumb { width: 32px; height: 32px; } .tag-remove { min-width: 40px; min-height: 40px; padding: 8px; } .tag-input { min-height: 44px; padding: 12px 10px; } .textarea { min-height: 100px; padding: 12px; } .modal-footer { padding: 12px 16px 16px; flex-direction: column-reverse; gap: 8px; } .modal-footer .btn { width: 100%; } .btn-sm { min-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="checkin-title" aria-describedby="checkin-desc">
+<div class="modal" role="document">
+<header class="modal-header">
+<div>
+<h1 id="checkin-title" class="modal-title">Buenos días, Alex</h1>
+<p id="checkin-desc" class="modal-subtitle">¿Cómo te encuentras hoy?</p>
+</header>
+<button class="close-btn" aria-label="Cerrar" onclick="document.querySelector('.modal-overlay').remove()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+</header>
+<form class="modal-body" novalidate>
+<div class="section">
+<h2 class="section-title">Estado emocional</h2>
+<div class="emotional-states" role="radiogroup" aria-label="Estado emocional">
+<button type="button" class="emotional-btn" role="radio" aria-checked="false" data-value="very_low"><span class="icon">😔</span><span class="label">Muy bajo</span></button>
+<button type="button" class="emotional-btn" role="radio" aria-checked="false" data-value="low"><span class="icon">😕</span><span class="label">Bajo</span></button>
+<button type="button" class="emotional-btn selected" role="radio" aria-checked="true" data-value="neutral"><span class="icon">😐</span><span class="label">Neutral</span></button>
+<button type="button" class="emotional-btn" role="radio" aria-checked="false" data-value="good"><span class="icon">😊</span><span class="label">Bueno</span></button>
+<button type="button" class="emotional-btn" role="radio" aria-checked="false" data-value="very_good"><span class="icon">😄</span><span class="label">Muy bueno</span></button>
+</div>
+</div>
+<div class="section">
+<h2 class="section-title">Energía</h2>
+<div class="slider-group">
+<div class="slider-label"><span>Energía</span><span class="slider-value" id="energy-value">7</span>/10</div>
+<input type="range" class="slider" min="1" max="10" value="7" id="energy-slider" aria-label="Nivel de energía" oninput="document.getElementById('energy-value').textContent=this.value">
+<div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-secondary);"><span>Agotado</span><span>Normal</span><span>Lleno de energía</span></div>
+</div>
+</div>
+<div class="section">
+<h2 class="section-title">Estrés</h2>
+<div class="slider-group">
+<div class="slider-label"><span>Estrés</span><span class="slider-value" id="stress-value">4</span>/10</div>
+<input type="range" class="slider" min="1" max="10" value="4" id="stress-slider" aria-label="Nivel de estrés" oninput="document.getElementById('stress-value').textContent=this.value">
+<div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-secondary);"><span>Relajado</span><span>Moderado</span><span>Muy estresado</span></div>
+</div>
+</div>
+<div class="section">
+<h2 class="section-title">Etiquetas</h2>
+<div class="tags-input" role="listbox" aria-label="Etiquetas">
+<span class="tag" role="option">trabajo <button type="button" class="tag-remove" aria-label="Eliminar trabajo">×</button></span>
+<span class="tag" role="option">enfoque <button type="button" class="tag-remove" aria-label="Eliminar enfoque">×</button></span>
+<input type="text" class="tag-input" placeholder="+ Añadir etiqueta" aria-label="Añadir etiqueta" placeholder="+ Añadir etiqueta">
+</div>
+</div>
+<div class="section">
+<h2 class="section-title">Nota (opcional)</h2>
+<textarea placeholder="¿Algo más que quieras anotar?" aria-label="Nota opcional" maxlength="500"></textarea>
+<div style="font-size:0.75rem;color:var(--text-secondary);text-align:right;margin-top:4px;"><span id="char-count">0</span>/500</div>
+</div>
+</form>
+<footer class="modal-footer">
+<button type="button" class="btn btn-ghost" onclick="document.querySelector('.modal-overlay').remove()">Omitir</button>
+<button type="button" class="btn btn-primary" disabled>Guardar check-in</button>
+</footer>
+</div>
+</div>
+<script>
+document.querySelectorAll('.emotional-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.emotional-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');updateSubmit();})});
+document.getElementById('energy-slider').addEventListener('input',e=>{document.getElementById('energy-value').textContent=e.target.value;updateSubmit();});
+document.getElementById('stress-slider').addEventListener('input',e=>{document.getElementById('stress-value').textContent=e.target.value;updateSubmit();});
+const textarea=document.querySelector('textarea');textarea.addEventListener('input',()=>{document.getElementById('char-count').textContent=textarea.value.length;});
+function updateSubmit(){const energy=document.getElementById('energy-slider').value;const stress=document.getElementById('stress-slider').value;const emotional=document.querySelector('.emotional-btn.selected');const submit=document.querySelector('.btn-primary');submit.disabled=!(energy&&stress&&emotional);}
+document.querySelector('.modal-overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)e.target.remove();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.modal-overlay').remove();});
+</script>
+</body>
+</html>
