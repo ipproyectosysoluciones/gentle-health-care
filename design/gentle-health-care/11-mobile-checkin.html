@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gentle Health Care - Mobile Check-in</title>
+<style>
+:root {
+  --bg-primary: #FAFAFA;
+  --bg-secondary: #F5F5F5;
+  --bg-tertiary: #EEEEEE;
+  --text-primary: #1A1A2E;
+  --text-secondary: #4A4A6A;
+  --text-muted: #8888A0;
+  --accent-calm: #6B9BD1;
+  --accent-calm-hover: #5A8BCC;
+  --accent-calm-light: #E8F0F8;
+  --accent-warm: #E8A87C;
+  --accent-green: #7DBE7D;
+  --accent-amber: #E8C47C;
+  --accent-rose: #E88D8D;
+  --border-subtle: #E0E0E8;
+  --shadow-soft: 0 2px 8px rgba(26,26,46,0.06);
+  --shadow-medium: 0 4px 16px rgba(26,26,46,0.1);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --font-sans: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --leading-tight: 1.3;
+  --leading-normal: 1.6;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #16161E;
+    --bg-secondary: #1E1E2A;
+    --bg-tertiary: #2A2A3A;
+    --text-primary: #F5F5FA;
+    --text-secondary: #C8C8D8;
+    --text-muted: #9898A8;
+    --accent-calm: #8DC8F8;
+    --accent-calm-light: #1E2D3D;
+    --accent-green: #9DEE9D;
+    --accent-amber: #F8E49C;
+    --accent-rose: #F8B8B8;
+    --border-subtle: #4A4A5A;
+    --shadow-soft: 0 2px 8px rgba(0,0,0,0.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media (max-width: 360px) {
+  .bottom-sheet { height: 95vh; height: 95dvh; max-height: 95vh; max-height: 95dvh; }
+  .sheet-content { padding: 12px; padding-bottom: calc(12px + var(--safe-bottom)); }
+  .emotional-btn { min-width: 70px; min-height: 70px; padding: 10px 12px; }
+  .emotional-btn .icon { font-size: 1.5rem; }
+  .emotional-btn .label { font-size: 0.7rem; }
+  .slider { height: 36px; }
+  .slider::-webkit-slider-thumb { width: 32px; height: 32px; }
+  .tag-remove { min-width: 40px; min-height: 40px; padding: 8px; font-size: 1rem; }
+  .tag-input { min-height: 44px; padding: 10px 8px; }
+  .textarea { min-height: 100px; padding: 12px; }
+  .sheet-footer { padding: 10px; gap: 8px; }
+  .sheet-footer .btn { padding: 12px 8px; font-size: 0.8125rem; }
+  .btn { min-height: 44px; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: var(--leading-normal);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 90vh;
+  height: 90dvh;
+  max-height: 90vh;
+  max-height: 90dvh;
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: 0 -4px 24px rgba(26,26,46,0.15);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  animation: slideUp 300ms ease-out;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--border-subtle);
+  border-radius: var(--radius-full);
+  margin: var(--space-3) auto 0;
+}
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.sheet-title { font-size: var(--text-xl); font-weight: 600; }
+.close-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 150ms ease;
+}
+.close-btn:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+
+.sheet-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4);
+  padding-bottom: calc(var(--space-6) + var(--safe-bottom));
+}
+
+.section { margin-bottom: var(--space-5); }
+.section:last-of-type { margin-bottom: 0; }
+.section-title { font-size: var(--text-xs); font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-3); }
+
+.emotional-states {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.emotional-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  cursor: pointer;
+  transition: all 150ms ease;
+  min-width: 80px;
+  min-height: 80px;
+}
+.emotional-btn:hover { border-color: var(--accent-calm); background: var(--accent-calm-light); }
+.emotional-btn.selected { border-color: var(--accent-calm); background: var(--accent-calm-light); box-shadow: 0 0 0 2px var(--accent-calm); }
+.emotional-btn .icon { font-size: 1.75rem; }
+.emotional-btn .label { font-size: var(--text-sm); font-weight: 500; color: var(--text-secondary); }
+.emotional-btn.selected .label { color: var(--accent-calm); font-weight: 600; }
+
+.slider-group { display: flex; flex-direction: column; gap: var(--space-3); }
+.slider-label { display: flex; justify-content: space-between; font-size: var(--text-base); font-weight: 500; color: var(--text-primary); }
+.slider-value { color: var(--accent-calm); font-weight: 600; font-size: var(--text-xl); }
+.slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--border-subtle);
+  outline: none;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-calm);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(107,155,209,0.3);
+  transition: transform 150ms ease;
+}
+.slider::-webkit-slider-thumb:hover { transform: scale(1.1); }
+.slider::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-calm); border: none; cursor: pointer; }
+.slider-labels { display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--text-secondary); margin-top: var(--space-1); }
+
+.tags-input { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; min-height: 44px; }
+.tag { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--accent-calm-light); color: var(--accent-calm); border-radius: var(--radius-full); font-size: var(--text-sm); font-weight: 500; }
+.tag-remove { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.1); border: none; cursor: pointer; font-size: 1.25rem; line-height: 1; min-width: 44px; min-height: 44px; }
+.tag-remove:hover { background: var(--accent-rose); color: white; }
+.tag-input { flex: 1; min-width: 140px; border: none; outline: none; font: inherit; font-size: var(--text-base); padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-md); min-height: 44px; }
+.tag-input::placeholder { color: var(--text-muted); }
+
+.textarea { width: 100%; min-height: 120px; padding: var(--space-3); border: 2px solid var(--border-subtle); border-radius: var(--radius-md); font: inherit; font-size: var(--text-base); resize: vertical; transition: border-color 150ms, box-shadow 150ms; }
+.textarea:focus { outline: none; border-color: var(--accent-calm); box-shadow: 0 0 0 3px var(--accent-calm-light); }
+.char-count { font-size: var(--text-xs); color: var(--text-secondary); text-align: right; margin-top: var(--space-1); }
+
+.sheet-footer {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-primary);
+  position: sticky;
+  bottom: 0;
+}
+.btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 150ms ease;
+  min-height: 52px;
+}
+.btn-primary { background: var(--accent-calm); color: var(--text-primary); }
+.btn-primary:hover { filter: brightness(1.05); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--text-secondary); }
+.btn-ghost:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.overlay.visible { opacity: 1; pointer-events: auto; }
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay" aria-hidden="true"></div>
+<div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="checkin-title" aria-describedby="checkin-desc">
+<div class="sheet-handle" aria-hidden="true"></div>
+<header class="sheet-header">
+<div>
+<h1 id="checkin-title" class="sheet-title">Buenos días, Alex</h1>
+<p id="checkin-desc" style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: var(--space-1);">¿Cómo te encuentras hoy?</p>
+</div>
+<button class="close-btn" aria-label="Cerrar" id="close-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+</header>
+
+<div class="sheet-content">
+<form id="checkin-form" novalidate>
+<div class="section">
+<h2 class="section-title">Estado emocional</h2>
+<div class="emotional-states" role="radiogroup" aria-label="Estado emocional">
+<button type="button" class="emotional-btn" role="radio" aria-checked="false" data-value="very_low"><span class="icon">😔</span><span class="label">Muy bajo</span></button>
+<button type="button" class="emotional-btn" role="radio" aria-checked="false" data-value="low"><span class="icon">😕</span><span class="label">Bajo</span></button>
+<button type="button" class="emotional-btn selected" role="radio" aria-checked="true" data-value="neutral"><span class="icon">😐</span><span class="label">Neutral</span></button>
+<button type="button" class="emotional-btn" role="radio" aria-checked="false" data-value="good"><span class="icon">😊</span><span class="label">Bueno</span></button>
+<button type="button" class="emotional-btn" role="radio" aria-checked="false" data-value="very_good"><span class="icon">😄</span><span class="label">Muy bueno</span></button>
+</div>
+</div>
+
+<div class="section">
+<h2 class="section-title">Energía</h2>
+<div class="slider-group">
+<div class="slider-label"><span>Energía</span><span class="slider-value" id="energy-value">7</span>/10</div>
+<input type="range" class="slider" min="1" max="10" value="7" id="energy-slider" aria-label="Nivel de energía" step="1">
+<div class="slider-labels"><span>Agotado</span><span>Normal</span><span>Lleno de energía</span></div>
+</div>
+</div>
+
+<div class="section">
+<h2 class="section-title">Estrés</h2>
+<div class="slider-group">
+<div class="slider-label"><span>Estrés</span><span class="slider-value" id="stress-value">4</span>/10</div>
+<input type="range" class="slider" min="1" max="10" value="4" id="stress-slider" aria-label="Nivel de estrés" step="1">
+<div class="slider-labels"><span>Relajado</span><span>Moderado</span><span>Muy estresado</span></div>
+</div>
+</div>
+
+<div class="section">
+<h2 class="section-title">Etiquetas</h2>
+<div class="tags-input" role="listbox" aria-label="Etiquetas">
+<span class="tag" role="option">trabajo <button type="button" class="tag-remove" aria-label="Eliminar trabajo">×</button></span>
+<span class="tag" role="option">enfoque <button type="button" class="tag-remove" aria-label="Eliminar enfoque">×</button></span>
+<input type="text" class="tag-input" placeholder="+ Añadir etiqueta" aria-label="Añadir etiqueta" id="tag-input">
+</div>
+</div>
+
+<div class="section">
+<h2 class="section-title">Nota (opcional)</h2>
+<textarea placeholder="¿Algo más que quieras anotar?" aria-label="Nota opcional" maxlength="500" id="notes"></textarea>
+<div class="char-count"><span id="char-count">0</span>/500</div>
+</div>
+</form>
+</div>
+
+<footer class="sheet-footer">
+<button type="button" class="btn btn-ghost" id="skip-btn">Omitir</button>
+<button type="submit" form="checkin-form" class="btn btn-primary" id="submit-btn" disabled>Guardar check-in</button>
+</footer>
+</div>
+
+<script>
+const overlay = document.getElementById('overlay');
+const sheet = document.querySelector('.bottom-sheet');
+const closeBtn = document.getElementById('close-btn');
+const skipBtn = document.getElementById('skip-btn');
+const submitBtn = document.getElementById('submit-btn');
+const energySlider = document.getElementById('energy-slider');
+const energyValue = document.getElementById('energy-value');
+const stressSlider = document.getElementById('stress-slider');
+const stressValue = document.getElementById('stress-value');
+const tagInput = document.getElementById('tag-input');
+const notes = document.getElementById('notes');
+const charCount = document.getElementById('char-count');
+
+let emotionalState = 'neutral';
+const tags = ['trabajo', 'enfoque'];
+
+function closeSheet() {
+  sheet.style.animation = 'slideUp 200ms ease-in reverse';
+  overlay.classList.remove('visible');
+  setTimeout(() => { sheet.style.animation = ''; }, 200);
+}
+
+function updateSubmit() {
+  const valid = emotionalState && energySlider.value > 0 && stressSlider.value > 0;
+  submitBtn.disabled = !valid;
+}
+
+document.querySelectorAll('.emotional-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.emotional-btn').forEach(b => {
+      b.classList.remove('selected');
+      b.setAttribute('aria-checked', 'false');
+    });
+    btn.classList.add('selected');
+    btn.setAttribute('aria-checked', 'true');
+    emotionalState = btn.dataset.value;
+    updateSubmit();
+  });
+});
+
+energySlider.addEventListener('input', () => { energyValue.textContent = energySlider.value; updateSubmit(); });
+stressSlider.addEventListener('input', () => { stressValue.textContent = stressSlider.value; updateSubmit(); });
+
+notes.addEventListener('input', () => { charCount.textContent = notes.value.length; });
+
+tagInput.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const trimmed = tagInput.value.trim();
+    if (trimmed && !tags.includes(trimmed)) {
+      tags.push(trimmed);
+      const span = document.createElement('span');
+      span.className = 'tag';
+      span.setAttribute('role', 'option');
+      span.innerHTML = trimmed + ' <button type="button" class="tag-remove" aria-label="Eliminar ' + trimmed + '">×</button>';
+      tagInput.parentNode.insertBefore(span, tagInput);
+      tagInput.value = '';
+    }
+  }
+});
+
+document.querySelector('.tags-input').addEventListener('click', (e) => {
+  if (e.target.classList.contains('tag-remove')) {
+    const tag = e.target.parentElement.textContent.replace('×', '').trim();
+    const idx = tags.indexOf(tag);
+    if (idx > -1) tags.splice(idx, 1);
+    e.target.parentElement.remove();
+  }
+});
+
+[closeBtn, skipBtn, overlay].forEach(el => el.addEventListener('click', closeSheet));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+
+document.getElementById('checkin-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = { emotionalState, energyLevel: parseInt(energySlider.value), stressLevel: parseInt(stressSlider.value), tags, notes: notes.value };
+  console.log('Check-in submitted:', data);
+  closeSheet();
+});
+
+overlay.classList.add('visible');
+</script>
+</body>
+</html>
