@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+import { program } from 'commander';
+import chalk from 'chalk';
+import { version } from '../package.json';
+import { checkinCommand } from './commands/checkin.js';
+import { stressCommand } from './commands/stress.js';
+import { breakCommand } from './commands/break.js';
+import { burnoutCommand } from './commands/burnout.js';
+import { settingsCommand } from './commands/settings.js';
+import { exportCommand } from './commands/export.js';
+import { healthCommand } from './commands/health.js';
+
+program
+  .name('ghc')
+  .description('Gentle Health Care - CLI companion for emotional well-being')
+  .version(version)
+  .helpOption('-h, --help', 'Show help')
+  .addHelpText('after', `
+Examples:
+  $ ghc checkin --interactive
+  $ ghc stress --log --level 7 --trigger "deadline"
+  $ ghc break --type micro --duration 5
+  $ ghc burnout --assess
+  $ ghc export --format json --output ./backup
+  $ ghc settings --show
+  $ ghc health --check
+`);
+
+program.addCommand(checkinCommand);
+program.addCommand(stressCommand);
+program.addCommand(breakCommand);
+program.addCommand(burnoutCommand);
+program.addCommand(settingsCommand);
+program.addCommand(exportCommand);
+program.addCommand(healthCommand);
+
+program.parseAsync(process.argv).catch((error) => {
+  console.error(chalk.red('Error:'), error.message);
+  process.exit(1);
+});
