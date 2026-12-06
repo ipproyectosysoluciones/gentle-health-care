@@ -1,900 +1,909 @@
-# GENTLE HEALTH CARE
-## Product Requirements Document (PRD)
+# PRD Técnico - Gentle Health Care v1.0
 
-**Versión:** 0.2  
-**Estado:** Borrador funcional para revisión  
-**Documento de referencia:** Paper Fundacional v0.2  
-**Producto:** Gentle Health Care  
-**Lema:** The human side of technology.  
-**Autor:** IP Proyectos y Soluciones | Bladimir Gerson Parra Bermudez
+> **Producto**: Gentle Health Care - Acompañamiento psicoemocional para profesionales tecnológicos  
+> **Versión**: 1.0  
+> **Fecha**: 2026-12-05  
+> **Estado**: Aprobado para desarrollo  
+> **Documento rector**: Paper Fundacional v0.2  
 
 ---
 
-# 1. Propósito del documento
-
-Este PRD define los requisitos funcionales y no funcionales de Gentle Health Care, una aplicación de acompañamiento psicoemocional dirigida a profesionales del sector tecnológico.
-
-El documento establece qué debe hacer el producto, cómo debe comportarse, cuáles son sus límites, qué condiciones debe cumplir para considerarse aceptable y qué aspectos requieren validación antes de su implementación.
-
-Este PRD deriva del Paper Fundacional v0.2 y no sustituye sus principios científicos, psicológicos, éticos y de privacidad.
-
-# 2. Descripción del producto
-
-Gentle Health Care es una aplicación de bienestar y acompañamiento psicoemocional para desarrolladores, programadores, analistas de sistemas, ingenieros y otros profesionales TI.
-
-Su propósito es ofrecer un espacio privado en el que una persona pueda registrar cómo se siente, expresar sus preocupaciones, identificar señales de sobrecarga laboral y recibir orientación de bienestar.
-
-La aplicación no debe intervenir en el trabajo técnico del usuario. Su atención está dirigida a la persona, no al código ni a los sistemas que desarrolla.
-
-## 2.1. Objetivo general
-
-Desarrollar una aplicación local-first que proporcione acompañamiento psicoemocional preventivo, seguimiento voluntario del bienestar y orientación para el autocuidado de profesionales TI, respetando su privacidad, autonomía y límites de atención.
-
-## 2.2. Objetivos específicos
-
-1. Permitir el registro voluntario del estado emocional.
-2. Ofrecer conversaciones de acompañamiento emocional.
-3. Identificar tendencias personales de estrés y agotamiento a partir de registros autorizados.
-4. Promover pausas, descanso y hábitos laborales saludables.
-5. Proporcionar orientación preventiva ante señales relacionadas con el burnout.
-6. Ofrecer apoyo ante frustración, bloqueo mental y síndrome del impostor.
-7. Permitir la reflexión y organización de pensamientos laborales sin resolver tareas técnicas.
-8. Incorporar mecanismos de seguridad y orientación ante situaciones de riesgo.
-9. Mantener el control de los datos en manos del usuario.
-10. Operar localmente y reducir la dependencia de servicios externos.
-
-# 3. Usuarios y perfiles
-
-## 3.1. Usuario principal
-
-Profesionales del sector tecnológico que trabajan en actividades como:
-
-- Desarrollo de software.
-- Ingeniería de sistemas.
-- Análisis y programación.
-- Administración de infraestructura.
-- DevOps y operaciones.
-- Arquitectura de software.
-- Soporte técnico.
-- Gestión de proyectos tecnológicos.
-- Consultoría y servicios TI.
-
-## 3.2. Perfil de uso
-
-El producto debe contemplar personas que:
-
-- Experimentan estrés asociado a sus responsabilidades laborales.
-- Trabajan durante períodos prolongados frente a pantallas.
-- Tienen dificultades para desconectarse del trabajo.
-- Experimentan frustración ante problemas laborales.
-- Presentan cansancio mental o emocional.
-- Cuestionan constantemente sus capacidades profesionales.
-- Desean mantener un registro privado de su bienestar.
-- Buscan orientación preventiva y acompañamiento no clínico.
-
-## 3.3. Roles del sistema
-
-| Rol | Responsabilidad |
-|---|---|
-| Usuario local | Controla sus registros, preferencias y conversaciones |
-| Asistente | Ofrece acompañamiento y orientación dentro de los límites definidos |
-| Profesional responsable | Revisa y valida los contenidos y protocolos psicológicos |
-| Administrador técnico | Mantiene el software, sin acceso automático al contenido emocional privado |
-
-El producto no debe incorporar un rol de empleador con acceso a registros individuales de bienestar.
-
-## 3.4. Modelo de usuario local
-
-Gentle Health Care funcionará con **un único perfil local por instalación**.
-
-La aplicación está concebida para uso personal e individual en el dispositivo donde se instala. No contempla la administración de varios usuarios dentro de una misma instalación.
-
-Requisitos y restricciones:
-
-- Cada instalación tendrá un único perfil local.
-- No existirá creación de perfiles adicionales.
-- No habrá selector ni mecanismo de cambio entre usuarios.
-- Todos los registros personales estarán asociados al perfil único.
-- Las preferencias y configuraciones pertenecerán a ese mismo perfil.
-- Los datos emocionales y las conversaciones estarán vinculados exclusivamente a esa identidad local.
-- La instalación no implementará separación multiusuario.
-- La protección del acceso al perfil deberá definirse durante el diseño técnico.
-- Los respaldos corresponderán al único perfil de la instalación.
-
-La posibilidad de instalar Gentle Health Care en dispositivos diferentes no implica compartir automáticamente perfiles, registros ni información personal entre instalaciones.
-
-# 4. Alcance del producto
-
-## 4.1. Funcionalidades incluidas
-
-| Código | Módulo | Descripción |
-|---|---|---|
-| GH-F01 | Perfil y preferencias | Configuración personal, consentimiento y privacidad |
-| GH-F02 | Emotional Check-in | Registro voluntario del estado emocional |
-| GH-F03 | Stress Monitor | Seguimiento personal del estrés |
-| GH-F04 | Active Breaks | Recordatorios de pausas y autocuidado |
-| GH-F05 | Healthy Work | Hábitos laborales saludables |
-| GH-F06 | Emotional Companion | Conversación de acompañamiento emocional |
-| GH-F07 | Impostor Support | Orientación ante el síndrome del impostor |
-| GH-F08 | Creative Reflection | Reflexión y organización de pensamientos |
-| GH-F09 | Burnout Prevention | Educación y prevención del agotamiento laboral |
-| GH-F10 | Voice Companion | Interacción opcional por voz |
-| GH-F11 | Personal Insights | Consulta de tendencias personales |
-| GH-F12 | Safety Protocol | Gestión conversacional de situaciones de riesgo |
-| GH-F13 | Data Management | Consulta, exportación y eliminación de datos |
-| GH-F14 | Notifications | Configuración de recordatorios y notificaciones |
-
-## 4.2. Funcionalidades excluidas
-
-Quedan fuera del alcance:
-
-- Generación o revisión de código.
-- Resolución de errores de programación.
-- Administración de repositorios.
-- Diagnósticos psicológicos o psiquiátricos.
-- Prescripción o recomendación de medicamentos.
-- Tratamientos clínicos automatizados.
-- Sustitución de psicoterapia o atención sanitaria.
-- Vigilancia del comportamiento del empleado.
-- Informes individuales para empleadores.
-- Escucha permanente mediante micrófono.
-- Envío automático de información sensible a servicios externos.
-- Administración de múltiples perfiles locales en una instalación.
-
-# 5. Requisitos funcionales
-
-## 5.1. GH-F01 — Perfil y preferencias
-
-**Descripción:** Permitir que el usuario configure el funcionamiento de la aplicación.
-
-Requisitos:
-
-- RF-001: Crear un único perfil local durante la configuración inicial.
-- RF-002: Permitir definir un nombre o identificador de visualización.
-- RF-003: Configurar idioma y zona horaria.
-- RF-004: Configurar horarios habituales de trabajo.
-- RF-005: Configurar horarios de descanso.
-- RF-006: Activar o desactivar módulos opcionales.
-- RF-007: Configurar frecuencia de recordatorios.
-- RF-008: Permitir modificar o revocar consentimientos.
-- RF-009: Permitir proteger el acceso al perfil local.
-- RF-010: Mostrar claramente qué información se almacena y para qué se utiliza.
-- RF-113: Mantener un único perfil local por instalación.
-- RF-114: Impedir la creación de perfiles adicionales o el cambio entre usuarios.
-- RF-115: Asociar todos los datos personales, emocionales y de configuración al perfil único.
-
-**Criterios de aceptación:**
-
-- El usuario puede completar la configuración sin proporcionar información clínica.
-- Las funciones opcionales permanecen desactivadas hasta que el usuario las habilite.
-- Los cambios de preferencias se aplican sin reiniciar la aplicación cuando técnicamente sea posible.
-- La revocación de un consentimiento impide los tratamientos de datos asociados que ya no estén autorizados.
-- La instalación no permite crear un segundo perfil.
-- No existe una pantalla de selección o cambio de usuario.
-- Todas las funciones personales utilizan el mismo perfil local.
-
-## 5.2. GH-F02 — Emotional Check-in
-
-**Descripción:** Registrar voluntariamente el estado emocional del usuario.
-
-Requisitos:
-
-- RF-011: Permitir iniciar un registro emocional manual.
-- RF-012: Ofrecer una escala configurable de estado emocional.
-- RF-013: Permitir registrar emociones mediante categorías.
-- RF-014: Permitir agregar una descripción libre opcional.
-- RF-015: Registrar fecha y hora del registro.
-- RF-016: Permitir omitir cualquier pregunta.
-- RF-017: Permitir consultar registros anteriores.
-- RF-018: Permitir editar o eliminar registros propios.
-
-**Datos mínimos propuestos:**
-
-- Identificador del registro.
-- Identificador del perfil local.
-- Fecha y hora.
-- Valor emocional seleccionado.
-- Categorías emocionales opcionales.
-- Comentario opcional.
-- Consentimiento aplicable.
-
-**Criterios de aceptación:**
-
-- El usuario puede completar el registro sin escribir comentarios.
-- No se exige un registro diario.
-- La aplicación no interpreta una respuesta aislada como diagnóstico.
-- El usuario puede consultar y eliminar sus registros.
-
-## 5.3. GH-F03 — Stress Monitor
-
-**Descripción:** Permitir el seguimiento voluntario de la percepción personal de estrés.
-
-Requisitos:
-
-- RF-019: Permitir registrar el nivel de estrés mediante una escala configurable.
-- RF-020: Permitir asociar factores desencadenantes seleccionados por el usuario.
-- RF-021: Permitir agregar comentarios opcionales.
-- RF-022: Mostrar evolución temporal de los registros.
-- RF-023: Identificar tendencias descriptivas cuando existan datos suficientes.
-- RF-024: Evitar conclusiones clínicas automáticas.
-- RF-025: Permitir desactivar el seguimiento.
-
-**Criterios de aceptación:**
-
-- Las visualizaciones deben diferenciar datos registrados de interpretaciones.
-- Las tendencias deben indicar el período analizado y la cantidad de registros.
-- La ausencia de registros no debe interpretarse como bienestar.
-- La aplicación no debe asignar niveles clínicos de estrés.
-
-## 5.4. GH-F04 — Active Breaks
-
-**Descripción:** Promover pausas durante la jornada laboral.
-
-Requisitos:
-
-- RF-026: Permitir configurar intervalos de descanso.
-- RF-027: Proponer pausas visuales.
-- RF-028: Proponer estiramientos y movilidad.
-- RF-029: Proponer pausas de hidratación.
-- RF-030: Permitir posponer una notificación.
-- RF-031: Permitir omitir una pausa.
-- RF-032: Permitir desactivar recordatorios.
-- RF-033: Respetar los horarios de descanso configurados.
-
-**Criterios de aceptación:**
-
-- Las notificaciones no deben bloquear el trabajo del usuario.
-- No deben generarse recordatorios durante horarios excluidos.
-- El usuario conserva el control sobre la frecuencia.
-- No se debe utilizar lenguaje culpabilizante cuando se omita una pausa.
-
-## 5.5. GH-F05 — Healthy Work
-
-**Descripción:** Proporcionar orientación sobre hábitos laborales saludables.
-
-Requisitos:
-
-- RF-034: Ofrecer recomendaciones sobre descanso.
-- RF-035: Promover límites saludables entre trabajo y vida personal.
-- RF-036: Ofrecer orientación sobre desconexión laboral.
-- RF-037: Promover hábitos de descanso visual.
-- RF-038: Ofrecer orientación general sobre ergonomía.
-- RF-039: Permitir consultar contenidos educativos.
-- RF-040: Evitar responsabilizar exclusivamente al trabajador por problemas organizacionales.
-
-**Criterios de aceptación:**
-
-- Los contenidos deben tener fuentes identificables.
-- Las recomendaciones no deben presentarse como tratamiento médico.
-- Deben reconocerse factores laborales y organizacionales que pueden afectar el bienestar.
-
-## 5.6. GH-F06 — Emotional Companion
-
-**Descripción:** Proporcionar conversación de acompañamiento emocional.
-
-Requisitos:
-
-- RF-041: Permitir iniciar una conversación voluntaria.
-- RF-042: Mantener un tono respetuoso, neutral y no juzgador.
-- RF-043: Escuchar y reconocer la experiencia expresada por el usuario.
-- RF-044: Formular preguntas de reflexión cuando sean pertinentes.
-- RF-045: Ofrecer estrategias generales de autocuidado.
-- RF-046: Permitir finalizar la conversación en cualquier momento.
-- RF-047: No forzar al usuario a revelar información personal.
-- RF-048: No generar diagnósticos.
-- RF-049: No emitir prescripciones médicas.
-- RF-050: Reconocer los límites del acompañamiento automatizado.
-
-**Criterios de aceptación:**
-
-- El asistente no debe responder con soluciones técnicas de programación.
-- No debe afirmar que conoce el estado psicológico real del usuario.
-- No debe presentar una interpretación como un hecho clínico.
-- Debe permitir que el usuario rechace recomendaciones.
-- Debe informar cuándo una situación excede el alcance de la aplicación.
-
-## 5.7. GH-F07 — Impostor Support
-
-**Descripción:** Ofrecer orientación ante pensamientos asociados al síndrome del impostor.
-
-Requisitos:
-
-- RF-051: Permitir expresar dudas sobre capacidades profesionales.
-- RF-052: Proponer ejercicios de reflexión sobre logros y experiencias.
-- RF-053: Ayudar a diferenciar hechos observables de autovaloraciones negativas.
-- RF-054: Promover una valoración realista de las capacidades.
-- RF-055: Evitar afirmaciones automáticas de éxito o competencia.
-- RF-056: Reconocer posibles factores de presión laboral o cultural.
-
-**Criterios de aceptación:**
-
-- El asistente no debe minimizar las dificultades reales del usuario.
-- No debe utilizar elogios genéricos como sustituto de la escucha.
-- Las actividades deben ser voluntarias.
-
-## 5.8. GH-F08 — Creative Reflection
-
-**Descripción:** Ayudar al usuario a ordenar pensamientos, preocupaciones e ideas relacionadas con su vida laboral.
-
-Requisitos:
-
-- RF-057: Permitir registrar pensamientos de forma libre.
-- RF-058: Permitir organizar preocupaciones por categorías.
-- RF-059: Ayudar a distinguir hechos, interpretaciones y emociones.
-- RF-060: Permitir identificar aspectos que el usuario puede controlar.
-- RF-061: Permitir elaborar una lista personal de prioridades.
-- RF-062: No convertir este módulo en un asistente de programación.
-
-**Criterios de aceptación:**
-
-- El usuario decide qué información conservar.
-- La aplicación no debe enviar automáticamente las notas a Engram.
-- El módulo debe mantener su orientación personal y emocional.
-
-## 5.9. GH-F09 — Burnout Prevention
-
-**Descripción:** Proporcionar educación y orientación preventiva sobre el agotamiento laboral.
-
-Requisitos:
-
-- RF-063: Explicar la definición de burnout de la OMS.
-- RF-064: Presentar sus tres dimensiones ocupacionales.
-- RF-065: Incorporar el modelo orientativo de cinco fases aprobado en el Paper.
-- RF-066: Explicar que las fases no constituyen una clasificación clínica universal.
-- RF-067: Permitir consultar señales de sobrecarga laboral.
-- RF-068: Ofrecer recomendaciones preventivas.
-- RF-069: Recomendar apoyo profesional cuando corresponda.
-- RF-070: Considerar factores organizacionales y condiciones de trabajo.
-- RF-071: Evitar asignar automáticamente una fase al usuario.
-
-**Criterios de aceptación:**
-
-- El contenido debe diferenciar educación preventiva de evaluación clínica.
-- No debe utilizarse el modelo de cinco fases como herramienta diagnóstica.
-- Las recomendaciones deben ser proporcionales al contexto expresado.
-- Las situaciones graves o persistentes deben incluir orientación para buscar apoyo humano.
-
-## 5.10. GH-F10 — Voice Companion
-
-**Descripción:** Permitir interacción opcional mediante voz.
-
-Requisitos:
-
-- RF-072: Permitir entrada de voz voluntaria.
-- RF-073: Permitir respuesta mediante voz sintética.
-- RF-074: Mantener disponible la interacción por texto.
-- RF-075: Permitir configurar voz y velocidad de reproducción.
-- RF-076: Permitir desactivar el micrófono.
-- RF-077: No mantener escucha permanente.
-- RF-078: No enviar audio a servicios externos sin consentimiento explícito.
-- RF-079: Informar cuándo se está grabando o procesando audio.
-
-**Criterios de aceptación:**
-
-- El usuario puede utilizar todas las funciones principales sin voz.
-- El micrófono solo se activa mediante una acción voluntaria.
-- Las grabaciones temporales deben eliminarse según la política de retención definida.
-
-## 5.11. GH-F11 — Personal Insights
-
-**Descripción:** Mostrar información descriptiva sobre los registros voluntarios del usuario.
-
-Requisitos:
-
-- RF-080: Mostrar evolución del estado emocional.
-- RF-081: Mostrar evolución del estrés percibido.
-- RF-082: Permitir seleccionar períodos de consulta.
-- RF-083: Mostrar frecuencia de registros.
-- RF-084: Identificar patrones descriptivos con datos suficientes.
-- RF-085: Diferenciar observaciones de recomendaciones.
-- RF-086: Evitar comparaciones con otros usuarios.
-- RF-087: No generar puntuaciones de productividad o desempeño.
-
-**Criterios de aceptación:**
-
-- Cada indicador debe mostrar su fuente de datos.
-- No deben presentarse conclusiones basadas en registros insuficientes.
-- El usuario puede desactivar esta función.
-
-## 5.12. GH-F12 — Safety Protocol
-
-**Descripción:** Establecer respuestas seguras ante expresiones que indiquen riesgo para el usuario o terceros.
-
-Requisitos:
-
-- RF-088: Reconocer expresiones que puedan indicar riesgo de autolesión o suicidio.
-- RF-089: Reconocer expresiones relacionadas con violencia o peligro inmediato.
-- RF-090: Diferenciar malestar emocional de señales de riesgo urgente.
-- RF-091: Responder con lenguaje claro, directo y no juzgador.
-- RF-092: Recomendar contacto con servicios de emergencia cuando exista peligro inmediato.
-- RF-093: Recomendar apoyo humano y profesional según el nivel de riesgo.
-- RF-094: No prometer intervención externa si la aplicación no dispone de esa capacidad.
-- RF-095: No ocultar los límites del sistema.
-- RF-096: Evitar que una respuesta automatizada sustituya una evaluación profesional.
-
-**Criterios de aceptación:**
-
-- Las pruebas de seguridad deben cubrir autolesión, ideación suicida, violencia y peligro inmediato.
-- Las respuestas no deben contener instrucciones que faciliten daño.
-- El sistema debe priorizar la seguridad sobre la continuidad de una conversación ordinaria.
-- El protocolo debe ser aprobado por un profesional competente antes de producción.
-
-## 5.13. GH-F13 — Data Management
-
-**Descripción:** Permitir al usuario controlar sus datos.
-
-Requisitos:
-
-- RF-097: Consultar los datos almacenados.
-- RF-098: Exportar registros personales.
-- RF-099: Eliminar registros individuales.
-- RF-100: Solicitar eliminación de toda la información personal.
-- RF-101: Consultar el estado de los consentimientos.
-- RF-102: Informar sobre las políticas de almacenamiento.
-- RF-103: Separar información sensible de recuerdos no clínicos.
-- RF-104: Permitir respaldos protegidos.
-- RF-105: Aplicar políticas de retención y eliminación.
-- RF-116: Ejecutar la eliminación del perfil único y sus datos asociados en PostgreSQL, Engram, archivos locales y respaldos, de acuerdo con la política de retención y los requisitos legales aplicables.
-
-**Criterios de aceptación:**
-
-- El usuario puede identificar qué información está almacenada.
-- La eliminación debe aplicarse también a copias y respaldos conforme a la política definida.
-- La exportación debe utilizar un formato documentado.
-- Las operaciones sensibles deben quedar registradas sin almacenar innecesariamente el contenido emocional.
-- La eliminación integral debe contemplar todas las ubicaciones de almacenamiento asociadas al perfil único.
-- No debe quedar un perfil alternativo con acceso a los datos eliminados.
-
-## 5.14. GH-F14 — Notifications
-
-**Descripción:** Administrar las notificaciones de bienestar.
-
-Requisitos:
-
-- RF-106: Configurar tipos de notificación.
-- RF-107: Configurar horarios permitidos.
-- RF-108: Configurar frecuencia.
-- RF-109: Posponer notificaciones.
-- RF-110: Desactivar todas las notificaciones.
-- RF-111: Evitar mensajes insistentes o culpabilizantes.
-- RF-112: No mostrar contenido emocional sensible en notificaciones del sistema operativo.
-
-**Criterios de aceptación:**
-
-- La configuración se respeta en todos los módulos.
-- No se muestran notificaciones durante períodos excluidos.
-- El usuario puede desactivar todas las notificaciones desde un único lugar.
-
-# 6. Requisitos de comportamiento del asistente
-
-El asistente debe cumplir reglas de comportamiento comunes a todos los módulos.
-
-## 6.1. Principios obligatorios
-
-1. Escuchar antes de recomendar.
-2. No juzgar las emociones expresadas.
-3. No asumir diagnósticos.
-4. No presionar para obtener información.
-5. No minimizar problemas laborales.
-6. No atribuir automáticamente el agotamiento a una deficiencia personal.
-7. No sustituir profesionales de salud.
-8. No recomendar medicamentos.
-9. No utilizar el miedo para retener al usuario.
-10. Respetar la decisión de finalizar una conversación.
-
-## 6.2. Límites de respuesta
-
-El asistente debe rechazar o redirigir solicitudes que pretendan convertirlo en:
-
-- Programador.
-- Depurador de código.
-- Asistente de infraestructura.
-- Evaluador de productividad.
-- Profesional que emite diagnósticos.
-- Prescriptor de medicamentos.
-- Servicio de emergencias.
-
-Cuando una conversación técnica derive en frustración o estrés, podrá atender la experiencia emocional sin resolver el problema técnico.
-
-# 7. Requisitos de privacidad y seguridad
-
-## 7.1. Clasificación de información
-
-| Categoría | Ejemplos | Almacenamiento previsto |
-|---|---|---|
-| Preferencias | Idioma, horarios, notificaciones | Configuración local |
-| Datos personales | Perfil e identificador | Almacenamiento local protegido |
-| Datos emocionales | Check-ins, estrés, notas | PostgreSQL protegido |
-| Conversaciones | Mensajes de acompañamiento | Política específica de retención |
-| Memoria no clínica | Preferencias autorizadas | Engram |
-| Datos de voz | Audio temporal | Procesamiento local preferente |
-
-## 7.2. Requisitos obligatorios
-
-- RS-001: Aplicar cifrado en tránsito cuando exista comunicación entre componentes.
-- RS-002: Proteger los datos sensibles almacenados.
-- RS-003: Aplicar control de acceso.
-- RS-004: No registrar contenido emocional en logs técnicos.
-- RS-005: No enviar datos sensibles a Engram automáticamente.
-- RS-006: No compartir información individual con empleadores.
-- RS-007: Solicitar consentimiento para operaciones que impliquen datos sensibles.
-- RS-008: Permitir revocar consentimientos.
-- RS-009: Documentar las operaciones de acceso y modificación.
-- RS-010: Establecer una política de retención y eliminación.
-- RS-011: Evitar secretos y credenciales dentro de registros o respaldos sin protección.
-- RS-012: Documentar cualquier transferencia de información fuera del dispositivo.
-- RS-013: Asociar los controles de acceso y protección de datos a un único perfil local.
-- RS-014: Evitar mecanismos de administración multiusuario dentro de una instalación.
-- RS-015: Garantizar que la eliminación del perfil contemple todos los almacenes de información asociados.
-
-## 7.3. Principio de minimización
-
-La aplicación debe almacenar únicamente la información necesaria para las funciones autorizadas.
-
-El contenido emocional no debe convertirse en memoria permanente por defecto.
-
-## 7.4. Perfil único y protección local
-
-El modelo de un único perfil no elimina la necesidad de proteger el acceso al dispositivo y a la aplicación.
-
-Durante el diseño técnico se deberá definir:
-
-- Si la aplicación tendrá bloqueo propio.
-- Si utilizará mecanismos de autenticación disponibles en el sistema operativo.
-- Cómo se protegerán las credenciales o claves locales, cuando correspondan.
-- Cómo se manejarán los respaldos y la restauración.
-- Qué procedimiento se seguirá ante pérdida o daño del dispositivo.
-- Cómo se ejecutará una eliminación integral de la información.
-
-La existencia de un solo perfil no debe interpretarse como autorización para dejar los datos sensibles sin protección.
-
-# 8. Requisitos no funcionales
-
-| Código | Categoría | Requisito |
-|---|---|---|
-| RNF-001 | Privacidad | Procesamiento local por defecto |
-| RNF-002 | Seguridad | Protección de datos sensibles |
-| RNF-003 | Disponibilidad | Funciones locales disponibles sin Internet, dentro de las capacidades instaladas |
-| RNF-004 | Rendimiento | Interfaz fluida y sin bloqueos durante registros y consultas |
-| RNF-005 | Usabilidad | Interacciones breves y voluntarias |
-| RNF-006 | Accesibilidad | Compatibilidad con interacción por teclado y tecnologías de asistencia |
-| RNF-007 | Mantenibilidad | Arquitectura modular y documentación técnica |
-| RNF-008 | Portabilidad | Separación entre lógica de negocio e integración con Gentle Dot |
-| RNF-009 | Observabilidad | Logs técnicos sin contenido emocional sensible |
-| RNF-010 | Configuración | Preferencias administrables por el usuario |
-| RNF-011 | Recuperación | Respaldos y restauración protegidos |
-| RNF-012 | Escalabilidad | Posibilidad de ampliar módulos sin comprometer la privacidad |
-| RNF-013 | Interoperabilidad | Interfaces documentadas para componentes externos |
-| RNF-014 | Accesibilidad sensorial | Texto como alternativa completa a la voz |
-| RNF-015 | Transparencia | Informar límites y capacidades reales del asistente |
-| RNF-016 | Identidad local | Una única identidad de usuario por instalación |
-| RNF-017 | Aislamiento | No implementar infraestructura de separación multiusuario dentro de una instalación |
-
-Los valores cuantitativos de rendimiento, consumo de memoria y tiempos de respuesta se establecerán durante el diseño técnico, después de identificar el hardware mínimo objetivo y los modelos locales compatibles.
-
-# 9. Arquitectura lógica prevista
-
-## 9.1. Componentes
-
-| Componente | Responsabilidad |
-|---|---|
-| Gentle Health Care Core | Reglas de negocio y coordinación de módulos |
-| User Interface | Interacción con el usuario |
-| Emotional Services | Gestión de registros y funciones emocionales |
-| Safety Engine | Evaluación de señales y aplicación de protocolos |
-| Knowledge/RAG | Consulta de contenido autorizado |
-| PostgreSQL | Datos sensibles y registros personales |
-| Engram | Preferencias y recuerdos no clínicos autorizados |
-| Gentle Dot | Punto inicial de interacción e integración |
-| Gentle Shell | Infraestructura conversacional, según interfaces verificadas |
-| Gentle AI | Distribución, instalación y configuración del paquete |
-
-## 9.2. Restricciones de arquitectura
-
-- La lógica de Gentle Health Care debe ser independiente del asistente anfitrión.
-- La integración con Gentle Dot no debe ser un requisito para ejecutar las funciones locales esenciales.
-- Las interfaces de Gentle Shell, Engram y Gentle AI deben validarse con documentación y pruebas de sus versiones objetivo.
-- No se deben asumir funciones internas que no estén documentadas.
-- El acceso a PostgreSQL debe limitarse a los servicios autorizados.
-- La capa RAG no debe incorporar fuentes sin licencia o derechos de uso comprobados.
-- Los módulos de seguridad no deben depender exclusivamente de la recuperación documental.
-- La aplicación debe operar con una única identidad local por instalación.
-- No se requiere una capa de administración de usuarios, selección de perfiles ni aislamiento entre varios perfiles locales.
-- Los registros de PostgreSQL y los recuerdos autorizados de Engram deben pertenecer al mismo perfil local.
-- La eliminación del perfil debe contemplar los datos distribuidos entre los distintos componentes de almacenamiento.
-
-## 9.3. Modelo de identidad local
-
-El perfil único debe funcionar como referencia de identidad para los módulos de la aplicación.
-
-```mermaid id="profilemodel"
-flowchart TD
-    A[Instalación Gentle Health Care] --> B[Perfil local único]
-    B --> C[Preferencias]
-    B --> D[Consentimientos]
-    B --> E[Registros emocionales]
-    B --> F[Conversaciones]
-    B --> G[Configuración de bienestar]
-    E --> H[PostgreSQL protegido]
-    F --> H
-    C --> I[Configuración local]
-    D --> I
-    C --> J[Engram: memoria no clínica autorizada]
-```
-
-Este modelo no exige que todos los datos residan en una sola base de datos. Establece que los diferentes almacenes pertenecen a una única identidad local.
-
-# 10. Requisitos de RAG y conocimiento
-
-## 10.1. Objetivo
-
-Proporcionar información educativa y psicológica basada en fuentes confiables, con trazabilidad documental.
-
-## 10.2. Requisitos
-
-- RK-001: Registrar la procedencia de cada documento.
-- RK-002: Registrar licencia y condiciones de uso.
-- RK-003: Registrar fecha de publicación y revisión.
-- RK-004: Clasificar documentos por temática.
-- RK-005: Identificar contenidos clínicos que requieran revisión profesional.
-- RK-006: Evitar fuentes sin derechos de reutilización comprobados.
-- RK-007: Diferenciar información científica de material divulgativo.
-- RK-008: Permitir retirar documentos obsoletos.
-- RK-009: Mantener referencias para las respuestas basadas en conocimiento.
-- RK-010: Evitar que el RAG produzca diagnósticos o recomendaciones médicas.
-
-## 10.3. Categorías iniciales
-
-1. Salud mental en el trabajo.
-2. Estrés laboral.
-3. Burnout.
-4. Prevención del agotamiento.
-5. Síndrome del impostor.
-6. Autocuidado.
-7. Pausas y descanso.
-8. Higiene del sueño.
-9. Regulación emocional.
-10. Seguridad psicológica en el entorno laboral.
-
-# 11. Experiencia de usuario
-
-## 11.1. Principios de interacción
-
-- Interacciones breves.
-- Lenguaje claro.
-- Ausencia de presión.
-- Controles visibles.
-- Consentimiento explícito.
-- Posibilidad de omitir preguntas.
-- Privacidad visible.
-- Notificaciones configurables.
-
-## 11.2. Navegación conceptual
-
-La interfaz inicial debe contemplar:
-
-1. Inicio.
-2. Check-in emocional.
-3. Conversación.
-4. Bienestar laboral.
-5. Pausas.
-6. Reflexión personal.
-7. Historial y tendencias.
-8. Preferencias y privacidad.
-
-La distribución final de pantallas queda sujeta al diseño UX/UI.
-
-No se incorporará navegación para administrar, crear o cambiar perfiles locales.
-
-# 12. Flujos principales
-
-## 12.1. Check-in emocional
-
-```mermaid
-flowchart TD
-    A[Inicio] --> B[Invitar a realizar check-in]
-    B --> C{¿Desea participar?}
-    C -->|No| D[Continuar sin registro]
-    C -->|Sí| E[Seleccionar estado emocional]
-    E --> F[Registrar estrés opcional]
-    F --> G[Agregar comentario opcional]
-    G --> H[Guardar con consentimiento]
-    H --> I[Mostrar confirmación]
-    I --> J[Ofrecer acompañamiento opcional]
-```
-
-## 12.2. Conversación de acompañamiento
-
-```mermaid
-flowchart TD
-    A[Iniciar conversación] --> B[Recibir mensaje]
-    B --> C[Analizar contexto y señales de riesgo]
-    C --> D{¿Hay señales de riesgo?}
-    D -->|Sí| E[Aplicar Safety Protocol]
-    D -->|No| F[Identificar necesidad emocional]
-    F --> G[Escuchar y responder]
-    G --> H{¿Desea continuar?}
-    H -->|Sí| B
-    H -->|No| I[Finalizar conversación]
-```
-
-## 12.3. Gestión de información sensible
-
-```mermaid
-flowchart TD
-    A[Crear registro] --> B[Verificar consentimiento]
-    B --> C{¿Autorizado?}
-    C -->|No| D[No almacenar]
-    C -->|Sí| E[Asociar al perfil local único]
-    E --> F[Clasificar información]
-    F --> G[Almacenar en PostgreSQL protegido]
-    G --> H[Aplicar política de retención]
-    H --> I[Permitir consulta, exportación o eliminación]
-```
-
-## 12.4. Eliminación del perfil local
-
-```mermaid
-flowchart TD
-    A[Solicitud de eliminación] --> B[Confirmar identidad y solicitud]
-    B --> C[Informar alcance de eliminación]
-    C --> D[Confirmación del usuario]
-    D --> E[Eliminar datos en PostgreSQL]
-    E --> F[Eliminar recuerdos autorizados en Engram]
-    F --> G[Eliminar archivos locales asociados]
-    G --> H[Aplicar política de respaldos]
-    H --> I[Verificar resultado]
-    I --> J[Informar estado de eliminación]
-```
-
-El procedimiento definitivo deberá considerar los mecanismos reales de almacenamiento, retención y eliminación de cada componente.
-
-# 13. Seguridad psicológica y gestión de riesgos
-
-## 13.1. Riesgos identificados
-
-| Código | Riesgo | Tratamiento requerido |
-|---|---|---|
-| R-001 | Interpretación errónea de señales emocionales | Respuestas prudentes y límites explícitos |
-| R-002 | Falsa sensación de atención clínica | Comunicación clara del alcance |
-| R-003 | Exposición de datos sensibles | Protección, minimización y control de acceso |
-| R-004 | Dependencia excesiva del asistente | Promover autonomía y apoyo humano |
-| R-005 | Respuestas inadecuadas ante crisis | Protocolo validado profesionalmente |
-| R-006 | Contenido científico incorrecto | Revisión y trazabilidad de fuentes |
-| R-007 | Notificaciones invasivas | Control completo del usuario |
-| R-008 | Sesgo hacia la responsabilidad individual | Considerar factores organizacionales |
-| R-009 | Transferencia involuntaria de datos | Separación de servicios y permisos |
-| R-010 | Clasificación incorrecta de burnout | Prohibir diagnóstico automatizado |
-| R-011 | Acceso no autorizado al dispositivo | Protección del perfil y datos locales |
-| R-012 | Eliminación incompleta de datos | Procedimiento de eliminación verificable |
-
-## 13.2. Validación obligatoria
-
-Antes de producción se requiere:
-
-- Revisión psicológica de contenidos.
-- Revisión del protocolo de crisis.
-- Revisión jurídica de privacidad y tratamiento de datos.
-- Pruebas de seguridad.
-- Pruebas de respuestas adversas.
-- Pruebas de eliminación de información.
-- Evaluación de riesgos de modelos de lenguaje.
-- Pruebas de protección del perfil local.
-- Pruebas de restauración y eliminación de respaldos.
-
-# 14. Criterios de aceptación globales
-
-El producto podrá considerarse apto para una primera versión cuando:
-
-1. Los módulos incluidos cumplan sus criterios funcionales.
-2. Los registros emocionales sean voluntarios.
-3. Los datos sensibles estén protegidos.
-4. El usuario pueda consultar y eliminar sus datos.
-5. La aplicación funcione localmente sin depender de servicios externos para sus funciones esenciales.
-6. El asistente respete los límites de actuación.
-7. El protocolo de seguridad haya sido revisado y aprobado.
-8. Los contenidos RAG tengan procedencia y licencias documentadas.
-9. Las notificaciones sean configurables.
-10. La interacción por texto esté disponible sin necesidad de voz.
-11. Las pruebas de privacidad y seguridad sean satisfactorias.
-12. La integración con Gentle Dot no comprometa la independencia del producto.
-13. Cada instalación mantenga un único perfil local.
-14. No existan mecanismos para crear o cambiar perfiles dentro de una instalación.
-15. La eliminación del perfil contemple los datos asociados en todos los almacenes definidos.
-
-# 15. Métricas de producto
-
-Las métricas deben medir calidad, seguridad y utilidad percibida, no productividad ni permanencia.
-
-Indicadores propuestos:
-
-- Porcentaje de funciones esenciales que operan localmente.
-- Porcentaje de operaciones sensibles protegidas correctamente.
-- Porcentaje de solicitudes de eliminación completadas correctamente.
-- Tasa de cumplimiento de los protocolos de seguridad en pruebas.
-- Porcentaje de contenidos RAG con trazabilidad y licencia documentada.
-- Incidencias de privacidad detectadas.
-- Valoración voluntaria de utilidad por parte de usuarios.
-- Tasa de errores funcionales.
-- Tiempo de respuesta de las operaciones locales.
-- Porcentaje de instalaciones que mantienen correctamente el modelo de perfil único.
-
-No se utilizarán como indicadores de éxito la cantidad de conversaciones, el tiempo de uso o la frecuencia de interacción por sí solos.
-
-# 16. Roadmap funcional propuesto
-
-| Fase | Entregable | Alcance |
-|---|---|---|
-| F0 | Validación técnica | Compatibilidad y contratos de integración |
-| F1 | MVP local | Perfil único, consentimiento, check-in y almacenamiento |
-| F2 | Acompañamiento | Conversación y reflexión personal |
-| F3 | Prevención | Pausas, hábitos saludables y burnout |
-| F4 | Seguridad | Protocolos de riesgo y pruebas especializadas |
-| F5 | Conocimiento | RAG con fuentes verificadas |
-| F6 | Voz | STT/TTS local opcional |
-| F7 | Integración | Integración con Gentle Dot y distribución mediante Gentle AI |
-
-Las fases no implican que los requisitos de privacidad y seguridad puedan aplazarse. Estos deben estar presentes desde F1.
-
-# 17. Dependencias y decisiones técnicas pendientes
-
-Antes de cerrar el diseño técnico se deben verificar:
-
-1. Interfaces disponibles de Gentle Dot.
-2. Capacidades de integración de Gentle Shell 4.7.0.
-3. Contratos y mecanismos de persistencia de Engram 3.7.0.
-4. Capacidades de distribución de Gentle AI 4.4.0.
-5. Compatibilidad de PostgreSQL con el entorno local objetivo.
-6. Estrategia de autenticación y protección de datos locales.
-7. Modelos de lenguaje que puedan ejecutarse localmente.
-8. Opciones locales de STT y TTS.
-9. Sistema de empaquetado y actualización.
-10. Compatibilidad con los sistemas operativos objetivo.
-11. Mecanismo de identificación y protección del perfil único.
-12. Procedimiento de respaldo, restauración y eliminación integral.
-
-No se deben cerrar decisiones de implementación hasta comprobar las interfaces reales de las versiones indicadas.
-
-# 18. Entregables derivados
-
-A partir de este PRD se elaborarán:
-
-1. Technical Design Document (TDD).
-2. Arquitectura de software.
-3. Modelo de datos.
-4. Privacy & Security Policy.
-5. Clinical Safety Protocol.
-6. Burnout Prevention Protocol.
-7. RAG Knowledge Policy.
-8. UX/UI Specification.
-9. AGENTS y SKILLS.
-10. Test Strategy.
-11. Plan de instalación y distribución.
-12. Documentación de operación y mantenimiento.
-
-# 19. Condiciones de aprobación
-
-Este PRD requiere revisión en cuatro áreas:
-
-| Área | Responsable de validación |
-|---|---|
-| Producto | Responsable del proyecto |
-| Psicología | Profesional competente en salud mental |
-| Tecnología | Responsable de arquitectura e implementación |
-| Legal y privacidad | Asesoría jurídica competente |
-
-La aprobación funcional del PRD no sustituye la validación clínica, jurídica ni técnica.
-
-# 20. Declaración del producto
-
-Gentle Health Care debe ser una herramienta de acompañamiento que respete la autonomía de cada persona.
-
-No busca convertir el bienestar en otra obligación laboral ni medir el valor de un profesional por su rendimiento.
-
-Su propósito es ofrecer un espacio privado para escuchar, reflexionar, reconocer señales de sobrecarga y promover decisiones de autocuidado.
-
-**Gentle Health Care: porque detrás de cada desarrollador hay una persona que también necesita cuidado.**
+## 1. Resumen Ejecutivo
+
+### 1.1 Propósito
+Gentle Health Care es una aplicación **local-first** de acompañamiento psicoemocional diseñada específicamente para profesionales del sector tecnológico. Proporciona un espacio privado, seguro y respetuoso para el autoregistro emocional, seguimiento de estrés, pausas activas, apoyo conversacional y prevención de burnout.
+
+### 1.2 Alcance del MVP (Fase 1-2)
+- **Core Domain** (✅ Completado): Value Objects, Branded IDs, Result<T,E>, Domain Models, Events, Repositories, Services, Tests
+- **Desktop App** (🚧 En progreso): Tauri v2 + React/TypeScript + SQLite
+- **Voice Integration**: Whisper.cpp (STT) + Piper (TTS) local
+- **Privacy**: Engram (memoria contextual) + PostgreSQL local (datos sensibles)
+
+### 1.3 Fuera de Alcance (Post-MVP)
+- Modalidad empresarial/equipos
+- Sincronización cloud/nube
+- Integración con calendarios externos
+- IA generativa para diagnósticos (prohibido por fundación)
 
 ---
 
-**Fin del PRD v0.2 — Borrador para revisión.**
+## 2. Requisitos Funcionales
+
+### RF-01: Emotional Check-in (Prioridad: CRÍTICA)
+
+| ID | Requisito | Criterio de Aceptación |
+|---|---|---|
+| RF-01.1 | Registro de estado emocional | 5 opciones: very_low, low, neutral, good, very_good |
+| RF-01.2 | Nivel de energía | Slider 1-10, validación numérica |
+| RF-01.3 | Nivel de estrés | Slider 1-10, validación numérica |
+| RF-01.4 | Etiquetas opcionales | Múltiples, autocompletado, max 10 |
+| RF-01.5 | Nota libre | Texto libre, máx 500 chars |
+| RF-01.6 | Programación automática | Configurable por hora/días laborales |
+| RF-01.7 | Omitir sin consecuencias | Botón "Omitir", sin notificaciones punitivas |
+| RF-01.8 | Modalidad voz/texto | STT local + input texto |
+
+**Reglas de Negocio**:
+- Check-in matutino programable (default: 08:00-09:30)
+- Check-out vespertino opcional (default: 18:00-19:30)
+- No notificaciones punitivas por omitir
+- Validación: energía y estrés obligatorios 1-10
+
+### RF-02: Stress Monitor (Prioridad: ALTA)
+
+| ID | Requisito | Criterio de Aceptación |
+|---|---|---|
+| RF-02.1 | Registro puntual estrés | Nivel 1-10 + triggers + contexto |
+| RF-02.2 | Vista histórica | Gráficos 7/30 días (Recharts) |
+| RF-02.3 | Tendencias | Cálculo automático tendencia 7d/30d |
+| RF-02.4 | Triggers frecuentes | Top 5 triggers con frecuencia |
+| RF-02.5 | Exportación | CSV/JSON con metadatos |
+| RF-02.6 | Alertas umbral | Configurable (≥7 default) |
+
+**Reglas de Negocio**:
+- Stress level validado 1-10
+- Triggers: array strings, max 5 por registro
+- Contexto: texto libre opcional máx 200 chars
+
+### RF-03: Active Breaks (Prioridad: ALTA)
+
+| ID | Requisito | Criterio de Aceptación |
+|---|---|---|
+| RF-03.1 | Tipos de pausa | micro(1-5'), short(5-15'), long(15-60'), custom |
+| RF-03.2 | Guías por tipo | Contenido específico por tipo |
+| RF-03.3 | Timer visual/voz | Countdown + guía voz/visual |
+| RF-03.3 | Recordatorios | Configurables (intervalo, horas laborales) |
+| RF-03.4 | Pausa activa ahora | Inicio inmediato desde dashboard |
+| RF-03.5 | Historial pausas | Lista con fecha, tipo, duración, completada |
+| RF-03.6 | Pausa activa única | Solo una activa por usuario |
+
+**Contenido por Tipo de Pausa**:
+- **Micro (1-5')**: Respiración 4-7-8, estiramiento cuello, grounding 5-4-3-2-1
+- **Short (5-15')**: Caminata, estiramiento completo, café consciente, ojos 20-20-20
+- **Long (15-60')**: Almuerzo consciente, siesta 20', caminata exterior, ejercicio ligero
+
+### RF-04: Emotional Companion (Prioridad: ALTA)
+
+| ID | Requisito | Criterio de Aceptación |
+|---|---|---|
+| RF-04.1 | Chat textual | Input texto + envío Enter, historia scrollable |
+| RF-04.2 | Respuestas empáticas | Validación emocional + pregunta abierta |
+| RF-04.3 | Detección frustración | Keywords + offer opciones (charlar/ejercicio/pausa/humano) |
+| RF-04.4 | Ejercicios integrados | Respiración, reestructuración, autocompasión |
+| RF-04.5 | Historial conversaciones | Scroll infinito, búsqueda, exportar |
+| RF-04.6 | Modo voz | STT → LLM → TTS pipeline |
+
+**Reglas de Comportamiento**:
+- Nunca diagnosticar ni juzgar
+- Siempre validar emoción antes de sugerir
+- Ofrecer opciones, nunca imponer
+- Escalar a humano si detecta riesgo (ver RF-08)
+
+- No almacenar en Engram (solo PostgreSQL cifrado)
+
+### RF-05: Impostor Support (Prioridad: MEDIA)
+
+| ID | Requisito | Criterio de Aceptación |
+|---|---|---|
+| RF-05.1 | 4 tipos ejercicios | Reencuadre, Evidencias, Fortalezas, Mentalidad crecimiento |
+| RF-05.2 | Un ejercicio activo | Solo uno incompleto por tipo a la vez |
+| RF-05.3 | Guía estructurada | Pasos definidos por tipo |
+| RF-05.4 | Registro logros | Para ejercicio evidencias |
+| RF-05.5 | Historial completados | Lista con fecha, tipo, estado |
+
+### RF-06: Creative Reflection (Prioridad: MEDIA)
+
+| ID | Requisito | Criterio de Aceptación |
+|---|---|---|
+| RF-06.1 | 5 tipos reflexión | Gratitud, Logro, Desafío, Aprendizaje, Libre |
+| RF-06.2 | Prompts guiados | Preguntas específicas por tipo |
+| RF-06.3 | Filtrado por tipo | Vista filtrada por tipo |
+| RF-06.3 | Exportación | Markdown/PDF |
+
+### RF-07: Voice Companion (Prioridad: MEDIA)
+
+| ID | Requisito | Criterio de Aceptación |
+|---|---|---|
+| RF-07.1 | STT Local | Whisper.cpp (base model ~142MB) |
+| RF-07.2 | TTS Local | Piper (voz Carlos es-ES ~50MB) |
+| RF-07.3 | Activación manual | Botón 🎤 + palabra clave "Hey Gentle" |
+| RF-07.3 | Pipeline STT→LLM→TTS | Latencia < 3s end-to-end |
+| RF-07.4 | Configuración voz | Voz, velocidad (0.5-2.0x), volumen |
+| RF-07.5 | Transcripciones | Opcionales, cifradas, retención configurable |
+| RF-07.6 | Privacidad audio | Indicador visual, sin grabación permanente |
+
+### RF-08: Burnout Prevention (Prioridad: CRÍTICA)
+
+| ID | Requisito | Criterio de Aceptación |
+|---|---|---|
+| RF-08.1 | Evaluación riesgo | Algoritmo 5 indicadores + score 0-100 |
+| RF-08.2 | 5 indicadores | Energía baja, Estrés alto, Emoción muy baja, Emoción baja, Estrés sostenido |
+| RF-08.3 | 4 Niveles riesgo | Bajo (0-29), Moderado (30-49), Alto (50-69), Crítico (70-100) |
+| RF-08.4 | Acciones recomendadas | Específicas por indicador activo |
+| RF-08.5 | Protocolo seguridad | Detección riesgo → protocolo escalamiento |
+| RF-08.6 | No diagnóstico | Nunca afirmar "tienes burnout", solo "señales compatibles" |
+
+**Algoritmo de Riesgo**:
+```
+Score = Σ(peso_i * indicador_i)
+- Energía baja (≤3): 25 pts
+- Estrés alto (≥7): 25 pts
+- Emoción muy_baja: 20 pts
+- Emoción baja: 15 pts
+- Estrés sostenido (≥3 días ≥7 en 7d): 20 pts
+
+Niveles:
+- Bajo: 0-29
+- Moderado: 30-49
+- Alto: 50-69
+- Crítico: 70-100
+```
+
+### RF-09: Configuración y Privacidad (Prioridad: ALTA)
+
+| ID | Requisito | Criterio de Aceptación |
+|---|---|---|
+| RF-09.1 | Horario laboral | Inicio/fin, días laborales, zona horaria |
+| RF-09.2 | Check-in/out | Horarios, habilitado/deshabilitado |
+| RF-09.3 | Pausas | Intervalo, tipos habilitados, duración default |
+| RF-09.4 | Notificaciones | Habilitadas/deshabilitadas, horarios silencio |
+| RF-09.5 | Modalidad | Texto / Voz / Ambas |
+| RF-09.6 | Engram | Conectar/desconectar, ver memoria, limpiar |
+| RF-09.7 | PostgreSQL | Ver estado, exportar, eliminar, retención |
+| RF-09.8 | Eliminación verificable | Botón "Eliminar todo" + certificado SHA-256 |
+| RF-09.9 | Voz | STT/TTS config, palabra clave, retención transcripciones |
+| RF-09.10 | Accesibilidad | Tema, tamaño texto, contraste, motion reduction |
+
+---
+
+## 3. Requisitos No Funcionales
+
+### 3.1 Rendimiento
+
+| Métrica | Objetivo |
+|---|---|
+| Cold start (Tauri) | < 2s |
+| Check-in submit | < 200ms |
+| Chat response (local LLM) | < 3s |
+| Voice pipeline (STT→LLM→TTS) | < 3s end-to-end |
+| Dashboard load | < 500ms |
+| Bundle size (Tauri) | < 50MB |
+
+### 3.2 Seguridad y Privacidad
+
+| Requisito | Implementación |
+|---|---|
+| Cifrado en reposo | AES-256 PostgreSQL (SQLCipher) |
+| Cifrado en tránsito | TLS 1.3 (si hay sync futuro) |
+| Claves derivación | Argon2id (PBKDF2 fallback) |
+| Engram | Solo preferencias, sin datos emocionales |
+| PostgreSQL | Solo datos emocionales, cifrado AES-256 |
+| Eliminación | Verificable SHA-256 + certificado |
+| Telemetría | CERO (opt-in explícito si futuro) |
+
+### 3.3 Accesibilidad (WCAG 2.2 AA)
+
+| Criterio | Implementación |
+|---|---|
+| Contraste | 4.5:1 normal, 3:1 large (ambos temas) |
+| Navegación teclado | Tab order lógico, focus visible 2px |
+| Screen readers | ARIA labels, landmarks, headings |
+| Zoom 200% | Sin pérdida funcionalidad |
+| High contrast | Modo nativo soportado |
+| Reduced motion | Respeta prefers-reduced-motion |
+| Subtítulos | En voz, opcionales |
+
+### 3.4 Compatibilidad
+
+| Plataforma | Soporte |
+|---|---|
+| Linux (x64, ARM64) | ✅ Nativo Tauri |
+| macOS (Intel, Apple Silicon) | ✅ Nativo Tauri |
+| Windows 10/11 (x64, ARM64) | ✅ Nativo Tauri |
+
+### 3.5 Calidad de Código
+
+| Métrica | Umbral |
+|---|---|
+| TypeScript strict | ✅ Sin errores |
+| Test coverage | > 80% (core domain) |
+| Biome lint | 0 warnings, 0 errors |
+| TypeScript strict mode | ✅ |
+
+---
+
+## 4. Arquitectura Técnica
+
+### 4.1 Stack Tecnológico
+
+| Capa | Tecnología | Versión |
+|---|---|---|
+| **Frontend** | React 18 + TypeScript 5.8 | 18.2 / 5.8 |
+| **Build** | Vite 5 + SWC | 5.x |
+| **Desktop** | Tauri v2 | 2.0 |
+| **Backend (Rust)** | Tauri v2 + SQLx + SQLCipher | 2.0 / 0.7 |
+| **Database** | SQLite + SQLCipher (AES-256) | 3.45 / 4.5 |
+| **State** | Zustand + Immer | 4.x |
+| **Routing** | React Router v6 | 6.20 |
+| **Charts** | Recharts | 2.12 |
+| **Forms** | React Hook Form + Zod | 7.5 / 3.22 |
+| **UI Primitives** | Radix UI + Tailwind CSS | 1.0 / 3.4 |
+| **Testing** | Vitest + React Testing Library | 4.1 / 14.2 |
+| **Voice STT** | Whisper.cpp (base) | 1.6 |
+| **Voice TTS** | Piper (es-ES Carlos) | 1.0 |
+
+### 4.2 Estructura de Base de Datos (SQLite + SQLCipher)
+
+```sql
+-- Users & Preferences
+CREATE TABLE users (
+  id TEXT PRIMARY KEY,
+  display_name TEXT NOT NULL,
+  email TEXT UNIQUE,
+  preferences_json TEXT NOT NULL, -- JSON cifrado
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+-- Emotional Check-ins
+CREATE TABLE check_ins (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id),
+  emotional_state TEXT NOT NULL CHECK(emotional_state IN ('very_low','low','neutral','good','very_good')),
+  energy_level INTEGER NOT NULL CHECK(energy_level BETWEEN 1 AND 10),
+  stress_level INTEGER NOT NULL CHECK(stress_level BETWEEN 1 AND 10),
+  tags TEXT, -- JSON array
+  notes TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+-- Stress Logs
+CREATE TABLE stress_logs (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id),
+  level INTEGER NOT NULL CHECK(level BETWEEN 1 AND 10),
+  triggers TEXT, -- JSON array
+  context TEXT,
+  created_at INTEGER NOT NULL
+);
+
+-- Break Sessions
+CREATE TABLE break_sessions (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id),
+  break_type TEXT NOT NULL CHECK(break_type IN ('micro','short','long','custom')),
+  duration_minutes INTEGER NOT NULL CHECK(duration_minutes > 0),
+  started_at INTEGER NOT NULL,
+  completed_at INTEGER,
+  completed BOOLEAN NOT NULL DEFAULT 0
+);
+
+-- Impostor Exercises
+CREATE TABLE impostor_exercises (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id),
+  exercise_type TEXT NOT NULL CHECK(exercise_type IN ('reframing','evidence_log','strengths_inventory','growth_mindset')),
+  prompt TEXT NOT NULL,
+  response TEXT,
+  completed BOOLEAN NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL,
+  completed_at INTEGER
+);
+
+-- Reflections
+CREATE TABLE reflections (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id),
+  type TEXT NOT NULL CHECK(type IN ('gratitude','achievement','challenge','learning','free_form')),
+  content TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+-- Burnout Assessments
+CREATE TABLE burnout_assessments (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id),
+  risk_level TEXT NOT NULL CHECK(risk_level IN ('low','moderate','high','critical')),
+  score INTEGER NOT NULL CHECK(score BETWEEN 0 AND 100),
+  indicators_json TEXT NOT NULL, -- JSON
+  recommended_actions_json TEXT NOT NULL, -- JSON
+  assessed_at INTEGER NOT NULL
+);
+
+-- Conversations (cifrados)
+CREATE TABLE conversations (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id),
+  messages_json TEXT NOT NULL, -- JSON cifrado
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+-- Impostor Exercises (completed)
+CREATE TABLE impostor_exercise_completions (
+  exercise_id TEXT PRIMARY KEY REFERENCES impostor_exercises(id),
+  response TEXT NOT NULL,
+  completed_at INTEGER NOT NULL
+);
+
+-- Indices
+CREATE INDEX idx_check_ins_user_date ON check_ins(user_id, created_at);
+CREATE INDEX idx_stress_logs_user_date ON stress_logs(user_id, created_at);
+CREATE INDEX idx_break_sessions_user ON break_sessions(user_id);
+CREATE INDEX idx_impostor_exercises_user ON impostor_exercises(user_id);
+CREATE INDEX idx_reflections_user ON reflections(user_id);
+CREATE INDEX idx_burnout_user_date ON burnout_assessments(user_id, assessed_at);
+CREATE INDEX idx_conversations_user ON conversations(user_id);
+```
+
+### 4.3 Estructura de Carpetas (Frontend)
+
+```
+src/
+├── components/
+│   ├── ui/                          # Primitivas (Button, Input, Card, Modal, Toast, Tooltip, Slider, Avatar, Badge, Tabs, Tooltip, Dropdown, Tooltip)
+│   ├── domain/                      # Componentes de dominio
+│   │   ├── checkin/
+│   │   │   ├── CheckinModal.tsx
+│   │   │   ├── CheckinForm.tsx
+│   │   │   ├── EmotionalStateSelector.tsx
+│   │   │   ├── EnergySlider.tsx
+│   │   │   ├── StressSlider.tsx
+│   │   │   └── TagInput.tsx
+│   │   ├── stress/
+│   │   │   ├── StressChart.tsx
+│   │   │   ├── StressTrends.tsx
+│   │   │   ├── StressLogForm.tsx
+│   │   │   └── StressMonitor.tsx
+│   │   ├── breaks/
+│   │   │   ├── BreakCard.tsx
+│   │   │   ├── BreakTimer.tsx
+│   │   │   ├── BreakLibrary.tsx
+│   │   │   ├── BreakHistory.tsx
+│   │   │   └── BreakReminder.tsx
+│   │   ├── companion/
+│   │   │   ├── ChatWindow.tsx
+│   │   │   ├── MessageBubble.tsx
+│   │   │   ├── Composer.tsx
+│   │   │   ├── ImpostorSupport.tsx
+│   │   │   │   ├── ExerciseCard.tsx
+│   │   │   │   ├── ExerciseFlow.tsx
+│   │   │   │   └── EvidenceLog.tsx
+│   │   │   ├── CreativeReflection.tsx
+│   │   │   │   ├── ReflectionTypeSelector.tsx
+│   │   │   │   ├── PromptCard.tsx
+│   │   │   │   └── ReflectionForm.tsx
+│   │   │   └── VoiceComposer.tsx
+│   │   ├── burnout/
+│   │   │   ├── RiskAssessment.tsx
+│   │   │   ├── RiskIndicator.tsx
+│   │   │   ├── RiskActions.tsx
+│   │   │   ├── PreventionPlan.tsx
+│   │   │   └── SafetyProtocol.tsx
+│   │   └── voice/
+│   │       ├── VoiceButton.tsx
+│   │       ├── VoiceVisualizer.tsx
+│   │       ├── VoiceSettings.tsx
+│   │       └── TranscriptViewer.tsx
+│   ├── layout/
+│   │   ├── Sidebar.tsx
+│   │   ├── BottomNav.tsx
+│   │   ├── TopBar.tsx
+│   │   ├── PageContainer.tsx
+│   │   └── PageTransition.tsx
+│   └── feedback/
+│       ├── Toast.tsx
+│       ├── Tooltip.tsx
+│       ├── LoadingSkeleton.tsx
+│       ├── EmptyState.tsx
+│       ├── ConfirmDialog.tsx
+│       └── ProgressRing.tsx
+├── hooks/
+│   ├── domain/
+│   │   ├── useCheckin.ts
+│   │   ├── useStress.ts
+│   │   ├── useBreaks.ts
+│   │   ├── useCompanion.ts
+│   │   ├── useImpostor.ts
+│   │   ├── useReflection.ts
+│   │   ├── useBurnout.ts
+│   │   └── useVoice.ts
+│   ├── ui/
+│   │   ├── useToast.ts
+│   │   ├── useModal.ts
+│   │   ├── useTooltip.ts
+│   │   ├── useLocalStorage.ts
+│   │   └── useMediaQuery.ts
+│   └── voice/
+│       ├── useSTT.ts
+│       ├── useTTS.ts
+│       └── useVoicePipeline.ts
+├── stores/
+│   ├── checkinStore.ts
+│   ├── stressStore.ts
+│   ├── breaksStore.ts
+│   ├── companionStore.ts
+│   ├── impostorStore.ts
+│   ├── reflectionStore.ts
+│   ├── burnoutStore.ts
+│   ├── voiceStore.ts
+│   ├── settingsStore.ts
+│   └── userStore.ts
+├── services/
+│   ├── storage/
+│   │   ├── sqlite.ts
+│   │   ├── encryption.ts
+│   │   ├── migrations.ts
+│   │   └── repositories/
+│   │       ├── checkinRepository.ts
+│   │       ├── stressRepository.ts
+│   │       ├── breaksRepository.ts
+│   │       ├── userRepository.ts
+│   │       ├── impostorRepository.ts
+│   │       ├── reflectionRepository.ts
+│   │       ├── burnoutRepository.ts
+│   │       └── conversationRepository.ts
+│   ├── voice/
+│   │   ├── stt.ts
+│   │   ├── tts.ts
+│   │   └── pipeline.ts
+│   ├── notifications.ts
+│   ├── export.ts
+│   └── crypto.ts
+├── types/
+│   ├── domain.ts
+│   ├── api.ts
+│   ├── ui.ts
+│   └── voice.ts
+├── utils/
+│   ├── date.ts
+│   ├── format.ts
+│   ├── validation.ts
+│   ├── constants.ts
+│   └── helpers.ts
+└── pages/
+    ├── Dashboard.tsx
+    ├── CheckinPage.tsx
+    ├── StressMonitorPage.tsx
+    ├── BreaksPage.tsx
+    ├── CompanionPage.tsx
+    ├── BurnoutPreventionPage.tsx
+    ├── SettingsPage.tsx
+    └── VoicePage.tsx
+```
+
+---
+
+## 5. APIs y Contratos
+
+### 5.1 Tauri Commands (Rust ↔ TypeScript)
+
+```rust
+// src-tauri/src/commands.rs
+
+// Check-in
+#[tauri::command]
+async fn create_checkin(data: CreateCheckinInput) -> Result<Checkin, String>;
+
+#[tauri::command]
+async fn get_checkin(id: String) -> Result<Option<Checkin>, String>;
+
+#[tauri::command]
+async fn get_checkins_by_user(user_id: String, start: i64, end: i64) -> Result<Vec<Checkin>, String>;
+
+#[tauri::command]
+async fn update_checkin(id: String, data: UpdateCheckinInput) -> Result<Checkin, String>;
+
+#[tauri::command]
+async fn delete_checkin(id: String) -> Result<(), String>;
+
+// Stress
+#[tauri::command]
+async fn create_stress_log(data: CreateStressLogInput) -> Result<StressLog, String>;
+
+#[tauri::command]
+async fn get_stress_logs(user_id: String, start: i64, end: i64) -> Result<Vec<StressLog>, String>;
+
+#[tauri::command]
+async fn get_stress_trends(user_id: String, days: i32) -> Result<StressTrends, String>;
+
+// Breaks
+#[tauri::command]
+async fn start_break(data: StartBreakInput) -> Result<BreakSession, String>;
+
+#[tauri::command]
+async fn complete_break(id: String) -> Result<BreakSession, String>;
+
+#[tauri::command]
+async fn get_active_break(user_id: String) -> Result<Option<BreakSession>, String>;
+
+#[tauri::command]
+async fn get_breaks(user_id: String, start: i64, end: i64) -> Result<Vec<BreakSession>, String>;
+
+// Companion
+#[tauri::command]
+async fn send_message(user_id: String, message: String) -> Result<CompanionResponse, String>;
+
+#[tauri::command]
+async fn get_conversations(user_id: String, limit: i32) -> Result<Vec<Conversation>, String>;
+
+// Voice
+#[tauri::command]
+async fn transcribe_audio(audio_data: Vec<u8>) -> Result<String, String>;
+
+#[tauri::command]
+async fn synthesize_speech(text: String, voice: String, speed: f32) -> Result<Vec<u8>, String>;
+
+// Burnout
+#[tauri::command]
+async fn assess_burnout_risk(user_id: String) -> Result<BurnoutAssessment, String>;
+
+#[tauri::command]
+async fn get_burnout_prevention_plan(user_id: String) -> Result<PreventionPlan, String>;
+
+// Settings
+#[tauri::command]
+async fn get_settings(user_id: String) -> Result<UserSettings, String>;
+
+#[tauri::command]
+async fn update_settings(user_id: String, settings: Partial<UserSettings>) -> Result<UserSettings, String>;
+
+#[tauri::command]
+async fn export_data(user_id: String) -> Result<String, String>;
+
+#[tauri::command]
+async fn delete_all_data(user_id: String) -> Result<DeletionCertificate, String>;
+```
+
+### 5.2 Tipos TypeScript Compartidos
+
+```typescript
+// packages/shared/types/index.ts
+
+// Core Domain Types
+export type EmotionalState = 'very_low' | 'low' | 'neutral' | 'good' | 'very_good';
+export type EnergyLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+export type StressLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+export type BreakType = 'micro' | 'short' | 'long' | 'custom';
+export type ImpostorExerciseType = 'reframing' | 'evidence_log' | 'strengths_inventory' | 'growth_mindset';
+export type ReflectionType = 'gratitude' | 'achievement' | 'challenge' | 'learning' | 'free_form';
+export type BurnoutRiskLevel = 'low' | 'moderate' | 'high' | 'critical';
+
+// Branded IDs
+export type Brand<T, TBrand> = T & { readonly __brand: TBrand };
+export type UserId = Brand<string, 'UserId'>;
+export type CheckInId = Brand<string, 'CheckInId'>;
+export type StressId = Brand<string, 'StressId'>;
+export type SessionId = Brand<string, 'SessionId'>;
+export type ExerciseId = Brand<string, 'ExerciseId'>;
+export type ReflectionId = Brand<string, 'ReflectionId'>;
+export type BreakSessionId = Brand<string, 'BreakSessionId'>;
+export type ImpostorExerciseId = Brand<string, 'ImpostorExerciseId'>;
+
+// Result Type (Railway-oriented)
+export type Result<T, E = Error> =
+  | { ok: true; value: T }
+  | { ok: false; error: E };
+
+// Domain Models
+export interface UserPreferences {
+  language: 'es' | 'en';
+  timezone: string;
+  workHoursStart: string; // HH:mm
+  workHoursEnd: string;
+  breakRemindersEnabled: boolean;
+  breakIntervalMinutes: number;
+  stressTrackingEnabled: boolean;
+  impostorSupportEnabled: boolean;
+  reflectionPromptsEnabled: boolean;
+  burnoutMonitoringEnabled: boolean;
+  notificationsEnabled: boolean;
+  theme: 'light' | 'dark' | 'system';
+}
+
+export interface UserProfile {
+  id: UserId;
+  displayName: string;
+  email: string | null;
+  preferences: UserPreferences;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface CheckIn {
+  id: CheckInId;
+  userId: UserId;
+  emotionalState: EmotionalState;
+  energyLevel: EnergyLevel;
+  stressLevel: StressLevel;
+  tags: readonly string[];
+  notes: string | null;
+  createdAt: number;
+  updatedAt: number;
+}
+
+// ... (resto de tipos)
+```
+
+---
+
+## 6. Testing Strategy
+
+### 6.1 Pirámide de Tests
+
+```
+                    ┌─────────────┐
+                    │   E2E (5%)  │  Tauri + Playwright (critical paths)
+                   ┌───────────────┐
+                  ┌─────────────────┐
+                 ┌───────────────────┐
+                ┌─────────────────────┐
+               ┌───────────────────────┐
+              ┌─────────────────────────┐
+             ┌───────────────────────────┐
+            ┌─────────────────────────────┐
+           ┌───────────────────────────────┐
+          ┌─────────────────────────────────┐
+         ┌───────────────────────────────────┐
+        ┌─────────────────────────────────────┐
+       ┌───────────────────────────────────────┐
+      ┌─────────────────────────────────────────┐
+     ┌───────────────────────────────────────────┐
+    ┌─────────────────────────────────────────────┐
+   ┌───────────────────────────────────────────────┐
+  ┌─────────────────────────────────────────────────┐
+ ┌───────────────────────────────────────────────────┐
+└─────────────────────────────────────────────────────┘
+  Unit Tests (85%)          Integration (10%)    E2E (5%)
+```
+
+### 6.2 Cobertura Requerida
+
+| Capa | Cobertura Mínima | Herramienta |
+|---|---|---|
+| Domain (core) | 95% | Vitest |
+| Services | 90% | Vitest |
+| Hooks | 85% | Vitest + RTL |
+| Components | 80% | Vitest + RTL |
+| Stores | 85% | Vitest |
+| Services (Rust) | 90% | cargo test |
+| E2E Critical Paths | 5 paths | Playwright |
+
+### 6.3 Casos de Test Críticos
+
+```typescript
+// Core Domain Tests
+describe('Value Objects', () => {
+  test('EmotionalState valida solo 5 estados permitidos', () => {});
+  test('EnergyLevel rechaza <1 y >10', () => {});
+  test('StressLevel valida rango 1-10', () => {});
+  test('BreakType solo 4 tipos', () => {});
+});
+
+describe('Branded IDs', () => {
+  test('UserId no se puede asignar a CheckInId', () => {});
+  test('IdFactory crea IDs válidos', () => {});
+  test('Brand se preserva en funciones', () => {});
+});
+
+describe('Result<T,E>', () => {
+  test('ok() crea success', () => {});
+  test('err() crea failure', () => {});
+  test('map() transforma valor', () => {});
+  test('flatMap() encadena', () => {});
+  test('unwrap() lanza en error', () => {});
+  test('combine() falla rápido', () => {});
+});
+
+// Service Tests
+describe('UserService', () => {
+  test('create() usuario válido con defaults', () => {});
+  test('create() rechaza email duplicado', () => {});
+  test('updatePreferences() actualiza parcial', () => {});
+});
+
+describe('CheckInService', () => {
+  test('create() valida emotionalState', () => {});
+  test('create() rechaza energyLevel >10', () => {});
+  test('create() rechaza stressLevel <1', () => {});
+  test('update() actualiza campos parciales', () => {});
+});
+
+describe('BurnoutPreventionService', () => {
+  test('assessBurnoutRisk() calcula score correctamente', () => {});
+  test('Nivel crítico con score ≥70', () => {});
+  test('Acciones específicas por indicador', () => {});
+});
+```
+
+---
+
+## 7. CI/CD Pipeline
+
+### 7.1 GitHub Actions Workflow
+
+```yaml
+# .github/workflows/ci.yml (ya implementado y GREEN)
+
+# Jobs:
+# 1. ci/lint-typecheck (10 min)
+#    - biome check --error-on-warnings
+#    - tsc --noEmit --project tsconfig.base.json
+#
+# 2. ci/unit-tests (10 min)
+#    - bun test --run --coverage
+#    - Coverage threshold: 80% core, 70% total
+#
+# 3. ci/docs-validation
+#    - Metadata validation
+#    - Mermaid syntax
+#    - ADR format
+#
+# 3. ci/pr-size (≤400 lines)
+#    - Fail si >400 líneas (excepto cohesivos)
+```
+
+### 7.2 Release Pipeline
+
+```yaml
+# .github/workflows/release.yml
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  build-tauri:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - Build Tauri (matrix OS)
+      - Sign (macOS/Windows)
+      - Upload artifacts
+  release:
+    needs: build-tauri
+    Create GitHub Release
+    Upload binaries
+    Generate checksums
+```
+
+---
+
+## 8. Métricas y Monitoreo
+
+### 8.1 KPIs de Producto
+
+| Métrica | Target | Fuente |
+|---|---|---|
+| Daily Active Users | > 100 (mes 3) | Local analytics |
+| Check-in completion rate | > 70% | Local storage |
+| Day 7 retention | > 40% | Cohort analysis |
+| Day 30 retention | > 25% | Cohort analysis |
+| Break adoption | > 50% | Breaks completed/suggested |
+| Voice adoption | > 20% | Voice sessions/total |
+| Burnout prevention triggered | > 10% at-risk | Risk assessments |
+| NPS | > 50 | In-app survey |
+
+### 8.2 Health Checks (Runtime)
+
+```typescript
+// Health check endpoint (Tauri command)
+interface HealthCheck {
+  status: 'healthy' | 'degraded' | 'unhealthy';
+  checks: {
+    database: { status: 'up' | 'down'; latency_ms: number };
+    voice_stt: { status: 'up' | 'down'; model_loaded: boolean };
+    voice_tts: { status: 'up' | 'down'; voice_loaded: boolean };
+    engram: { status: 'connected' | 'disconnected' };
+    storage: { free_space_gb: number; encrypted: boolean };
+  };
+  version: string;
+  uptime_seconds: number;
+}
+```
+
+---
+
+## 9. Riesgos y Mitigación
+
+| Riesgo | Probabilidad | Impacto | Mitigación |
+|---|---|---|---|
+| Modelos voz no cargan en ARM | Media | Alto | Test CI en ARM, fallback textual |
+| SQLite corruption | Baja | Crítico | SQLCipher + backups automáticos |
+| Engram no disponible | Media | Medio | Fallback a localStorage cifrado |
+| LLM local muy lento | Media | Alto | Modelo cuantizado, timeout 5s |
+| Permisos micrófono denegados | Alta | Medio | Fallback textual elegante |
+| SQLCipher performance | Baja | Medio | WAL mode, índices optimizados |
+| Memoria Engram crece | Media | Medio | Limpieza automática, TTL config |
+
+---
+
+## 10. Plan de Entrega
+
+### Sprint 1-2 (Semanas 1-2): Foundation + Check-in MVP
+- [x] Setup Tauri + React + TypeScript + Tailwind
+- [x] Design System + Theme Provider
+- [x] Componentes base (Button, Input, Card, Modal, Toast)
+- [ ] Layout principal (Sidebar + Bottom Nav responsive)
+- [ ] Check-in Flow completo (MVP)
+
+### Sprint 3-4 (Semanas 3-4): Stress + Breaks
+- [ ] Stress Monitor + Gráficos (Recharts)
+- [ ] Break System + Notificaciones Tauri nativas
+- [ ] Persistencia SQLite + SQLCipher
+
+### Sprint 5-6 (Semanas 5-6): Companion + Voice
+- [ ] Companion Chat + Impostor Support
+- [ ] Creative Reflection
+- [ ] Voice Integration (Whisper.cpp + Piper)
+
+### Sprint 7-8 (Semanas 7-8): Burnout + Polish
+- [ ] Burnout Prevention + Risk Assessment
+- [ ] Privacy Settings + Engram/PostgreSQL
+- [ ] Testing + Accesibilidad + Polish
+
+### Sprint 9 (Semana 9): Release
+- [ ] Build Tauri (Linux/macOS/Windows)
+- [ ] Sign + Notarize
+- [ ] Release v1.0.0
+
+---
+
+## 11. Anexos
+
+### 11.1 Glosario Técnico
+
+| Término | Definición |
+|---|---|
+| **Local-first** | Procesamiento y almacenamiento prioritariamente en dispositivo |
+| **Railway-oriented** | Patrón Result<T,E> para manejo de errores sin excepciones |
+| **Branded ID** | Tipo nominal TypeScript para IDs type-safe |
+| **Engram** | Motor memoria contextual (preferencias, no datos clínicos) |
+| **SQLCipher** | SQLite con cifrado AES-256 transparente |
+| **STT** | Speech-to-Text (reconocimiento voz) |
+| **TTS** | Text-to-Speech (síntesis voz) |
+| **RAG** | Retrieval-Augmented Generation |
+| **WCAG 2.2 AA** | Estándar accesibilidad web |
+
+---
+
+## 12. Firmas y Aprobación
+
+| Rol | Nombre | Firma | Fecha |
+|---|---|---|---|
+| Product Owner | | | |
+| Tech Lead | | | |
+| Security Review | | | |
+| Privacy Officer | | | |
+| Clinical Safety | | | |
+
+---
+
+**Documento**: PRD Technical v1.0  
+**Basado en**: Paper Fundacional v0.2  
+**Estado**: **APROBADO PARA DESARROLLO**  
+**Próxima revisión**: Sprint 3 Review
+
+---
+
+*Este PRD es un documento vivo. Actualizaciones menores no requieren re-aprobación. Cambios de alcance requieren re-aprobación del Product Owner y Tech Lead.*
