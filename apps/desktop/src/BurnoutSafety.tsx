@@ -9,6 +9,7 @@ interface Indicator {
 }
 
 interface Action {
+	id: string;
 	icon: string;
 	title: string;
 	description: string;
@@ -49,18 +50,21 @@ const INDICATORS: Indicator[] = [
 
 const IMMEDIATE_ACTIONS: Action[] = [
 	{
+		id: "pause-mandatory",
 		icon: "⏸️",
 		title: "Pausa Obligatoria",
 		description:
 			"Detén tu tarea actual. Toma 15 minutos de desconexión total: sin pantallas, sin trabajo, solo respiración y movimiento suave.",
 	},
 	{
+		id: "notify-network",
 		icon: "📱",
 		title: "Notificar a tu Red",
 		description:
 			'Envía un mensaje predefinido a tu contacto de confianza o manager: "Necesito una pausa por salud. Vuelvo en 30 min."',
 	},
 	{
+		id: "protection-mode",
 		icon: "🛡️",
 		title: "Activar Modo Protección",
 		description:
@@ -70,18 +74,21 @@ const IMMEDIATE_ACTIONS: Action[] = [
 
 const RECOVERY_ACTIONS: Action[] = [
 	{
+		id: "session-gentle",
 		icon: "💬",
 		title: "Sesión con Gentle",
 		description:
 			"Agenda una conversación guiada para procesar la sobrecarga y definir límites claros.",
 	},
 	{
+		id: "review-commitments",
 		icon: "✅",
 		title: "Revisar Compromisos",
 		description:
 			"Identifica 3 tareas que puedas delegar, posponer o cancelar. Prioriza solo lo esencial.",
 	},
 	{
+		id: "medical-evaluation",
 		icon: "🏥",
 		title: "Evaluación Médica",
 		description:
@@ -91,24 +98,28 @@ const RECOVERY_ACTIONS: Action[] = [
 
 const EMERGENCY_RESOURCES = [
 	{
+		id: "telefono-esperanza",
 		icon: "📞",
 		title: "Teléfono de la Esperanza",
 		description: "Línea de prevención del suicidio",
 		phone: "717 003 717 (España) / 988 (EE.UU.)",
 	},
 	{
+		id: "crisis-text-line",
 		icon: "💬",
 		title: "Crisis Text Line",
 		description: "Apoyo por mensaje de texto 24/7",
 		phone: 'Envía "HOME" al 741741',
 	},
 	{
+		id: "emergencias",
 		icon: "🚑",
 		title: "Emergencias",
 		description: "Emergencias médicas inmediatas",
 		phone: "112 (Europa) / 911 (EE.UU.)",
 	},
 	{
+		id: "buscar-psicologo",
 		icon: "🧠",
 		title: "Buscar Psicólogo",
 		description: "Directorio de profesionales de salud mental",
@@ -147,74 +158,113 @@ const SafetyIcon = () => (
 	</svg>
 );
 
+const AlertIcon = () => (
+	<svg
+		width="24"
+		height="24"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth="2"
+		aria-hidden="true"
+	>
+		<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+		<line x1="12" y1="9" x2="12" y2="13" />
+		<line x1="12" y1="17" x2="12.01" y2="17" />
+	</svg>
+);
+
 export function BurnoutSafety() {
 	return (
 		<div className="page">
-			<aside
-				className="sidebar"
-				role="navigation"
-				aria-label="Navegación principal"
-			>
+			<nav className="sidebar" aria-label="Navegación principal">
 				<div className="sidebar-header">Gentle Health Care</div>
-				<nav className="nav" aria-label="Navegación principal">
-					<button className="nav-item" onClick={() => {}} aria-current="page">
-						<span className="nav-icon" aria-hidden="true">
-							🏠
-						</span>
-						<span>Dashboard</span>
-					</button>
-					<button className="nav-item" onClick={() => {}}>
-						<span className="nav-icon" aria-hidden="true">
-							📝
-						</span>
-						<span>Check-in</span>
-					</button>
-					<button className="nav-item" onClick={() => {}}>
-						<span className="nav-icon" aria-hidden="true">
-							📊
-						</span>
-						<span>Estrés</span>
-					</button>
-					<button className="nav-item" onClick={() => {}}>
-						<span className="nav-icon" aria-hidden="true">
-							☕
-						</span>
-						<span>Pausas</span>
-					</button>
-					<button className="nav-item" onClick={() => {}}>
-						<span className="nav-icon" aria-hidden="true">
-							💬
-						</span>
-						<span>Compañero</span>
-					</button>
-					<button className="nav-item" onClick={() => {}}>
-						<span className="nav-icon" aria-hidden="true">
-							🛡️
-						</span>
-						<span>Impostor</span>
-					</button>
-					<button className="nav-item active" onClick={() => {}}>
-						<span className="nav-icon" aria-hidden="true">
-							🔥
-						</span>
-						<span>Burnout</span>
-					</button>
-					<button className="nav-item" onClick={() => {}}>
-						<span className="nav-icon" aria-hidden="true">
-							🎤
-						</span>
-						<span>Voz</span>
-					</button>
-					<button className="nav-item" onClick={() => {}}>
-						<span className="nav-icon" aria-hidden="true">
-							⚙️
-						</span>
-						<span>Configuración</span>
-					</button>
-				</nav>
-			</aside>
+				<ul className="nav" aria-label="Navegación principal">
+					<li>
+						<button
+							type="button"
+							className="nav-item"
+							onClick={() => {}}
+							aria-current="page"
+						>
+							<span className="nav-icon" aria-hidden="true">
+								🏠
+							</span>
+							<span>Dashboard</span>
+						</button>
+					</li>
+					<li>
+						<button type="button" className="nav-item" onClick={() => {}}>
+							<span className="nav-icon" aria-hidden="true">
+								📝
+							</span>
+							<span>Check-in</span>
+						</button>
+					</li>
+					<li>
+						<button type="button" className="nav-item" onClick={() => {}}>
+							<span className="nav-icon" aria-hidden="true">
+								📊
+							</span>
+							<span>Estrés</span>
+						</button>
+					</li>
+					<li>
+						<button type="button" className="nav-item" onClick={() => {}}>
+							<span className="nav-icon" aria-hidden="true">
+								☕
+							</span>
+							<span>Pausas</span>
+						</button>
+					</li>
+					<li>
+						<button type="button" className="nav-item" onClick={() => {}}>
+							<span className="nav-icon" aria-hidden="true">
+								💬
+							</span>
+							<span>Compañero</span>
+						</button>
+					</li>
+					<li>
+						<button type="button" className="nav-item" onClick={() => {}}>
+							<span className="nav-icon" aria-hidden="true">
+								🛡️
+							</span>
+							<span>Impostor</span>
+						</button>
+					</li>
+					<li>
+						<button
+							type="button"
+							className="nav-item active"
+							onClick={() => {}}
+						>
+							<span className="nav-icon" aria-hidden="true">
+								🔥
+							</span>
+							<span>Burnout</span>
+						</button>
+					</li>
+					<li>
+						<button type="button" className="nav-item" onClick={() => {}}>
+							<span className="nav-icon" aria-hidden="true">
+								🎤
+							</span>
+							<span>Voz</span>
+						</button>
+					</li>
+					<li>
+						<button type="button" className="nav-item" onClick={() => {}}>
+							<span className="nav-icon" aria-hidden="true">
+								⚙️
+							</span>
+							<span>Configuración</span>
+						</button>
+					</li>
+				</ul>
+			</nav>
 
-			<main className="main" role="main">
+			<main className="main">
 				<header className="topbar">
 					<h1 className="page-title">Protocolo de Seguridad</h1>
 					<div className="topbar-actions">
@@ -280,18 +330,7 @@ export function BurnoutSafety() {
 						}}
 						aria-hidden="true"
 					>
-						<svg
-							width="24"
-							height="24"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2"
-						>
-							<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-							<line x1="12" y1="9" x2="12" y2="13" />
-							<line x1="12" y1="17" x2="12.01" y2="17" />
-						</svg>
+						<AlertIcon />
 					</div>
 					<div className="alert-content" style={{ flex: 1 }}>
 						<h2
@@ -348,9 +387,9 @@ export function BurnoutSafety() {
 							gap: "var(--space-4)",
 						}}
 					>
-						{IMMEDIATE_ACTIONS.map((action, index) => (
+						{IMMEDIATE_ACTIONS.map((action) => (
 							<article
-								key={index}
+								key={action.id}
 								style={{
 									background: "var(--bg-primary)",
 									border: "1px solid var(--border-subtle)",
@@ -412,9 +451,9 @@ export function BurnoutSafety() {
 							gap: "var(--space-4)",
 						}}
 					>
-						{RECOVERY_ACTIONS.map((action, index) => (
+						{RECOVERY_ACTIONS.map((action) => (
 							<article
-								key={index}
+								key={action.id}
 								style={{
 									background: "var(--bg-primary)",
 									border: "1px solid var(--border-subtle)",
@@ -476,9 +515,9 @@ export function BurnoutSafety() {
 							gap: "var(--space-4)",
 						}}
 					>
-						{EMERGENCY_RESOURCES.map((resource, index) => (
+						{EMERGENCY_RESOURCES.map((resource) => (
 							<button
-								key={index}
+								key={resource.id}
 								type="button"
 								style={{
 									display: "flex",
@@ -559,6 +598,7 @@ export function HomeIcon() {
 		</svg>
 	);
 }
+
 export function ChartIcon() {
 	return (
 		<svg
@@ -574,6 +614,7 @@ export function ChartIcon() {
 		</svg>
 	);
 }
+
 export function ClockIcon() {
 	return (
 		<svg
@@ -588,6 +629,7 @@ export function ClockIcon() {
 		</svg>
 	);
 }
+
 export function MessageIcon() {
 	return (
 		<svg
@@ -601,6 +643,7 @@ export function MessageIcon() {
 		</svg>
 	);
 }
+
 export function ShieldIcon() {
 	return (
 		<svg
@@ -614,6 +657,7 @@ export function ShieldIcon() {
 		</svg>
 	);
 }
+
 export function MicIcon() {
 	return (
 		<svg
@@ -630,6 +674,7 @@ export function MicIcon() {
 		</svg>
 	);
 }
+
 export function SettingsIcon() {
 	return (
 		<svg
@@ -640,10 +685,11 @@ export function SettingsIcon() {
 			aria-hidden="true"
 		>
 			<circle cx="12" cy="12" r="3" />
-			<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 1-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H21a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2-2V7a2 2 0 0 0 2-2h.09a1.65 1.65 0 0 1 .33-1.82l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H17a2 2 0 0 0 2-2v-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 1-1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H7a2 2 0 0 0 2 2v.09a1.65 1.65 0 0 1 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2-2V7a2 2 0 0 0 2-2h.09a1.65 1.65 0 0 1 .33-1.82l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H17a2 2 0 0 0 2-2v-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 1-1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H7" />
+			<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 1-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H21a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H7a2 2 0 0 0 2 2v.09a1.65 1.65 0 0 1 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2-2V7a2 2 0 0 0 2-2h.09a1.65 1.65 0 0 1 .33-1.82l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H17a2 2 0 0 0 2-2v-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 1-1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H7" />
 		</svg>
 	);
 }
+
 export function ThemeIcon() {
 	return (
 		<svg
@@ -667,6 +713,7 @@ export function ThemeIcon() {
 		</svg>
 	);
 }
+
 export function BellIcon() {
 	return (
 		<svg
