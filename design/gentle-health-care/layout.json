@@ -1,0 +1,57 @@
+{
+  "arrangement": "grid",
+  "positions": {
+    "01-dashboard.html": {
+      "x": 0,
+      "y": 0
+    },
+    "02-checkin-modal.html": {
+      "x": 1520,
+      "y": 0
+    },
+    "03-stress-monitor.html": {
+      "x": 3040,
+      "y": 0
+    },
+    "04-breaks-library.html": {
+      "x": 4560,
+      "y": 0
+    },
+    "05-companion-chat.html": {
+      "x": 0,
+      "y": 1060
+    },
+    "06-impostor-support.html": {
+      "x": 1520,
+      "y": 1060
+    },
+    "07-burnout-prevention.html": {
+      "x": 3040,
+      "y": 1060
+    },
+    "07b-burnout-safety.html": {
+      "x": 4560,
+      "y": 1060
+    },
+    "08-settings-privacy.html": {
+      "x": 0,
+      "y": 2120
+    },
+    "09-voice-settings.html": {
+      "x": 1520,
+      "y": 2120
+    },
+    "10-mobile-dashboard.html": {
+      "x": 3040,
+      "y": 2120
+    },
+    "11-mobile-checkin.html": {
+      "x": 4560,
+      "y": 2120
+    },
+    "12-mobile-voice.html": {
+      "x": 0,
+      "y": 3180
+    }
+  }
+}
