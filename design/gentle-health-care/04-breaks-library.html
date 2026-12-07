@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Breaks Library</title>
+<style>
+:root{--bg-primary:#FAFAFA;--bg-secondary:#F5F5F5;--bg-tertiary:#EEEEEE;--text-primary:#1A1A2E;--text-secondary:#4A4A6A;--text-muted:#8888A0;--accent-calm:#6B9BD1;--accent-calm-hover:#5A8BCC;--accent-calm-light:#E8F0F8;--accent-warm:#E8A87C;--accent-warm-light:#FDF3EB;--accent-green:#7DBE7D;--accent-green-light:#EBF5EB;--accent-amber:#E8C47C;--accent-amber-light:#FEF3E7;--accent-rose:#E88D8D;--accent-rose-light:#FDEEEE;--border-subtle:#E0E0E8;--shadow-soft:0 2px 8px rgba(26,26,46,0.06);--shadow-medium:0 4px 16px rgba(26,26,46,0.1);--radius-sm:6px;--radius-md:8px;--radius-lg:12px;--radius-xl:16px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--font-sans:'IBM Plex Sans',system-ui,sans-serif;--text-xs:0.75rem;--text-sm:0.875rem;--text-base:1rem;--text-lg:1.125rem;--text-xl:1.25rem;--text-2xl:1.5rem;}
+@media (prefers-color-scheme:dark){:root{--bg-primary:#16161E;--bg-secondary:#1E1E2A;--bg-tertiary:#2A2A3A;--text-primary:#F0F0F5;--text-secondary:#B8B8CC;--text-muted:#787890;--accent-calm:#7DB8E8;--accent-calm-light:#1E2D3D;--accent-warm:#E8B88C;--accent-warm-light:#3D2D1A;--accent-green:#8DE88D;--accent-green-light:#1A3D1A;--accent-amber:#E8D48C;--accent-amber-light:#3D381A;--accent-rose:#E8A8A8;--accent-rose-light:#3D1A1A;--border-subtle:#3A3A4A;--shadow-soft:0 2px 8px rgba(0,0,0,0.3);--shadow-medium:0 4px 16px rgba(0,0,0,0.4);}}
+@media (prefers-reduced-motion:reduce){*, *::before, *::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;}}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;min-height:100vh;}
+.page{display:flex;min-height:100vh}.sidebar{width:280px;background:var(--bg-secondary);border-right:1px solid var(--border-subtle);padding:16px;display:flex;flex-direction:column}
+.sidebar-header{padding:12px;font-weight:600;font-size:1.125rem;color:var(--text-primary)}
+.nav{list-style:none;flex:1}.nav-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;color:var(--text-secondary);text-decoration:none;transition:background 150ms ease,color 150ms ease}
+.nav-item:hover{background:var(--bg-tertiary);color:var(--text-primary)}
+.nav-item.active{background:var(--accent-calm-light);color:var(--accent-calm)}
+.nav-icon{width:20px;height:20px;flex-shrink:0}
+.main{flex:1;padding:24px;overflow-y:auto;background:var(--bg-primary)}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.page-title{font-size:1.5rem;font-weight:600}
+.tabs{display:flex;gap:8px;margin-bottom:24px;border-bottom:1px solid var(--border-subtle);padding-bottom:8px}
+.tab-btn { padding: 12px 24px; border: none; background: transparent; color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; border-radius: 8px; cursor: pointer; transition: all 150ms; min-width: 44px; min-height: 44px; }
+.tab-btn.active{color:var(--accent-calm);border-bottom:2px solid var(--accent-calm)}
+.tab-btn:hover{color:var(--text-primary)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:24px}
+.break-card{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.break-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.break-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.break-icon.micro{background:var(--accent-calm-light);color:var(--accent-calm)}
+.break-icon.short{background:var(--accent-warm-light);color:var(--accent-warm)}
+.break-icon.long{background:var(--accent-green-light);color:var(--accent-green)}
+.break-icon.custom{background:var(--accent-amber-light);color:var(--accent-amber)}
+.break-info{flex:1}
+.break-title{font-size:1.125rem;font-weight:600;color:var(--text-primary)}
+.break-desc{font-size:0.875rem;color:var(--text-secondary);margin-top:4px}
+.break-meta{display:flex;gap:16px;margin-top:12px;font-size:0.75rem;color:var(--text-secondary)}
+.break-actions{margin-top:auto;padding-top:16px;border-top:1px solid var(--border-subtle);display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-size:0.875rem;font-weight:500;border:none;cursor:pointer;transition:all 150ms}
+.btn-primary{background:var(--accent-calm);color:var(--text-primary)}
+.btn-primary:hover{filter:brightness(1.05)}
+
+@media (prefers-color-scheme: dark){
+  .btn-primary{color:var(--bg-primary) !important}
+}
+.btn-secondary{background:var(--bg-tertiary);color:var(--text-primary)}
+.btn-ghost{background:transparent;color:var(--text-secondary)}
+.btn-ghost:hover{background:var(--bg-tertiary)}
+.btn-sm{padding:8px 16px;font-size:0.8125rem}
+.btn-full { width: 100%; min-height: 44px; }
+@media(prefers-color-scheme:dark){:root{--bg-primary:#16161E;--bg-secondary:#1E1E2A;--bg-tertiary:#2A2A3A;--text-primary:#F0F0F5;--text-secondary:#B8B8CC;--text-muted:#787890;--accent-calm:#7DB8E8;--accent-warm:#E8B88C;--accent-warm-light:#3D2D1A;--accent-green:#8DE88D;--accent-green-light:#1A3D1A;--accent-amber:#E8D48C;--accent-amber-light:#3D381A;--border-subtle:#3A3A4A;--shadow-soft:0 2px 8px rgba(0,0,0,0.3);}}
+@media (max-width: 768px) { .card-grid { grid-template-columns: 1fr; } .break-card { padding: 16px; } .break-header { gap: 8px; } .break-icon { width: 40px; height: 40px; font-size: 1.25rem; } .break-actions { flex-direction: column; } .btn-full { width: 100%; } .tabs { flex-wrap: wrap; } .tab-btn { padding: 6px 12px; font-size: 0.8125rem; } }body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;min-height:100vh}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="sidebar" aria-label="Navegación principal">
+<div class="sidebar-header">Gentle Health Care</div>
+<nav class="nav">
+<a href="/" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></a>
+<a href="/tracking" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Seguimiento</span></a>
+<a href="/breaks" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Pausas</span></a>
+<a href="/companion" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Acompañamiento</span></a>
+<a href="/burnout" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Burnout</span></a>
+<a href="/voice" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="23" x2="16" y2="23"/></svg><span>Voz</span></a>
+<a href="/settings" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 1-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H21a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H7"/></svg><span>Configuración</span></a>
+</nav>
+</nav>
+<main class="main">
+<header class="topbar">
+<h1 class="page-title">Pausas</h1>
+<div style="display:flex;gap:12px;align-items:center;">
+<button class="btn btn-primary" style="padding:12px 24px;border-radius:8px;font-size:0.875rem;font-weight:500;border:none;cursor:pointer;min-height:44px;" type="button">+ Nueva pausa</button>
+</div>
+</header>
+<div class="tabs" role="tablist" aria-label="Tipos de pausa">
+<button class="tab-btn active" role="tab" aria-selected="true" type="button">Biblioteca</button>
+<button class="tab-btn" role="tab" aria-selected="false" type="button">Historial</button>
+<button class="tab-btn" role="tab" aria-selected="false" type="button">Configuración</button>
+</div>
+<div class="card-grid" role="list" aria-label="Tipos de pausa disponibles">
+<article class="break-card" role="listitem">
+<div class="break-header">
+<div class="break-icon micro" aria-hidden="true">☕</div>
+<div class="break-info">
+<h2 class="break-title">Micro-pausa</h2>
+<p class="break-desc">1-5 min · Respiración, estiramiento, grounding</p>
+</div>
+</div>
+<div class="break-meta">
+<span>Duración por defecto: 3 min</span>
+<span>Tipo: Micro</span>
+</div>
+<div class="break-actions">
+<button class="btn btn-primary btn-full" type="button">Iniciar ahora</button>
+</div>
+</article>
+<article class="break-card" role="listitem">
+<div class="break-header">
+<div class="break-icon short" aria-hidden="true">🚶</div>
+<div class="break-info">
+<h2 class="break-title">Pausa Corta</h2>
+<p class="break-desc">5-15 min · Caminata, estiramiento, café consciente</p>
+</div>
+</div>
+<div class="break-meta">
+<span>Duración por defecto: 10 min</span>
+<span>Tipo: Corta</span>
+</div>
+<div class="break-actions">
+<button class="btn btn-primary btn-full" type="button">Iniciar ahora</button>
+</div>
+</article>
+<article class="break-card" role="listitem">
+<div class="break-header">
+<div class="break-icon long" aria-hidden="true">🌳</div>
+<div class="break-info">
+<h2 class="break-title">Pausa Larga</h2>
+<p class="break-desc">15-60 min · Almuerzo, siesta, ejercicio, exterior</p>
+</div>
+</div>
+<div class="break-meta">
+<span>Duración por defecto: 30 min</span>
+<span>Tipo: Larga</span>
+</div>
+<div class="break-actions">
+<button class="btn btn-primary btn-full" type="button">Iniciar ahora</button>
+</div>
+</article>
+<article class="break-card" role="listitem">
+<div class="break-header">
+<div class="break-icon custom" aria-hidden="true">⚙️</div>
+<div class="break-info">
+<h2 class="break-title">Pausa Personalizada</h2>
+<p class="break-desc">Duración, tipo, guía personalizada</p>
+</div>
+</div>
+<div class="break-meta">
+<span>Configurable</span>
+<span>Tipo: Personalizada</span>
+</div>
+<div class="break-actions">
+<button class="btn btn-primary btn-full" type="button">Crear</button>
+</div>
+</article>
+</div>
+</main>
+</div>
+</body>
+</html>
