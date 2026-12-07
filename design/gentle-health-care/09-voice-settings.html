@@ -1,402 +1,324 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gentle Health Care - Voice Companion Settings</title>
-<style>
-:root {
-  --bg-primary: #FAFAFA;
-  --bg-secondary: #F5F5F5;
-  --bg-tertiary: #EEEEEE;
-  --text-primary: #1A1A2E;
-  --text-secondary: #4A4A6A;
-  --text-muted: #8888A0;
-  --accent-calm: #6B9BD1;
-  --accent-calm-hover: #5A8BCC;
-  --accent-calm-light: #E8F0F8;
-  --accent-warm: #E8A87C;
-  --accent-green: #7DBE7D;
-  --accent-amber: #E8C47C;
-  --accent-rose: #E88D8D;
-  --border-subtle: #E0E0E8;
-  --shadow-soft: 0 2px 8px rgba(26,26,46,0.06);
-  --shadow-medium: 0 4px 16px rgba(26,26,46,0.1);
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --font-sans: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --leading-tight: 1.3;
-  --leading-normal: 1.6;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-primary: #16161E;
-    --bg-secondary: #1E1E2A;
-    --bg-tertiary: #2A2A3A;
-    --text-primary: #F5F5FA;
-    --text-secondary: #C8C8D8;
-    --text-muted: #9898A8;
-    --accent-calm: #8DC8F8;
-    --accent-calm-light: #1E2D3D;
-    --accent-green: #9DEE9D;
-    --accent-amber: #F8E49C;
-    --accent-rose: #F8B8B8;
-    --border-subtle: #4A4A5A;
-    --shadow-soft: 0 2px 8px rgba(0,0,0,0.3);
-    --text-on-accent: #16161E;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: var(--font-sans);
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: var(--leading-normal);
-  min-height: 100vh;
-}
-.page { display: flex; min-height: 100vh; }
-.sidebar {
-  width: 280px;
-  background: var(--bg-secondary);
-  border-right: 1px solid var(--border-subtle);
-  padding: var(--space-4);
-  display: flex;
-  flex-direction: column;
-}
-.sidebar-header {
-  padding: var(--space-3) var(--space-2);
-  font-weight: 600;
-  font-size: var(--text-lg);
-  color: var(--text-primary);
-}
-.nav { list-style: none; flex: 1; }
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-2);
-  border-radius: var(--radius-md);
-  color: var(--text-secondary);
-  text-decoration: none;
-  transition: background 150ms ease, color 150ms ease;
-  min-height: 44px;
-}
-.nav-item:hover {
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
-}
-.nav-item.active {
-  background: var(--accent-calm-light);
-  color: var(--accent-calm);
-}
-.nav-icon { width: 20px; height: 20px; flex-shrink: 0; }
-.main { flex: 1; padding: var(--space-6); overflow-y: auto; background: var(--bg-primary); }
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: var(--space-6);
-}
-.page-title { font-size: var(--text-2xl); font-weight: 600; }
-.topbar-actions { display: flex; gap: var(--space-3); }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  border: none;
-  cursor: pointer;
-  transition: all 150ms ease;
-  min-height: 44px;
-}
-.btn-primary { background: var(--accent-calm); color: white; }
-.btn-primary:hover { filter: brightness(1.05); }
-@media (prefers-color-scheme: dark) { .btn-primary { color: var(--bg-primary); } }
-.btn-ghost { background: transparent; color: var(--text-secondary); }
-.btn-ghost:hover { background: var(--bg-tertiary); color: var(--text-primary); }
-.btn-sm { padding: var(--space-4) var(--space-4); font-size: var(--text-xs); min-width: 44px; min-height: 44px; flex-shrink: 0; }
 
-.settings-tabs {
-  display: flex;
-  gap: var(--space-2);
-  margin-bottom: var(--space-6);
-  border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: var(--space-2);
-}
-.settings-tab {
-  padding: var(--space-2) var(--space-4);
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: all 150ms ease;
-  min-height: 44px;
-}
-.settings-tab:hover { background: var(--bg-tertiary); color: var(--text-primary); }
-.settings-tab.active { background: var(--accent-calm-light); color: var(--accent-calm); }
-
-.settings-panel { display: none; }
-.settings-panel.active { display: block; animation: fadeIn 200ms ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-.section-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  margin-bottom: var(--space-6);
-}
-.section-title { font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-1); }
-.section-desc { color: var(--text-secondary); margin-bottom: var(--space-5); }
-
-.setting-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--border-subtle);
-}
-.setting-row:last-child { border-bottom: none; }
-.setting-info { flex: 1; }
-.setting-label { font-weight: 500; margin-bottom: var(--space-1); }
-.setting-desc { font-size: var(--text-sm); color: var(--text-secondary); }
-
-.toggle {
-  position: relative;
-  width: 56px;
-  height: 32px;
-}
-.toggle input { opacity: 0; width: 0; height: 0; }
-.toggle-slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
-  transition: all 150ms ease;
-}
-.toggle-slider:before {
-  position: absolute;
-  content: "";
-  height: 24px;
-  width: 24px;
-  left: 3px;
-  bottom: 3px;
-  background: white;
-  border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  transition: all 150ms ease;
-}
-.toggle input:checked + .toggle-slider { background: var(--accent-calm); border-color: var(--accent-calm); }
-.toggle input:checked + .toggle-slider:before { transform: translateX(24px); }
-.toggle input:focus-visible + .toggle-slider { outline: 2px solid var(--accent-calm); outline-offset: 2px; }
-
-.voice-visualizer {
-  height: 120px;
-  background: var(--bg-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-.visualizer-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 80px;
-}
-.visualizer-bar {
-  width: 8px;
-  background: var(--accent-calm);
-  border-radius: 4px 4px 0 0;
-  transition: height 100ms ease;
-}
-.visualizer-bar.active { animation: barDance 1s infinite; }
-@keyframes barDance { 0%, 100% { height: 20%; } 50% { height: 80%; } }
-
-.test-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-4);
-  background: var(--bg-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-}
-.test-btn {
-  width: 100%;
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  font-size: var(--text-base);
-  font-weight: 500;
-  border: none;
-  cursor: pointer;
-  transition: all 150ms ease;
-  min-height: 48px;
-}
-.test-btn-primary { background: var(--accent-calm); color: var(--text-on-accent, var(--text-primary)); }
-.test-btn-primary:hover { filter: brightness(1.05); }
-.test-btn-ghost { background: var(--bg-tertiary); color: var(--text-secondary); }
-.test-btn-ghost:hover { background: var(--border-subtle); color: var(--text-primary); }
-
-.voice-preview {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  background: var(--bg-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-}
-.voice-preview-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: none;
-  background: var(--accent-calm);
-  color: white;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 150ms ease;
-  flex-shrink: 0;
-}
-.voice-preview-btn:hover { filter: brightness(1.1); }
-.voice-preview-btn.playing { background: var(--accent-rose); animation: pulse 1s infinite; }
-@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(232,141,141,0.7); } 50% { box-shadow: 0 0 0 10px rgba(232,141,141,0); } }
-.voice-preview-text { flex: 1; font-size: var(--text-sm); color: var(--text-secondary); }
-
-@media (max-width: 768px) {
-  .sidebar { display: none; }
-  .setting-row { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
-}
-</style>
-</head>
-<body>
-<div class="page">
-<nav class="sidebar" aria-label="Navegación principal">
-<div class="sidebar-header">Gentle Health Care</div>
-<nav class="nav">
-<a href="/" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></a>
-<a href="/tracking" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Seguimiento</span></a>
-<a href="/breaks" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Pausas</span></a>
-<a href="/companion" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Acompañamiento</span></a>
-<a href="/burnout" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Burnout</span></a>
-<a href="/voice" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="23" x2="16" y2="23"/></svg><span>Voz</span></a>
-<a href="/settings" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 1-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H21a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H7a2 2 0 0 0 2 2v.09a1.65 1.65 0 0 1 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2-2V7a2 2 0 0 0 2-2h.09a1.65 1.65 0 0 1 .33-1.82l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H17a2 2 0 0 0 2-2v-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 1-1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H7"/></svg><span>Configuración</span></a>
-</nav>
-</nav>
-<main class="main">
-<header class="topbar">
-<h1 class="page-title">Compañero de Voz</h1>
-<div class="topbar-actions">
-<button class="btn btn-ghost btn-sm" aria-label="Tema" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="M4.22 4.22l1.42 1.42"/><path d="M18.36 18.36l1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="M4.22 19.78l1.42-1.42"/><path d="M18.36 5.64l1.42-1.42"/></svg></button>
-<button class="btn btn-ghost btn-sm" aria-label="Notificaciones" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
-<div style="width:36px;height:36px;border-radius:50%;background:var(--accent-calm-light);display:flex;align-items:center;justify-content:center;color:var(--accent-calm);">AL</div>
-</div>
-</header>
-
-<div class="settings-tabs" role="tablist" aria-label="Configuración de voz">
-<button class="settings-tab active" role="tab" aria-selected="true" aria-controls="panel-stt" id="tab-stt" type="button">Reconocimiento (STT)</button>
-<button class="settings-tab" role="tab" aria-selected="false" aria-controls="panel-tts" id="tab-tts" type="button">Síntesis (TTS)</button>
-<button class="settings-tab" role="tab" aria-selected="false" aria-controls="panel-wakeword" id="tab-wakeword" type="button">Wake Word</button>
-<button class="settings-tab" role="tab" aria-selected="false" aria-controls="panel-privacy" id="tab-privacy" type="button">Privacidad</button>
-</div>
-
-<div class="settings-panel active" id="panel-stt" role="tabpanel" aria-labelledby="tab-stt">
 <article class="section-card">
-<h2 class="section-title">Motor de Reconocimiento</h2>
-<p class="section-desc">Elige el modelo STT. Los modelos locales procesan todo en tu dispositivo; las APIs ofrecen mayor precisión pero requieren conexión.</p>
+<h2 class="section-title">Prueba de Micrófono</h2>
+<p class="section-desc">Verifica que tu micrófono funciona correctamente con el modelo seleccionado.</p>
+<div class="voice-visualizer" id="stt-visualizer" role="img" aria-label="Visualizador de audio en tiempo real">
+<div class="visualizer-bars" id="stt-bars"></div>
+</div>
+<div class="test-section">
+<button class="test-btn test-btn-primary" id="stt-test-btn" type="button">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+Iniciar Prueba de Micrófono
+</button>
+<div class="voice-preview" style="display: none;" id="stt-result">
+<div class="voice-preview-text" id="stt-transcript">Habla ahora para ver la transcripción en tiempo real...</div>
+</div>
+</div>
+</article>
+</div>
+
+<div class="settings-panel" id="panel-tts" role="tabpanel" aria-labelledby="tab-tts">
+<article class="section-card">
+<h2 class="section-title">Motor de Síntesis</h2>
+<p class="section-desc">Elige cómo Gentle te habla. Los modelos locales garantizan privacidad total.</p>
 <div class="setting-row">
 <div class="setting-info">
-<div class="setting-label">Proveedor STT</div>
-<div class="setting-desc">Motor de reconocimiento de voz</div>
+<div class="setting-label">Proveedor TTS</div>
+<div class="setting-desc">Motor de síntesis de voz</div>
 </div>
-<label for="stt-provider" style="display: none;">Proveedor STT</label>
-<select id="stt-provider" style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px; min-width: 300px;">
-<option value="whisper-local">Whisper.cpp (Local, Privado, Offline) - Recomendado</option>
-<option value="whisper-api">OpenAI Whisper API (Alta precisión, Requiere red)</option>
-<option value="vosk">Vosk (Ligero, Offline, Multilingüe)</option>
-<option value="speech-recognition">Web Speech API (Navegador, Requiere red)</option>
+<select style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px; min-width: 300px;">
+<option value="piper">Piper (Local, Privado, Offline) - Recomendado</option>
+<option value="coqui">Coqui TTS (Calidad alta, Local)</option>
+<option value="edge">Microsoft Edge TTS (Muy natural, Requiere red)</option>
+<option value="web-speech">Web Speech API (Navegador, Básico)</option>
 </select>
 </div>
 <div class="setting-row">
 <div class="setting-info">
-<div class="setting-label">Modelo Whisper</div>
-<div class="setting-desc">Tamaño del modelo (más grande = más preciso, más lento)</div>
+<div class="setting-label">Voz</div>
+<div class="setting-desc">Selecciona la voz de Gentle</div>
 </div>
-<label for="stt-model" style="display: none;">Modelo Whisper</label>
-<select id="stt-model" style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px; min-width: 300px;">
-<option value="tiny">Tiny (39 MB, ~Rápido, Precisión básica)</option>
-<option value="base" selected>Base (74 MB, Rápido, Buena precisión)</option>
-<option value="small">Small (244 MB, Medio, Alta precisión)</option>
-<option value="medium">Medium (769 MB, Lento, Muy alta precisión)</option>
-<option value="large">Large (1.5 GB, Muy lento, Máxima precisión)</option>
+<select style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px; min-width: 300px;">
+<option value="es_ES-carlfm">Carlos (Español, Masculino, Calmado) - Recomendado</option>
+<option value="es_ES-female">María (Español, Femenino, Cálido)</option>
+<option value="en_US-lessac">Lessac (Inglés, Neutral)</option>
+<option value="en_US-amy">Amy (Inglés, Femenino, Profesional)</option>
 </select>
 </div>
 <div class="setting-row">
 <div class="setting-info">
-<div class="setting-label">Idioma</div>
-<div class="setting-desc">Idioma principal para transcripción</div>
+<div class="setting-label">Velocidad</div>
+<div class="setting-desc">1.0 = normal, 0.5 = lento, 1.5 = rápido</div>
 </div>
-<label for="stt-language" style="display: none;">Idioma</label>
-<select id="stt-language" style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px; min-width: 300px;">
-<option value="es">Español</option>
-<option value="en">Inglés</option>
-<option value="auto">Auto-detectar</option>
-</select>
+<div style="display: flex; align-items: center; gap: var(--space-3);">
+<input type="range" min="0.5" max="1.5" step="0.1" value="1.0" id="tts-speed" style="flex: 1; max-width: 300px;">
+<span id="tts-speed-value" style="min-width: 40px; text-align: right;">1.0x</span>
+</div>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Volumen</div>
+<div class="setting-desc">Nivel de volumen de la voz</div>
+</div>
+<div style="display: flex; align-items: center; gap: var(--space-3);">
+<input type="range" min="0" max="1" step="0.1" value="0.8" id="tts-volume" style="flex: 1; max-width: 300px;">
+<span id="tts-volume-value" style="min-width: 40px; text-align: right;">80%</span>
+</div>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Respuestas por voz automáticas</div>
+<div class="setting-desc">Gentle responde por voz en el chat sin que lo pidas</div>
+</div>
+<label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
 </div>
 <div class="setting-row">
 <div class="setting-info">
 <div class="setting-label">Procesar en dispositivo</div>
-<div class="setting-desc">Nunca envía audio a servidores externos (requiere modelo local)</div>
-</div>
-<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
-</div>
-<div class="setting-row">
-<div class="setting-info">
-<div class="setting-label">Filtrado de ruido</div>
-<div class="setting-desc">Reduce ruido de fondo antes de transcribir</div>
-</div>
-<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
-</div>
-<div class="setting-row">
-<div class="setting-info">
-<div class="setting-label">Puntuación automática</div>
-<div class="setting-desc">Añade puntos, comas y mayúsculas automáticamente</div>
+<div class="setting-desc">Nunca envía texto a servidores externos para síntesis</div>
 </div>
 <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
 </div>
 </article>
+
+<article class="section-card">
+<h2 class="section-title">Prueba de Voz</h2>
+<p class="section-desc">Escucha cómo suena Gentle con la configuración actual.</p>
+<div class="test-section">
+<div class="voice-preview">
+<button class="voice-preview-btn" id="tts-test-btn" type="button" aria-label="Reproducir muestra de voz">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+</button>
+<div class="voice-preview-text">"Hola, soy Gentle. ¿En qué puedo ayudarte hoy?"</div>
+</div>
+<button class="test-btn test-btn-ghost" type="button">Probar con texto personalizado</button>
+</div>
+</article>
+</div>
+
+<div class="settings-panel" id="panel-wakeword" role="tabpanel" aria-labelledby="tab-wakeword">
+<article class="section-card">
+<h2 class="section-title">Palabra de Activación</h2>
+<p class="section-desc">Configura la palabra que activa la escucha continua. Solo funciona con modelos locales compatibles.</p>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Wake Word</div>
+<div class="setting-desc">Palabra o frase para activar a Gentle</div>
+</div>
+<input type="text" value="Hey Gentle" style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px; width: 300px;">
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Sensibilidad</div>
+<div class="setting-desc">Umbral de detección (alto = más sensible, más falsos positivos)</div>
+</div>
+<div style="display: flex; align-items: center; gap: var(--space-3);">
+<input type="range" min="0.1" max="1.0" step="0.05" value="0.5" id="wakeword-sensitivity" style="flex: 1; max-width: 300px;">
+<span id="wakeword-sensitivity-value" style="min-width: 40px; text-align: right;">0.50</span>
+</div>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Escucha continua</div>
+<div class="setting-desc">Mantiene micrófono activo para detectar wake word (consume más batería)</div>
+</div>
+<label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Confirmación por voz</div>
+<div class="setting-desc">Gentle dice "Sí?" al detectar la wake word</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Timeout de sesión</div>
+<div class="setting-desc">Segundos sin actividad antes de volver a escucha pasiva</div>
+</div>
+<input type="number" value="30" min="10" max="300" style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); min-height: 44px; width: 100px;">
+</div>
+</article>
+
+<article class="section-card">
+<h2 class="section-title">Prueba de Wake Word</h2>
+<p class="section-desc">Prueba la detección de tu palabra de activación.</p>
+<div class="voice-visualizer" id="wakeword-visualizer" role="img" aria-label="Visualizador de wake word">
+<div class="visualizer-bars" id="wakeword-bars"></div>
+</div>
+<div class="test-section">
+<button class="test-btn test-btn-primary" id="wakeword-test-btn" type="button">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+Activar Escucha de Wake Word
+</button>
+<div class="voice-preview" style="display: none;" id="wakeword-status">
+<div class="voice-preview-text" id="wakeword-status-text">Di "Hey Gentle" para probar...</div>
+</div>
+</div>
+</article>
+</div>
+
+<div class="settings-panel" id="panel-privacy" role="tabpanel" aria-labelledby="tab-privacy">
+<article class="section-card">
+<h2 class="section-title">Privacidad de Voz</h2>
+<p class="section-desc">Controla cómo se manejan tus datos de audio y voz.</p>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Almacenar grabaciones</div>
+<div class="setting-desc">Guarda temporalmente audio para mejorar precisión (se elimina en 24h)</div>
+</div>
+<label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Enviar métricas anónimas</div>
+<div class="setting-desc">Ayuda a mejorar modelos con datos agregados y anonimizados</div>
+</div>
+<label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Procesamiento 100% local</div>
+<div class="setting-desc">Fuerza que todo STT/TTS ocurra en dispositivo (requiere modelos locales)</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-row">
+<div class="setting-info">
+<div class="setting-label">Eliminar audio al cerrar sesión</div>
+<div class="setting-desc">Limpia buffers y cachés de audio al salir de la app</div>
+</div>
+<label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+</div>
+</article>
+
+<article class="section-card">
+<h2 class="section-title">Permisos del Sistema</h2>
+<p class="section-desc">Gestiona permisos de micrófono a nivel de sistema operativo.</p>
+<div class="test-section">
+<button class="test-btn test-btn-primary" type="button">Abrir Configuración de Micrófono (SO)</button>
+<button class="test-btn test-btn-ghost" type="button">Ver Estado de Permisos Actuales</button>
+</div>
+</article>
+</div>
+</main>
+</div>
+<script>
+document.querySelectorAll('.settings-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.settings-tab').forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+    const panelId = tab.getAttribute('aria-controls');
+    document.getElementById(panelId).classList.add('active');
+  });
+});
+
+const speedRange = document.getElementById('tts-speed');
+const speedValue = document.getElementById('tts-speed-value');
+if (speedRange && speedValue) {
+  speedRange.addEventListener('input', () => { speedValue.textContent = speedRange.value + 'x'; });
+}
+
+const volumeRange = document.getElementById('tts-volume');
+const volumeValue = document.getElementById('tts-volume-value');
+if (volumeRange && volumeValue) {
+  volumeRange.addEventListener('input', () => { volumeValue.textContent = Math.round(volumeRange.value * 100) + '%'; });
+}
+
+const wakewordSensitivity = document.getElementById('wakeword-sensitivity');
+const wakewordSensitivityValue = document.getElementById('wakeword-sensitivity-value');
+if (wakewordSensitivity && wakewordSensitivityValue) {
+  wakewordSensitivity.addEventListener('input', () => { wakewordSensitivityValue.textContent = parseFloat(wakewordSensitivity.value).toFixed(2); });
+}
+
+function createBars(containerId, count = 32) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  for (let i = 0; i < count; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'visualizer-bar';
+    bar.style.height = '20%';
+    bar.style.animationDelay = (i * 50) + 'ms';
+    container.appendChild(bar);
+  }
+}
+
+['stt-bars', 'wakeword-bars'].forEach(id => createBars(id));
+
+const sttTestBtn = document.getElementById('stt-test-btn');
+const sttResult = document.getElementById('stt-result');
+const sttTranscript = document.getElementById('stt-transcript');
+let sttListening = false;
+if (sttTestBtn) {
+  sttTestBtn.addEventListener('click', () => {
+    sttListening = !sttListening;
+    if (sttListening) {
+      sttTestBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Detener Prueba';
+      sttTestBtn.classList.add('test-btn-ghost');
+      sttTestBtn.classList.remove('test-btn-primary');
+      sttResult.style.display = 'flex';
+      sttTranscript.textContent = 'Escuchando...';
+      const bars = document.querySelectorAll('#stt-bars .visualizer-bar');
+      bars.forEach((bar, i) => {
+        bar.classList.add('active');
+        bar.style.animationDelay = (i * 50) + 'ms';
+      });
+    } else {
+      sttTestBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>Iniciar Prueba de Micrófono';
+      sttTestBtn.classList.remove('test-btn-ghost');
+      sttTestBtn.classList.add('test-btn-primary');
+      sttTranscript.textContent = 'Prueba completada. Transcripción: "Hola Gentle, ¿cómo estás?"';
+      const bars = document.querySelectorAll('#stt-bars .visualizer-bar');
+      bars.forEach(bar => bar.classList.remove('active'));
+    }
+  });
+}
+
+const ttsTestBtn = document.getElementById('tts-test-btn');
+if (ttsTestBtn) {
+  ttsTestBtn.addEventListener('click', () => {
+    ttsTestBtn.classList.add('playing');
+    ttsTestBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    setTimeout(() => {
+      ttsTestBtn.classList.remove('playing');
+      ttsTestBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+    }, 2000);
+  });
+}
+
+const wakewordTestBtn = document.getElementById('wakeword-test-btn');
+const wakewordStatus = document.getElementById('wakeword-status');
+const wakewordStatusText = document.getElementById('wakeword-status-text');
+let wakewordListening = false;
+if (wakewordTestBtn) {
+  wakewordTestBtn.addEventListener('click', () => {
+    wakewordListening = !wakewordListening;
+    if (wakewordListening) {
+      wakewordTestBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Detener Escucha';
+      wakewordTestBtn.classList.add('test-btn-ghost');
+      wakewordTestBtn.classList.remove('test-btn-primary');
+      wakewordStatus.style.display = 'flex';
+      wakewordStatusText.textContent = 'Escuchando wake word...';
+      const bars = document.querySelectorAll('#wakeword-bars .visualizer-bar');
+      bars.forEach((bar, i) => {
+        bar.classList.add('active');
+        bar.style.animationDelay = (i * 50) + 'ms';
+      });
+    } else {
+      wakewordTestBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>Activar Escucha de Wake Word';
+      wakewordTestBtn.classList.remove('test-btn-ghost');
+      wakewordTestBtn.classList.add('test-btn-primary');
+      wakewordStatusText.textContent = 'Wake word detectado: "Hey Gentle" ✓';
+      const bars = document.querySelectorAll('#wakeword-bars .visualizer-bar');
+      bars.forEach(bar => bar.classList.remove('active'));
+    }
+  });
+}
+</script>
+</body>
+</html>
