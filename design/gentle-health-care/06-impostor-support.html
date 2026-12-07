@@ -1,3 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gentle Health Care - Impostor Support</title>
+<style>
+:root {
+  --bg-primary: #FAFAFA;
+  --bg-secondary: #F5F5F5;
+  --bg-tertiary: #EEEEEE;
+  --text-primary: #1A1A2E;
+  --text-secondary: #4A4A6A;
+  --text-muted: #8888A0;
+  --accent-calm: #6B9BD1;
+  --accent-calm-hover: #5A8BCC;
+  --accent-calm-light: #E8F0F8;
+  --accent-warm: #E8A87C;
+  --accent-green: #7DBE7D;
+  --accent-amber: #E8C47C;
+  --accent-rose: #E88D8D;
+  --border-subtle: #E0E0E8;
+  --shadow-soft: 0 2px 8px rgba(26,26,46,0.06);
+  --shadow-medium: 0 4px 16px rgba(26,26,46,0.1);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --font-sans: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --leading-tight: 1.3;
+  --leading-normal: 1.6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #16161E;
+    --bg-secondary: #1E1E2A;
+    --bg-tertiary: #2A2A3A;
+    --text-primary: #F5F5FA;
+    --text-secondary: #C8C8D8;
+    --text-muted: #9898A8;
+    --accent-calm: #8DC8F8;
+    --accent-calm-light: #1E2D3D;
+    --accent-green: #9DEE9D;
+    --accent-amber: #F8E49C;
+    --accent-rose: #F8B8B8;
+    --border-subtle: #4A4A5A;
+    --shadow-soft: 0 2px 8px rgba(0,0,0,0.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: var(--leading-normal);
+  min-height: 100vh;
+}
+.page { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 280px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-subtle);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-header {
+  padding: var(--space-3) var(--space-2);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+}
+.nav { list-style: none; flex: 1; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background 150ms ease, color 150ms ease;
+  min-height: 44px;
+}
+.nav-item:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.nav-item.active {
+  background: var(--accent-calm-light);
+  color: var(--accent-calm);
+}
+.nav-icon { width: 20px; height: 20px; flex-shrink: 0; }
+.main { flex: 1; padding: var(--space-6); overflow-y: auto; background: var(--bg-primary); }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-6);
+}
+.page-title { font-size: var(--text-2xl); font-weight: 600; }
+.topbar-actions { display: flex; gap: var(--space-3); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 150ms ease;
+  min-height: 44px;
+}
+.btn-primary { background: var(--accent-calm); color: white; }
+.btn-primary:hover { filter: brightness(1.05); }
+@media (prefers-color-scheme: dark) { .btn-primary { color: var(--bg-primary); } }
+.btn-ghost { background: transparent; color: var(--text-secondary); }
+.btn-ghost:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+.btn-sm { padding: var(--space-4) var(--space-4); font-size: var(--text-xs); min-width: 44px; min-height: 44px; flex-shrink: 0; }
+
+.impostor-header {
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.impostor-title { font-size: var(--text-2xl); font-weight: 600; margin-bottom: var(--space-2); }
+.impostor-subtitle { color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+
+.stepper {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  flex-wrap: wrap;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 80px;
+}
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all 150ms ease;
+}
+.step.active .step-number {
+  background: var(--accent-calm);
+  border-color: var(--accent-calm);
+  color: #1A1A2E;
+}
+.step.completed .step-number {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #1A1A2E;
+}
+.step-label {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-align: center;
+}
+.step.active .step-label { color: var(--accent-calm); font-weight: 500; }
+.step.completed .step-label { color: var(--accent-green); }
+
+.exercises-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-4);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.exercise-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition: all 150ms ease;
+}
+.exercise-card:hover {
+  border-color: var(--accent-calm);
+  box-shadow: var(--shadow-medium);
+}
+.exercise-card.active {
+  border-color: var(--accent-calm);
+  box-shadow: 0 0 0 2px var(--accent-calm-light);
+}
+.exercise-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.exercise-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--accent-calm-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.exercise-info { flex: 1; }
+.exercise-name { font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-1); }
+.exercise-desc { font-size: var(--text-sm); color: var(--text-secondary); }
+.exercise-meta {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.exercise-progress {
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+.exercise-progress-bar {
+  height: 100%;
+  background: var(--accent-calm);
+  border-radius: var(--radius-full);
+  transition: width 300ms ease;
+}
+.exercise-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+.exercise-btn {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 150ms ease;
+  min-height: 44px;
+}
+.exercise-btn-primary {
+  background: var(--accent-calm);
+  color: #1A1A2E;
+}
+.exercise-btn-primary:hover { filter: brightness(1.05); }
+.exercise-btn-ghost {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+.exercise-btn-ghost:hover { background: var(--border-subtle); color: var(--text-primary); }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .stepper { gap: var(--space-2); }
+  .step { min-width: 60px; }
+  .step-label { font-size: 0.625rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="sidebar" aria-label="Navegación principal">
+<div class="sidebar-header">Gentle Health Care</div>
+<nav class="nav">
+<a href="/" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></a>
+<a href="/tracking" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Seguimiento</span></a>
+<a href="/breaks" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Pausas</span></a>
+<a href="/companion" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Acompañamiento</span></a>
+<a href="/burnout" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Burnout</span></a>
+<a href="/voice" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="23" x2="16" y2="23"/></svg><span>Voz</span></a>
+<a href="/settings" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 1-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H21a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H7a2 2 0 0 0 2 2v.09a1.65 1.65 0 0 1 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82-.33H3a2 2 0 0 0-2-2V7a2 2 0 0 0 2-2h.09a1.65 1.65 0 0 1 .33-1.82l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 1.82-.33H17a2 2 0 0 0 2-2v-.09a1.65 1.65 0 0 1-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 1-1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06.06a1.65 1.65 0 0 1-1.82.33H3a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 1 1.82.33H7"/></svg><span>Configuración</span></a>
+</nav>
+</nav>
+<main class="main">
+<header class="topbar">
+<h1 class="page-title">Síndrome del Impostor</h1>
+<div class="topbar-actions">
+<button class="btn btn-ghost btn-sm" aria-label="Tema" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="M4.22 4.22l1.42 1.42"/><path d="M18.36 18.36l1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="M4.22 19.78l1.42-1.42"/><path d="M18.36 5.64l1.42-1.42"/></svg></button>
+<button class="btn btn-ghost btn-sm" aria-label="Notificaciones" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+<div style="width:36px;height:36px;border-radius:50%;background:var(--accent-calm-light);display:flex;align-items:center;justify-content:center;color:var(--accent-calm);">AL</div>
+</div>
+</header>
+
+<div class="impostor-header">
+<h1 class="impostor-title">Apoyo para el Síndrome del Impostor</h1>
+<p class="impostor-subtitle">Ejercicios guiados para reconocer tus logros, reformular pensamientos y construir confianza basada en evidencia.</p>
+</div>
+
+<nav class="stepper" aria-label="Progreso del programa">
+<div class="step completed">
+<div class="step-number">1</div>
+<div class="step-label">Identificar</div>
+</div>
+<div class="step active">
+<div class="step-number">2</div>
+<div class="step-label">Reformular</div>
+</div>
+<div class="step">
+<div class="step-number">3</div>
+<div class="step-label">Evidencia</div>
+</div>
+<div class="step">
+<div class="step-number">4</div>
+<div class="step-label">Integrar</div>
+</div>
+</nav>
+
+<div class="exercises-grid" role="list" aria-label="Ejercicios disponibles">
+<article class="exercise-card active" role="listitem">
+<div class="exercise-header">
+<div class="exercise-icon" aria-hidden="true">🔍</div>
+<div class="exercise-info">
+<h2 class="exercise-name">Registro de Pensamientos</h2>
+<p class="exercise-desc">Identifica y anota pensamientos automáticos de impostor cuando aparecen.</p>
+</div>
+</div>
+<div class="exercise-meta">
+<div class="meta-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>10 min</span></div>
+<div class="meta-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>3 sesiones</span></div>
+<div class="meta-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Principiante</span></div>
+</div>
+<div class="exercise-progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso: 60%">
+<div class="exercise-progress-bar" style="width: 60%"></div>
+</div>
+<div class="exercise-actions">
+<button class="exercise-btn exercise-btn-primary" type="button">Continuar</button>
+<button class="exercise-btn exercise-btn-ghost" type="button">Ver detalles</button>
+</div>
+</article>
 
 <article class="exercise-card" role="listitem">
 <div class="exercise-header">
