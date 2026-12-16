@@ -102,18 +102,17 @@ export function MemorySettings({ settings, onToggle }: MemorySettingsProps) {
 								</span>
 							)}
 						</span>
-						<span>{setting.label}</span>
+						<span
+							className="setting-desc"
+							style={{
+								fontSize: "var(--text-sm)",
+								color: "var(--text-secondary)",
+								flex: 1,
+							}}
+						>
+							{setting.description}
+						</span>
 					</label>
-					<span
-						className="setting-desc"
-						style={{
-							fontSize: "var(--text-sm)",
-							color: "var(--text-secondary)",
-							flex: 1,
-						}}
-					>
-						{setting.description}
-					</span>
 				</div>
 			))}
 		</article>

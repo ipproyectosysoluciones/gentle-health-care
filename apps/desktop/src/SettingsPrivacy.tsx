@@ -3,7 +3,15 @@ import { useState } from "react";
 import { DataCategoriesSettings } from "./DataCategoriesSettings";
 import { MemorySettings } from "./MemorySettings";
 import { StorageSettings } from "./StorageSettings";
-import { HomeIcon, MicIcon, ShieldIcon, ChartIcon, ClockIcon, MessageIcon, SettingsIcon } from "./icons";
+import {
+	ChartIcon,
+	ClockIcon,
+	HomeIcon,
+	MessageIcon,
+	MicIcon,
+	SettingsIcon,
+	ShieldIcon,
+} from "./icons";
 
 function NavItem({
 	href,
