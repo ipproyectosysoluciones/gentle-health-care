@@ -1,12 +1,8 @@
 import React from 'react';
 
-function App() {
-  return (
-    <div className="app">
-      <h1>Gentle Health Care</h1>
-      <p>Desktop app skeleton - components will be added incrementally.</p>
-    </div>
+export function App() {
+  return React.createElement('div', { className: 'app' },
+    React.createElement('h1', null, 'Gentle Health Care'),
+    React.createElement('p', null, 'Desktop app skeleton - components will be added incrementally.')
   );
 }
-
-export default App;
