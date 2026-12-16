@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "chosen": "11-mobile-checkin.html",
+  "handoffs": {
+    "01-dashboard.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-12-06T06:59:22.985Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T06:59:50.135Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "02-checkin-modal.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-12-06T06:45:48.432Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T06:46:10.609Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "03-stress-monitor.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-12-06T06:43:10.022Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T06:43:31.423Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "04-breaks-library.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-12-06T06:46:24.922Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T06:48:55.286Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "05-companion-chat.html": {
+      "status": "implemented",
+      "queued": true,
+      "sentAt": "2026-12-06T06:46:51.783Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T06:49:39.603Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "06-impostor-support.html": {
+      "status": "implemented",
+      "queued": true,
+      "sentAt": "2026-12-06T06:47:11.324Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T07:53:53.049Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "07-burnout-prevention.html": {
+      "status": "implemented",
+      "queued": true,
+      "sentAt": "2026-12-06T06:47:28.185Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T07:53:59.177Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "07b-burnout-safety.html": {
+      "status": "implemented",
+      "queued": true,
+      "sentAt": "2026-12-06T06:47:43.947Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T07:54:14.954Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "08-settings-privacy.html": {
+      "status": "implemented",
+      "queued": true,
+      "sentAt": "2026-12-06T06:48:00.918Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T06:54:05.717Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "09-voice-settings.html": {
+      "status": "implemented",
+      "queued": true,
+      "sentAt": "2026-12-06T06:48:17.072Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T06:55:11.028Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "10-mobile-dashboard.html": {
+      "status": "implemented",
+      "queued": true,
+      "sentAt": "2026-12-06T06:48:28.969Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T06:55:55.405Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "11-mobile-checkin.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-12-06T07:48:40.724Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T07:49:10.127Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    },
+    "12-mobile-voice.html": {
+      "status": "implemented",
+      "queued": true,
+      "sentAt": "2026-12-06T06:49:02.908Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-06T06:57:23.109Z",
+      "feature": "odd/tasks/core-domain-contracts.md",
+      "previewUrl": "http://localhost:1420/"
+    }
+  }
+}
