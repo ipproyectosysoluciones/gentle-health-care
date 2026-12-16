@@ -72,6 +72,12 @@ export function StorageSettings({
 							: "var(--bg-primary)",
 					}}
 					onClick={() => onChange(option.id)}
+					onKeyDown={(e) => {
+						if (e.key === "Enter" || e.key === " ") {
+							e.preventDefault();
+							onChange(option.id);
+						}
+					}}
 				>
 					<div
 						className="storage-icon"
