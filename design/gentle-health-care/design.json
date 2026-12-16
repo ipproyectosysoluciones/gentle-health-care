@@ -1,0 +1,20 @@
+{
+  "title": "Gentle Health Care - App Design",
+  "brief": "Local-first emotional accompaniment app for tech professionals. Dashboard, check-in, stress tracking, breaks, companion chat, impostor support, burnout prevention, voice companion, and privacy settings.",
+  "feature": "odd/tasks/core-domain-contracts.md",
+  "artboards": [
+    { "file": "01-dashboard.html", "title": "Dashboard Home", "tradeoff": "Clean overview with key metrics and quick actions; minimal visual density", "width": 1440, "height": 900 },
+    { "file": "02-checkin-modal.html", "title": "Check-in Modal", "tradeoff": "Centered modal with all fields visible; single-step completion", "width": 520, "height": 720 },
+    { "file": "03-stress-monitor.html", "title": "Stress Monitor", "tradeoff": "Data-dense charts with clear trends; secondary stats below", "width": 1440, "height": 900 },
+    { "file": "04-breaks-library.html", "title": "Breaks Library", "tradeoff": "Card grid with clear type differentiation; quick-start actions", "width": 1440, "height": 900 },
+    { "file": "05-companion-chat.html", "title": "Companion Chat", "tradeoff": "Conversational UI with quick actions; voice integration visible", "width": 1440, "height": 900 },
+    { "file": "06-impostor-support.html", "title": "Impostor Support", "tradeoff": "Four exercise cards with clear progression; stepper flow", "width": 1440, "height": 900 },
+    { "file": "07-burnout-prevention.html", "title": "Burnout Prevention", "tradeoff": "Risk gauge prominent; indicators as cards; actions prominent", "width": 1440, "height": 900 },
+    { "file": "07b-burnout-safety.html", "title": "Burnout Safety Protocol", "tradeoff": "High-contrast alert state; clear escalation path; emergency resources", "width": 1440, "height": 900 },
+    { "file": "08-settings-privacy.html", "title": "Settings - Privacy & Memory", "tradeoff": "Two-panel layout showing Engram vs PostgreSQL; destructive action prominent", "width": 1440, "height": 900 },
+    { "file": "09-voice-settings.html", "title": "Settings - Voice Companion", "tradeoff": "STT/TTS config side-by-side; wakeword and privacy controls grouped", "width": 1440, "height": 900 },
+    { "file": "10-mobile-dashboard.html", "title": "Mobile Dashboard", "tradeoff": "Bottom nav + stacked cards; bottom sheet for check-in", "width": 390, "height": 844 },
+    { "file": "11-mobile-checkin.html", "title": "Mobile Check-in Bottom Sheet", "tradeoff": "90vh bottom sheet with drag handle; thumb-friendly controls", "width": 390, "height": 844 },
+    { "file": "12-mobile-voice.html", "title": "Mobile Voice Visualizer", "tradeoff": "Full-screen waveform; clear state indicators; thumb-safe controls", "width": 390, "height": 844 }
+  ]
+}
