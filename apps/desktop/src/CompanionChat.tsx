@@ -59,7 +59,9 @@ export function CompanionChat() {
 		setInputValue("");
 
 		setTimeout(() => {
-			const response = RESPONSES[Math.floor(Math.random() * RESPONSES.length)] as string;
+			const response = RESPONSES[
+				Math.floor(Math.random() * RESPONSES.length)
+			] as string;
 			addMessage(response, false);
 		}, 1000);
 	};
@@ -67,7 +69,9 @@ export function CompanionChat() {
 	const handleQuickAction = (command: string) => {
 		addMessage(command, true);
 		setTimeout(() => {
-			const response = RESPONSES[Math.floor(Math.random() * RESPONSES.length)] as string;
+			const response = RESPONSES[
+				Math.floor(Math.random() * RESPONSES.length)
+			] as string;
 			addMessage(response, false);
 		}, 1000);
 	};
