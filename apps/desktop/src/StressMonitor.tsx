@@ -151,13 +151,14 @@ function IndicatorCard({
 }
 
 interface TrendCardProps {
+	trendColor?: string;
 	label: string;
 	value: string;
 	trend: "up" | "down" | "neutral";
 	description: string;
 }
 
-function TrendCard({ label, value, trend, description }: TrendCardProps) {
+function TrendCard({ label, value, trend, trendColor, description }: TrendCardProps) {
 	return (
 		<article
 			className="trend-card"
