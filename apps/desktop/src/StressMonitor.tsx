@@ -158,7 +158,13 @@ interface TrendCardProps {
 	description: string;
 }
 
-function TrendCard({ label, value, trend, trendColor, description }: TrendCardProps) {
+function TrendCard({
+	label,
+	value,
+	trend,
+	trendColor,
+	description,
+}: TrendCardProps) {
 	return (
 		<article
 			className="trend-card"
