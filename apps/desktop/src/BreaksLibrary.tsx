@@ -1,5 +1,6 @@
 import type React from "react";
 import { useState } from "react";
+import { BreakCard } from "./BreakCard";
 
 interface BreakType {
 	id: string;
@@ -155,6 +156,7 @@ export function BreaksLibrary() {
 								role="tab"
 								aria-selected={activeTab === tab.id}
 								onClick={() => setActiveTab(tab.id)}
+								type="button"
 								style={{
 									padding: "12px 24px",
 									border: "none",
@@ -175,7 +177,6 @@ export function BreaksLibrary() {
 											? "2px solid var(--accent-calm)"
 											: "none",
 								}}
-								type="button"
 							>
 								{tab.label}
 							</button>
@@ -285,6 +286,7 @@ export function BreaksLibrary() {
 							role="tab"
 							aria-selected={activeTab === tab.id}
 							onClick={() => setActiveTab(tab.id)}
+							type="button"
 							style={{
 								padding: "12px 24px",
 								border: "none",
@@ -305,7 +307,6 @@ export function BreaksLibrary() {
 										? "2px solid var(--accent-calm)"
 										: "none",
 							}}
-							type="button"
 						>
 							{tab.label}
 						</button>
@@ -314,133 +315,7 @@ export function BreaksLibrary() {
 
 				<ul className="card-grid" aria-label="Tipos de pausa disponibles">
 					{BREAK_TYPES.map((breakType) => (
-						<li
-							key={breakType.id}
-							className="break-card"
-							style={{
-								background: "var(--bg-secondary)",
-								border: "1px solid var(--border-subtle)",
-								borderRadius: "16px",
-								padding: "24px",
-								display: "flex",
-								flexDirection: "column",
-							}}
-						>
-							<div
-								className="break-header"
-								style={{
-									display: "flex",
-									alignItems: "center",
-									gap: "12px",
-									marginBottom: "12px",
-								}}
-							>
-								<div
-									className={`break-icon ${breakType.iconClass}`}
-									aria-hidden="true"
-									style={{
-										width: "48px",
-										height: "48px",
-										borderRadius: "12px",
-										display: "flex",
-										alignItems: "center",
-										justifyContent: "center",
-										fontSize: "1.5rem",
-										background:
-											breakType.iconClass === "micro"
-												? "var(--accent-calm-light)"
-												: breakType.iconClass === "short"
-													? "var(--accent-warm-light)"
-													: breakType.iconClass === "long"
-														? "var(--accent-green-light)"
-														: "var(--accent-amber-light)",
-										color:
-											breakType.iconClass === "micro"
-												? "var(--accent-calm)"
-												: breakType.iconClass === "short"
-													? "var(--accent-warm)"
-													: breakType.iconClass === "long"
-														? "var(--accent-green)"
-														: "var(--accent-amber)",
-									}}
-								>
-									{breakType.icon}
-								</div>
-								<div className="break-info" style={{ flex: 1 }}>
-									<h2
-										className="break-title"
-										style={{
-											fontSize: "1.125rem",
-											fontWeight: 600,
-											color: "var(--text-primary)",
-										}}
-									>
-										{breakType.name}
-									</h2>
-									<p
-										className="break-desc"
-										style={{
-											fontSize: "0.875rem",
-											color: "var(--text-secondary)",
-											marginTop: "4px",
-										}}
-									>
-										{breakType.description}
-									</p>
-								</div>
-							</div>
-							<div
-								className="break-meta"
-								style={{
-									display: "flex",
-									gap: "16px",
-									marginTop: "12px",
-									fontSize: "0.75rem",
-									color: "var(--text-secondary)",
-								}}
-							>
-								<span>Duración por defecto: {breakType.defaultDuration}</span>
-								<span>Tipo: {breakType.type}</span>
-							</div>
-							<div
-								className="break-actions"
-								style={{
-									marginTop: "auto",
-									paddingTop: "16px",
-									borderTop: "1px solid var(--border-subtle)",
-									display: "flex",
-									gap: "8px",
-								}}
-							>
-								<button
-									className={`btn ${breakType.actionPrimary ? "btn-primary" : "btn-secondary"} btn-full`}
-									type="button"
-									style={{
-										flex: 1,
-										display: "inline-flex",
-										alignItems: "center",
-										justifyContent: "center",
-										gap: "8px",
-										padding: "10px 20px",
-										borderRadius: "8px",
-										fontSize: "0.875rem",
-										fontWeight: 500,
-										border: "none",
-										cursor: "pointer",
-										transition: "all 150ms",
-										minHeight: "44px",
-										background: breakType.actionPrimary
-											? "var(--accent-calm)"
-											: "var(--bg-tertiary)",
-										color: breakType.actionPrimary
-											? "var(--text-primary)"
-											: "var(--text-primary)",
-									}}
-								>
-									{breakType.actionLabel}
-								</button>
-							</div>
-						</li>
+						<BreakCard key={breakType.id} breakType={breakType} />
 					))}
 				</ul>
 			</main>
@@ -529,7 +404,7 @@ function MessageIcon() {
 	return (
 		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
 			<title>Message</title>
-			<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+			<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2 2h14a2 2 0 0 1 2 2z" />
 		</svg>
 	);
 }
@@ -560,7 +435,7 @@ function SettingsIcon() {
 		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
 			<title>Settings</title>
 			<circle cx="12" cy="12" r="3" />
-			<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 1-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33 1.82 1.65 1.65 0 0 1-1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 .33 1.82H7a2 2 0 0 0 2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33H3a2 2 0 0 0-2-2V7a2 2 0 0 1 2-2h.09a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l.06.06a1.65 1.65 0 0 0 .33 1.82H7a2 2 0 0 0 2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33H3a2 2 0 0 0-2-2V7a2 2 0 0 1 2-2h.09a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l.06.06a1.65 1.65 0 0 0 .33 1.82H7a2 2 0 0 0 2 2z" />
+			<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 1 1.82-.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33 1.82 1.65 1.65 0 0 1-1.82.33H5a2 2 0 0 0-2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 .33 1.82H7a2 2 0 0 0 2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33H3a2 2 0 0 0-2-2V7a2 2 0 0 1 2-2h.09a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l.06.06a1.65 1.65 0 0 0 .33 1.82H7a2 2 0 0 0 2 2v.09a1.65 1.65 0 0 1-.33 1.82l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33H3a2 2 0 0 0-2-2V7a2 2 0 0 1 2-2h.09a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l.06.06a1.65 1.65 0 0 0 .33 1.82H7a2 2 0 0 0 2 2z" />
 		</svg>
 	);
 }
