@@ -105,17 +105,18 @@ export function DataCategoriesSettings({
 								</span>
 							)}
 						</span>
-						<span
-							className="category-desc"
-							style={{
-								fontSize: "var(--text-sm)",
-								color: "var(--text-secondary)",
-								flex: 1,
-							}}
-						>
-							{category.description}
-						</span>
+						<span>{category.label}</span>
 					</label>
+					<span
+						className="category-desc"
+						style={{
+							fontSize: "var(--text-sm)",
+							color: "var(--text-secondary)",
+							flex: 1,
+						}}
+					>
+						{category.description}
+					</span>
 				</div>
 			))}
 		</article>
