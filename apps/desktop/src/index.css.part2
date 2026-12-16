@@ -1,0 +1,343 @@
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility fixes for touch targets */
+.slider::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+}
+
+.slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+}
+
+.close-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.tag-remove {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.25rem;
+}
+
+.textarea {
+  min-height: 100px;
+}
+
+.modal-footer .btn-ghost {
+  min-height: 44px;
+}
+
+.topbar-actions .btn-ghost {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.quick-actions .btn {
+  min-height: 44px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* Mobile S (320px) - iPhone SE, small phones */
+@media (max-width: 320px) {
+  :root {
+    --space-4: 12px;
+    --space-5: 16px;
+    --space-6: 20px;
+    --text-base: 0.875rem;
+    --text-lg: 1rem;
+    --text-xl: 1.125rem;
+    --text-2xl: 1.25rem;
+  }
+  .sidebar {
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    border-right: none;
+    border-top: 1px solid var(--border-subtle);
+    flex-direction: row;
+    justify-content: space-around;
+    padding: var(--space-2);
+    z-index: var(--z-dropdown);
+  }
+  .nav {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+  .nav-item {
+    padding: var(--space-2);
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: 1;
+    text-align: center;
+  }
+  .nav-item span {
+    display: none;
+  }
+  .main {
+    padding: var(--space-3);
+    padding-bottom: 80px;
+  }
+  .metric-card {
+    padding: var(--space-3);
+  }
+  .companion-card {
+    padding: var(--space-3);
+  }
+  .quick-action {
+    padding: var(--space-3);
+  }
+}
+
+/* Mobile M (375px) - iPhone standard */
+@media (min-width: 321px) and (max-width: 375px) {
+  :root {
+    --space-4: 14px;
+    --space-5: 18px;
+    --space-6: 22px;
+  }
+  .sidebar {
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    border-right: none;
+    border-top: 1px solid var(--border-subtle);
+    flex-direction: row;
+    justify-content: space-around;
+    padding: var(--space-2);
+    z-index: var(--z-dropdown);
+  }
+  .nav {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+  .nav-item {
+    padding: var(--space-2);
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: 1;
+    text-align: center;
+  }
+  .nav-item span {
+    display: none;
+  }
+  .main {
+    padding: var(--space-4);
+    padding-bottom: 80px;
+  }
+}
+
+/* Mobile L (428px) - iPhone Plus/Pro Max */
+@media (min-width: 376px) and (max-width: 428px) {
+  .sidebar {
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    border-right: none;
+    border-top: 1px solid var(--border-subtle);
+    flex-direction: row;
+    justify-content: space-around;
+    padding: var(--space-2);
+    z-index: var(--z-dropdown);
+  }
+  .nav {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+  .nav-item {
+    padding: var(--space-3);
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: 1;
+    text-align: center;
+  }
+  .nav-item span {
+    display: none;
+  }
+  .main {
+    padding: var(--space-4);
+    padding-bottom: 80px;
+  }
+}
+
+/* Tablet (768px) - iPad portrait */
+@media (min-width: 429px) and (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    border-right: none;
+    border-top: 1px solid var(--border-subtle);
+    flex-direction: row;
+    justify-content: space-around;
+    padding: var(--space-3);
+    z-index: var(--z-dropdown);
+  }
+  .nav {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+  .nav-item {
+    padding: var(--space-3);
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: 1;
+    text-align: center;
+  }
+  .nav-item span {
+    display: none;
+  }
+  .main {
+    padding: var(--space-5);
+    padding-bottom: 80px;
+  }
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .quick-actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop Small (1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sidebar {
+    width: 240px;
+  }
+  .main {
+    padding: var(--space-5);
+  }
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .quick-actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop Standard (1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .sidebar {
+    width: 280px;
+  }
+  .main {
+    padding: var(--space-6);
+  }
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .quick-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Desktop Large (1440px+) */
+@media (min-width: 1441px) {
+  .sidebar {
+    width: 320px;
+  }
+  .main {
+    padding: var(--space-8);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .card-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .quick-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Touch target improvements for mobile */
+@media (pointer: coarse) {
+  .btn {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  .nav-item {
+    min-height: 48px;
+  }
+  .slider::-webkit-slider-thumb {
+    width: 32px;
+    height: 32px;
+  }
+  .slider::-moz-range-thumb {
+    width: 32px;
+    height: 32px;
+  }
+  .close-btn,
+  .tag-remove {
+    min-width: 48px;
+    min-height: 48px;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 24px;
+    height: 24px;
+  }
+  select,
+  .textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  :root {
+    --border-subtle: currentColor;
+    --shadow-soft: 0 0 0 1px currentColor;
+    --shadow-medium: 0 0 0 2px currentColor;
+  }
+  .btn-primary {
+    border: 2px solid currentColor;
+  }
+  .card {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Print styles */
+@media print {
+  .sidebar,
+  .topbar,
+  .btn,
+  .quick-actions {
+    display: none !important;
+  }
+  .main {
+    padding: 0;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}
