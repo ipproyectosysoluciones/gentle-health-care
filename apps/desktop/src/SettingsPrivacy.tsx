@@ -1,0 +1,188 @@
+import type React from "react";
+import { useState } from "react";
+
+interface StorageOption {
+	id: string;
+	name: string;
+	icon: string;
+	description: string;
+	features: string[];
+	current: boolean;
+}
+
+const STORAGE_OPTIONS: StorageOption[] = [
+	{
+		id: "engram",
+		name: "Engram (Local-First)",
+		icon: "🧠",
+		description:
+			"Cifrado en dispositivo (AES-256), sin servidores externos, control total, funciona offline, exportación JSON",
+		features: [
+			"Cifrado en dispositivo (AES-256)",
+			"Sin servidores externos",
+			"Control total de tus datos",
+			"Funciona offline",
+			"Exportación JSON en cualquier momento",
+		],
+		current: true,
+	},
+	{
+		id: "postgresql",
+		name: "PostgreSQL (Cloud)",
+		icon: "🐘",
+		description:
+			"Sincronización multi-dispositivo, backups automáticos, colaboración con terapeuta, requiere cuenta y conexión",
+		features: [
+			"Sincronización multi-dispositivo",
+			"Backups automáticos",
+			"Colaboración con terapeuta",
+			"Requiere cuenta y conexión",
+			"Datos en servidor gestionado",
+		],
+		current: false,
+	},
+];
+
+interface DataCategory {
+	id: string;
+	label: string;
+	description: string;
+	enabled: boolean;
+}
+
+const DATA_CATEGORIES: DataCategory[] = [
+	{
+		id: "checkins",
+		label: "Check-ins emocionales",
+		description: "Estado emocional, energía, estrés, etiquetas y notas diarias",
+		enabled: true,
+	},
+	{
+		id: "conversations",
+		label: "Conversaciones con Gentle",
+		description: "Historial de chat, respuestas de IA y contexto de sesión",
+		enabled: true,
+	},
+	{
+		id: "stress",
+		label: "Registros de estrés y pausas",
+		description:
+			"Niveles de estrés, sesiones de pausa y ejercicios completados",
+		enabled: true,
+	},
+	{
+		id: "impostor",
+		label: "Ejercicios de impostor y reflexiones",
+		description: "Respuestas a ejercicios cognitivos y reflexiones guiadas",
+		enabled: true,
+	},
+	{
+		id: "voice",
+		label: "Datos de voz (STT/TTS)",
+		description: "Grabaciones temporales para reconocimiento y síntesis de voz",
+		enabled: false,
+	},
+];
+
+interface MemorySetting {
+	id: string;
+	label: string;
+	description: string;
+	enabled: boolean;
+}
+
+const MEMORY_SETTINGS: MemorySetting[] = [
+	{
+		id: "longTerm",
+		label: "Memoria a largo plazo",
+		description: "Patrones emocionales, preferencias, contexto de trabajo",
+		enabled: true,
+	},
+	{
+		id: "anonymousSharing",
+		label: "Compartir con compañeros (anónimo)",
+		description:
+			"Contribuye a mejorar el modelo con datos agregados y anonimizados",
+		enabled: false,
+	},
+	{
+		id: "autoCleanup",
+		label: "Auto-limpieza (90 días)",
+		description: "Elimina automáticamente conversaciones antiguas > 90 días",
+		enabled: true,
+	},
+];
+
+export function SettingsPrivacy() {
+	const [activeStorage, setActiveStorage] = useState("engram");
+	const [dataCategories, setDataCategories] = useState(DATA_CATEGORIES);
+	const [memorySettings, setMemorySettings] = useState(MEMORY_SETTINGS);
+
+	const toggleDataCategory = (id: string) => {
+		setDataCategories((prev) =>
+			prev.map((cat) =>
+				cat.id === id ? { ...cat, enabled: !cat.enabled } : cat,
+			),
+		);
+	};
+
+	const toggleMemorySetting = (id: string) => {
+		setMemorySettings((prev) =>
+			prev.map((setting) =>
+				setting.id === id ? { ...setting, enabled: !setting.enabled } : setting,
+			),
+		);
+	};
+
+	return (
+		<div className="page">
+			<aside
+				className="sidebar"
+				role="navigation"
+				aria-label="Navegación principal"
+			>
+				<div className="sidebar-header">Gentle Health Care</div>
+				<nav className="nav" aria-label="Navegación principal">
+					<NavItem href="/" icon={<HomeIcon />} label="Inicio" />
+					<NavItem href="/tracking" icon={<ChartIcon />} label="Seguimiento" />
+					<NavItem href="/breaks" icon={<ClockIcon />} label="Pausas" />
+					<NavItem
+						href="/companion"
+						icon={<MessageIcon />}
+						label="Acompañamiento"
+					/>
+					<NavItem href="/burnout" icon={<ShieldIcon />} label="Burnout" />
+					<NavItem href="/voice" icon={<MicIcon />} label="Voz" />
+					<NavItem
+						href="/settings"
+						icon={<SettingsIcon />}
+						label="Configuración"
+						active
+					/>
+				</nav>
+			</aside>
+
+			<main className="main">
+				<header className="topbar">
+					<h1 className="page-title">Configuración</h1>
+					<div className="topbar-actions">
+						<button className="btn btn-ghost btn-sm" aria-label="Tema">
+							<ThemeIcon />
+						</button>
+						<button
+							className="btn btn-ghost btn-sm"
+							aria-label="Notificaciones"
+						>
+							<BellIcon />
+						</button>
+						<div
+							style={{
+								width: 36,
+								height: 36,
+								borderRadius: "50%",
+								background: "var(--accent-calm-light)",
+								display: "flex",
+								alignItems: "center",
+								justifyContent: "center",
+								color: "var(--accent-calm)",
+							}}
