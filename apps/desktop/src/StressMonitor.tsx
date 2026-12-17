@@ -1,6 +1,6 @@
 import type React from "react";
 import { useState } from "react";
-import { IndicatorCard } from "./IndicatorCard";
+import { BurnoutIndicator } from "./BurnoutIndicator";
 import { StatCard } from "./StatCard";
 import { TrendCard } from "./TrendCard";
 import {
@@ -40,15 +40,7 @@ export function StressMonitor() {
 			color: "var(--accent-amber)",
 			description: "Nivel de estrés mantenido en el tiempo",
 			icon: (
-				<svg
-					width="20"
-					height="20"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					strokeWidth="2"
-					aria-hidden="true"
-				>
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
 					<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
 					<polyline points="22 4 12 14.01 9 11.01" />
 				</svg>
@@ -60,15 +52,7 @@ export function StressMonitor() {
 			color: "var(--accent-green)",
 			description: "Capacidad de recuperación entre jornadas",
 			icon: (
-				<svg
-					width="20"
-					height="20"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					strokeWidth="2"
-					aria-hidden="true"
-				>
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
 					<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
 					<polyline points="22 4 12 14.01 9 11.01" />
 				</svg>
@@ -80,15 +64,7 @@ export function StressMonitor() {
 			color: "var(--accent-rose)",
 			description: "Intensidad y volumen de trabajo actual",
 			icon: (
-				<svg
-					width="20"
-					height="20"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					strokeWidth="2"
-					aria-hidden="true"
-				>
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
 					<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
 					<polyline points="22 4 12 14.01 9 11.01" />
 				</svg>
@@ -100,8 +76,7 @@ export function StressMonitor() {
 		{
 			icon: "⏸️",
 			name: "Programar pausas",
-			description:
-				"Tu carga laboral está alta. Programa micro-pausas cada 90 min.",
+			description: "Tu carga laboral está alta. Programa micro-pausas cada 90 min.",
 			primary: true,
 			onClick: () => alert("Configurando recordatorios de pausa..."),
 		},
@@ -115,16 +90,14 @@ export function StressMonitor() {
 		{
 			icon: "💬",
 			name: "Hablar con Gentle",
-			description:
-				"Conversa sobre tus preocupaciones y recibe apoyo personalizado.",
+			description: "Conversa sobre tus preocupaciones y recibe apoyo personalizado.",
 			primary: false,
 			onClick: () => alert("Abriendo chat con Gentle..."),
 		},
 		{
 			icon: "📊",
 			name: "Ver informe detallado",
-			description:
-				"Análisis completo de tendencias y recomendaciones personalizadas.",
+			description: "Análisis completo de tendencias y recomendaciones personalizadas.",
 			primary: false,
 			onClick: () => alert("Abriendo informe detallado..."),
 		},
@@ -154,48 +127,12 @@ export function StressMonitor() {
 						active={false}
 						onClick={() => {}}
 					/>
-					<NavItem
-						href="/tracking"
-						icon={<ChartIcon />}
-						label="Seguimiento"
-						active={false}
-						onClick={() => {}}
-					/>
-					<NavItem
-						href="/breaks"
-						icon={<ClockIcon />}
-						label="Pausas"
-						active={true}
-						onClick={() => {}}
-					/>
-					<NavItem
-						href="/companion"
-						icon={<MessageIcon />}
-						label="Acompañamiento"
-						active={false}
-						onClick={() => {}}
-					/>
-					<NavItem
-						href="/burnout"
-						icon={<ShieldIcon />}
-						label="Burnout"
-						active={false}
-						onClick={() => {}}
-					/>
-					<NavItem
-						href="/voice"
-						icon={<MicIcon />}
-						label="Voz"
-						active={false}
-						onClick={() => {}}
-					/>
-					<NavItem
-						href="/settings"
-						icon={<SettingsIcon />}
-						label="Configuración"
-						active={false}
-						onClick={() => {}}
-					/>
+					<NavItem href="/tracking" icon={<ChartIcon />} label="Seguimiento" active={false} onClick={() => {}} />
+					<NavItem href="/breaks" icon={<ClockIcon />} label="Pausas" active={true} onClick={() => {}} />
+					<NavItem href="/companion" icon={<MessageIcon />} label="Acompañamiento" active={false} onClick={() => {}} />
+					<NavItem href="/burnout" icon={<ShieldIcon />} label="Burnout" active={false} onClick={() => {}} />
+					<NavItem href="/voice" icon={<MicIcon />} label="Voz" active={false} onClick={() => {}} />
+					<NavItem href="/settings" icon={<SettingsIcon />} label="Configuración" active={false} onClick={() => {}} />
 				</nav>
 			</nav>
 			<main className="main">
@@ -207,15 +144,7 @@ export function StressMonitor() {
 							type="button"
 							aria-label="Tema"
 						>
-							<svg
-								width="18"
-								height="18"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-								aria-hidden="true"
-							>
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
 								<title>Theme</title>
 								<circle cx="12" cy="12" r="5" />
 								<path d="M12 1v2" />
@@ -228,20 +157,8 @@ export function StressMonitor() {
 								<path d="M18.36 5.64l1.42-1.42" />
 							</svg>
 						</button>
-						<button
-							className="btn btn-ghost btn-sm"
-							type="button"
-							aria-label="Notificaciones"
-						>
-							<svg
-								width="18"
-								height="18"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-								aria-hidden="true"
-							>
+						<button className="btn btn-ghost btn-sm" type="button" aria-label="Notificaciones">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
 								<title>Notifications</title>
 								<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
 								<path d="M13.73 21a2 2 0 0 1-3.46 0" />
@@ -264,63 +181,25 @@ export function StressMonitor() {
 					</div>
 				</header>
 
-				<section
-					className="card-grid"
-					aria-label="Indicadores del monitor de estrés"
-				>
-					<StatCard
-						label="Estrés actual"
-						value="6/10"
-						trend="▲ 2 pts vs ayer"
-						trendColor="var(--accent-calm)"
-					/>
-					<StatCard
-						label="Energía"
-						value="8/10"
-						trend="▲ 1 pt vs ayer"
-						trendColor="var(--accent-green)"
-					/>
-					<StatCard
-						label="Carga de trabajo"
-						value="3/10"
-						trend="▼ 1 pt vs ayer"
-						trendColor="var(--accent-rose)"
-					/>
+				<div className="card-grid" role="region" aria-label="Indicadores del monitor de estrés">
+					<StatCard label="Estrés actual" value="6/10" trend="▲ 2 pts vs ayer" trendColor="var(--accent-calm)" />
+					<StatCard label="Energía" value="8/10" trend="▲ 1 pt vs ayer" trendColor="var(--accent-green)" />
+					<StatCard label="Carga de trabajo" value="3/10" trend="▼ 1 pt vs ayer" trendColor="var(--accent-rose)" />
+				</div>
+
+				<section className="card-grid" aria-label="Evolución de estrés (últimos 7 días)">
+					<StatCard label="Estrés diarios" value="7 días" trend="Promedio: 5/10" trendColor="var(--accent-calm)" />
+					<StatCard label="Tendencia" value="Estable" trend="Sin cambios significativos" trendColor="var(--accent-calm)" />
 				</section>
 
-				<section
-					className="card-grid"
-					aria-label="Evolución de estrés (últimos 7 días)"
-				>
-					<StatCard
-						label="Estrés diarios"
-						value="7 días"
-						trend="Promedio: 5/10"
-						trendColor="var(--accent-calm)"
-					/>
-					<StatCard
-						label="Tendencia"
-						value="Estable"
-						trend="Sin cambios significativos"
-						trendColor="var(--accent-calm)"
-					/>
-				</section>
-
-				<section
-					className="companion-card"
-					aria-label="Estadísticas secundarias"
-				>
+				<section className="companion-card" aria-label="Estadísticas secundarias">
 					<div className="companion-header">
-						<div className="companion-avatar" aria-hidden="true">
-							📊
-						</div>
+						<div className="companion-avatar" aria-hidden="true">📊</div>
 						<strong>Gentle</strong>
 					</div>
 					<div className="quick-actions">
 						<span className="metric-trend">Última pausa: Micro en 25 min</span>
-						<span className="metric-trend">
-							Pausas completadas esta semana: 4
-						</span>
+						<span className="metric-trend">Pausas completadas esta semana: 4</span>
 						<span className="metric-trend">Respiraciones guiadas: 12</span>
 					</div>
 				</section>
