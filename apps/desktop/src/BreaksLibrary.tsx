@@ -161,7 +161,7 @@ export function BreaksLibrary() {
 				<BreaksTabs
 					tabs={TABS}
 					activeTab={activeTab}
-					onTabChange={setActiveTab}
+					onChange={setActiveTab}
 				/>
 				<div
 					style={{

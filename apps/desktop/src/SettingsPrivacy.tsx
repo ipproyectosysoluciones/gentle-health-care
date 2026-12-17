@@ -1,8 +1,10 @@
+
 import type React from "react";
 import { useState } from "react";
+import { StorageSettings } from "./StorageSettings";
 import { DataCategoriesSettings } from "./DataCategoriesSettings";
 import { MemorySettings } from "./MemorySettings";
-import { StorageSettings } from "./StorageSettings";
+import { BreaksTabs } from "./BreaksTabs";
 import {
 	ChartIcon,
 	ClockIcon,
@@ -82,8 +84,7 @@ const DATA_CATEGORIES = [
 	{
 		id: "stress",
 		label: "Registros de estrés y pausas",
-		description:
-			"Niveles de estrés, sesiones de pausa y ejercicios completados",
+		description: "Niveles de estrés, sesiones de pausa y ejercicios completados",
 		enabled: true,
 	},
 	{
@@ -110,8 +111,7 @@ const MEMORY_SETTINGS = [
 	{
 		id: "anonymousSharing",
 		label: "Compartir con compañeros (anónimo)",
-		description:
-			"Contribuye a mejorar el modelo con datos agregados y anonimizados",
+		description: "Contribuye a mejorar el modelo con datos agregados y anonimizados",
 		enabled: false,
 	},
 	{
@@ -151,39 +151,18 @@ export function SettingsPrivacy() {
 					<NavItem href="/" icon={<HomeIcon />} label="Inicio" />
 					<NavItem href="/tracking" icon={<ChartIcon />} label="Seguimiento" />
 					<NavItem href="/breaks" icon={<ClockIcon />} label="Pausas" />
-					<NavItem
-						href="/companion"
-						icon={<MessageIcon />}
-						label="Acompañamiento"
-					/>
+					<NavItem href="/companion" icon={<MessageIcon />} label="Acompañamiento" />
 					<NavItem href="/burnout" icon={<ShieldIcon />} label="Burnout" />
 					<NavItem href="/voice" icon={<MicIcon />} label="Voz" />
-					<NavItem
-						href="/settings"
-						icon={<SettingsIcon />}
-						label="Configuración"
-						active
-					/>
+					<NavItem href="/settings" icon={<SettingsIcon />} label="Configuración" active />
 				</nav>
 			</nav>
 			<main className="main">
 				<header className="topbar">
 					<h1 className="page-title">Configuración</h1>
 					<div className="topbar-actions">
-						<button
-							className="btn btn-ghost btn-sm"
-							type="button"
-							aria-label="Tema"
-						>
-							<svg
-								width="18"
-								height="18"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-								aria-hidden="true"
-							>
+						<button className="btn btn-ghost btn-sm" type="button" aria-label="Tema">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
 								<title>Theme</title>
 								<circle cx="12" cy="12" r="5" />
 								<path d="M12 1v2" />
@@ -196,20 +175,8 @@ export function SettingsPrivacy() {
 								<path d="M18.36 5.64l1.42-1.42" />
 							</svg>
 						</button>
-						<button
-							className="btn btn-ghost btn-sm"
-							type="button"
-							aria-label="Notificaciones"
-						>
-							<svg
-								width="18"
-								height="18"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-								aria-hidden="true"
-							>
+						<button className="btn btn-ghost btn-sm" type="button" aria-label="Notificaciones">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
 								<title>Notifications</title>
 								<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
 								<path d="M13.73 21a2 2 0 0 1-3.46 0" />
@@ -232,99 +199,13 @@ export function SettingsPrivacy() {
 					</div>
 				</header>
 
-				<div
-					className="settings-tabs"
-					role="tablist"
-					aria-label="Secciones de configuración"
-					style={{
-						display: "flex",
-						gap: "var(--space-2)",
-						marginBottom: "var(--space-6)",
-						borderBottom: "1px solid var(--border-subtle)",
-						paddingBottom: "var(--space-2)",
-					}}
-				>
-					<button
-						className="settings-tab active"
-						role="tab"
-						aria-selected="true"
-						aria-controls="panel-privacy"
-						id="tab-privacy"
-						style={{
-							padding: "var(--space-2) var(--space-4)",
-							border: "none",
-							background: "var(--accent-calm-light)",
-							color: "var(--accent-calm)",
-							fontSize: "var(--text-sm)",
-							fontWeight: 500,
-							borderRadius: "var(--radius-md)",
-							cursor: "pointer",
-							transition: "all 150ms ease",
-							minHeight: 44,
-						}}
-						type="button"
-					>
-						Privacidad y Memoria
-					</button>
-					<button
-						className="settings-tab"
-						role="tab"
-						aria-selected="false"
-						aria-controls="panel-voice"
-						id="tab-voice"
-						style={{
-							padding: "var(--space-2) var(--space-4)",
-							border: "none",
-							background: "transparent",
-							color: "var(--text-secondary)",
-							fontSize: "var(--text-sm)",
-							fontWeight: 500,
-							borderRadius: "var(--radius-md)",
-							cursor: "pointer",
-							transition: "all 150ms ease",
-							minHeight: 44,
-						}}
-						type="button"
-					>
-						Voz
-					</button>
-					<button
-						className="settings-tab"
-						role="tab"
-						aria-selected="false"
-						aria-controls="panel-general"
-						id="tab-general"
-						style={{
-							padding: "var(--space-2) var(--space-4)",
-							border: "none",
-							background: "transparent",
-							color: "var(--text-secondary)",
-							fontSize: "var(--text-sm)",
-							fontWeight: 500,
-							borderRadius: "var(--radius-md)",
-							cursor: "pointer",
-							transition: "all 150ms ease",
-							minHeight: 44,
-						}}
-						type="button"
-					>
-						General
-					</button>
+				<div className="settings-tabs" role="tablist" aria-label="Secciones de configuración">
+					<BreaksTabs tabs={TABS} activeTab={activeTab} onTabChange={setActiveStorage} />
 				</div>
 
-				<StorageSettings
-					value={activeStorage}
-					onChange={setActiveStorage}
-					options={STORAGE_OPTIONS}
-				/>
-				<DataCategoriesSettings
-					categories={dataCategories}
-					onToggle={toggleDataCategory}
-				/>
-				<MemorySettings
-					settings={memorySettings}
-					onToggle={toggleMemorySetting}
-				/>
+				<StorageSettings value={activeStorage} onTabChange={setActiveTab} options={STORAGE_OPTIONS} />
+				<DataCategoriesSettings categories={dataCategories} onToggle={toggleDataCategory} />
+				<MemorySettings settings={memorySettings} onToggle={toggleMemorySetting} />
 			</main>
 		</div>
 	);

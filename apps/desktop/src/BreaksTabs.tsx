@@ -2,11 +2,15 @@ import type React from "react";
 
 interface BreaksTabsProps {
 	activeTab: string;
-	onTabChange: (id: string) => void;
+	onChange: (id: string) => void;
 	tabs: { id: string; label: string }[];
 }
 
-export function BreaksTabs({ activeTab, onTabChange, tabs }: BreaksTabsProps) {
+export function BreaksTabs({
+	activeTab,
+	onChange,
+	tabs,
+}: BreaksTabsProps) {
 	return (
 		<div className="tabs" role="tablist" aria-label="Tipos de pausa">
 			{tabs.map((tab) => (
@@ -15,24 +19,30 @@ export function BreaksTabs({ activeTab, onTabChange, tabs }: BreaksTabsProps) {
 					className={`tab-btn ${activeTab === tab.id ? "active" : ""}`}
 					role="tab"
 					aria-selected={activeTab === tab.id}
-					onClick={() => onTabChange(tab.id)}
+					aria-controls={`panel-${tab.id}`}
+					id={`tab-${tab.id}`}
 					style={{
-						padding: "12px 24px",
+						padding: "var(--space-2) var(--space-4)",
 						border: "none",
-						background: "transparent",
+						background:
+							activeTab === tab.id
+								? "var(--accent-calm-light)"
+								: "transparent",
 						color:
 							activeTab === tab.id
 								? "var(--accent-calm)"
 								: "var(--text-secondary)",
-						fontSize: "0.875rem",
+						fontSize: "var(--text-sm)",
 						fontWeight: 500,
-						borderRadius: "8px",
+						borderRadius: "var(--radius-md)",
 						cursor: "pointer",
-						transition: "all 150ms",
+						transition: "all 150ms ease",
 						minWidth: "44px",
 						minHeight: "44px",
 						borderBottom:
-							activeTab === tab.id ? "2px solid var(--accent-calm)" : "none",
+							activeTab === tab.id
+								? "2px solid var(--accent-calm)"
+								: "none",
 					}}
 					type="button"
 				>

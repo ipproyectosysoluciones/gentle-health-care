@@ -9,10 +9,55 @@ import {
 	HomeIcon,
 	MessageIcon,
 	MicIcon,
-	NavItem,
 	SettingsIcon,
 	ShieldIcon,
 } from "./icons";
+
+function NavItem({
+	href,
+	icon,
+	label,
+	active,
+	onClick,
+}: {
+	href: string;
+	icon: React.ReactNode;
+	label: string;
+	active: boolean;
+	onClick: () => void;
+}) {
+	return (
+		<button
+			className={`nav-item ${active ? "active" : ""}`}
+			onClick={onClick}
+			aria-current={active ? "page" : undefined}
+			style={{
+				display: "flex",
+				alignItems: "center",
+				gap: "var(--space-3)",
+				padding: "var(--space-3) var(--space-2)",
+				borderRadius: "var(--radius-md)",
+				color: active ? "var(--accent-calm)" : "var(--text-secondary)",
+				textDecoration: "none",
+				transition: "background 150ms ease, color 150ms ease",
+				minHeight: "44px",
+				background: active ? "var(--accent-calm-light)" : "transparent",
+				border: "none",
+				width: "100%",
+				textAlign: "left",
+			}}
+			type="button"
+		>
+			<span
+				className="nav-icon"
+				style={{ width: 20, height: 20, flexShrink: 0 }}
+			>
+				{icon}
+			</span>
+			<span>{label}</span>
+		</button>
+	);
+}
 
 interface IndicatorData {
 	name: string;
