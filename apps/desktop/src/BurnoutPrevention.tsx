@@ -1,7 +1,7 @@
 import type React from "react";
 import { useState } from "react";
-import { BurnoutAction } from "./BurnoutAction";
 import { BurnoutIndicator } from "./BurnoutIndicator";
+import { BurnoutAction } from "./BurnoutAction";
 import { BurnoutRiskGauge } from "./BurnoutRiskGauge";
 import {
 	ChartIcon,
@@ -9,9 +9,9 @@ import {
 	HomeIcon,
 	MessageIcon,
 	MicIcon,
-	NavItem,
 	SettingsIcon,
 	ShieldIcon,
+	NavItem,
 } from "./icons";
 
 interface IndicatorData {
