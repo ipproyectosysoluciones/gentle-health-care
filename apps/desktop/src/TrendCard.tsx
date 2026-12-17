@@ -1,61 +1,39 @@
 import type React from "react";
 
 interface TrendCardProps {
-	trendColor?: string;
 	label: string;
 	value: string;
-	trend: "up" | "down" | "neutral";
-	description: string;
+	trend: string;
+	trendColor: string;
 }
 
-export function TrendCard({
-	label,
-	value,
-	trend,
-	trendColor,
-	description,
-}: TrendCardProps) {
+export function TrendCard({ label, value, trend, trendColor }: TrendCardProps) {
 	return (
 		<article
-			className="trend-card"
+			className="metric-card"
 			style={{
-				background: "var(--bg-secondary)",
-				border: "1px solid var(--border-subtle)",
-				borderRadius: "12px",
-				padding: "20px",
-				textAlign: "center",
+				background: "var(--bg-surface)",
+				borderRadius: "var(--radius-lg)",
+				padding: "var(--space-6)",
+				border: "1px solid var(--border-color)",
 			}}
 		>
-			<div
-				className="trend-value"
-				style={{
-					fontSize: "2rem",
-					fontWeight: 700,
-					color: "var(--text-primary)",
-				}}
-			>
-				{value}
-			</div>
-			<div
-				className="trend-label"
-				style={{
-					fontSize: "0.75rem",
-					color: "var(--text-muted)",
-					marginTop: "4px",
-				}}
-			>
-				{label}
+			<div className="metric-value">
+				<div className="metric-value-text" style={{ fontSize: "2rem", fontWeight: 700, color: "var(--text-primary)" }}>
+					{value}
+				</div>
+				<div className="metric-label" style={{ fontSize: "0.875rem", color: "var(--text-secondary)", marginTop: "var(--space-1)" }}>
+					{label}
+				</div>
 			</div>
 			{trend && (
-				<div
-					style={{
-						fontSize: "0.75rem",
-						fontWeight: 500,
-						marginTop: "8px",
-						color: trendColor,
-					}}
-				>
-					{trend}
+				<div className="trend-box" style={{ marginTop: "var(--space-3)" }}>
+					<div className="trend-label" style={{ fontSize: "0.875rem", color: "var(--text-secondary)", marginBottom: "var(--space-1)" }}>
+						Tendencia
+					</div>
+					<div className="trend-value" style={{ fontSize: "1rem", color: trendColor, fontWeight: 600 }}>
+						{trend}
+					</div>
 				</div>
 			)}
 		</article>
