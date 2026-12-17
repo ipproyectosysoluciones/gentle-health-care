@@ -1,3 +1,12 @@
+---
+title: AI SAFETY
+owner: security-team
+sources:
+  - packages/core/src/services/burnout-prevention-service.ts
+  - apps/desktop/src/CompanionChat.tsx
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## AI Safety Policy (Política de seguridad de la IA)

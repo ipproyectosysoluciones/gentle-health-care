@@ -1,3 +1,12 @@
+---
+title: PRIVACY SECURITY
+owner: security-team
+sources:
+  - packages/core/src/services/user-service.ts
+  - apps/desktop/src/SettingsPrivacy.tsx
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Privacy and Security Policy (Política de privacidad y seguridad)

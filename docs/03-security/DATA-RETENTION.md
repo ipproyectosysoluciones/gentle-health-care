@@ -1,3 +1,12 @@
+---
+title: DATA RETENTION
+owner: security-team
+sources:
+  - packages/core/src/services/user-service.ts
+  - apps/desktop/src/SettingsPrivacy.tsx
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Data Retention Policy (Política de retención de datos)

@@ -1,3 +1,12 @@
+---
+title: CONVERSATION DESIGN
+owner: ux-team
+sources:
+  - apps/desktop/src/CompanionChat.tsx
+  - apps/desktop/src/CheckInModal.tsx
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Conversation Design (Diseño de conversación)
