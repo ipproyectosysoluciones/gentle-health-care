@@ -49,25 +49,19 @@ export function TTTSettings({
 					marginBottom: "var(--space-5)",
 				}}
 			>
-				Elige el modelo de síntesis de voz. Los modelos locales procesan todo en tu dispositivo.
+				Elige el modelo de síntesis de voz. Los modelos locales procesan todo en
+				tu dispositivo.
 			</p>
 			<div className="setting-row">
-				<div className="setting-label">
-					Modelo de voz
-				</div>
-				<select
-					value={model}
-					onChange={(e) => onModelChange(e.target.value)}
-				>
+				<div className="setting-label">Modelo de voz</div>
+				<select value={model} onChange={(e) => onModelChange(e.target.value)}>
 					<option value="es-ES">Carlos (es-ES)</option>
 					<option value="en-US">David (en-US)</option>
 					<option value="fr-FR">Paul (fr-FR)</option>
 				</select>
 			</div>
 			<div className="setting-row">
-				<div className="setting-label">
-					Velocidad
-				</div>
+				<div className="setting-label">Velocidad</div>
 				<input
 					type="range"
 					min="0.5"
@@ -76,12 +70,10 @@ export function TTTSettings({
 					value={value}
 					onChange={(e) => onChange(e.target.value)}
 				/>
-				<span>{parseFloat(value).toFixed(1)}x</span>
+				<span>{Number.parseFloat(value).toFixed(1)}x</span>
 			</div>
 			<div className="setting-row">
-				<div className="setting-label">
-					Volumen
-				</div>
+				<div className="setting-label">Volumen</div>
 				<input
 					type="range"
 					min="0"
@@ -90,7 +82,7 @@ export function TTTSettings({
 					value={value}
 					onChange={(e) => onChange(e.target.value)}
 				/>
-				<span>{Math.round(parseFloat(value) * 100)}%</span>
+				<span>{Math.round(Number.parseFloat(value) * 100)}%</span>
 			</div>
 		</article>
 	);
