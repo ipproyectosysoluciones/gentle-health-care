@@ -1,18 +1,16 @@
 import type React from "react";
 
-interface StorageOption {
-	id: string;
-	name: string;
-	icon: string;
-	description: string;
-	features: string[];
-	current: boolean;
-}
-
 interface StorageSettingsProps {
 	value: string;
 	onChange: (value: string) => void;
-	options: StorageOption[];
+	options: {
+		id: string;
+		name: string;
+		icon: string;
+		description: string;
+		features: string[];
+		current: boolean;
+	}[];
 }
 
 export function StorageSettings({
@@ -22,12 +20,8 @@ export function StorageSettings({
 }: StorageSettingsProps) {
 	return (
 		<article
-			className="section-card"
+			className="settings-section"
 			style={{
-				background: "var(--bg-secondary)",
-				border: "1px solid var(--border-subtle)",
-				borderRadius: "var(--radius-lg)",
-				padding: "var(--space-6)",
 				marginBottom: "var(--space-6)",
 			}}
 		>
@@ -36,24 +30,13 @@ export function StorageSettings({
 				style={{
 					fontSize: "var(--text-lg)",
 					fontWeight: 600,
-					marginBottom: "var(--space-1)",
+					marginBottom: "var(--space-4)",
 				}}
 			>
-				Almacenamiento de Datos
+				Almacenamiento de datos
 			</h2>
-			<p
-				className="section-desc"
-				style={{
-					color: "var(--text-secondary)",
-					marginBottom: "var(--space-5)",
-				}}
-			>
-				Elige dónde se guardan tus datos de check-ins, conversaciones y
-				preferencias. Engram es local-first; PostgreSQL permite sincronización
-				multi-dispositivo.
-			</p>
 			{options.map((option) => (
-				<div
+				<button
 					key={option.id}
 					className="storage-option"
 					style={{
@@ -63,38 +46,37 @@ export function StorageSettings({
 						padding: "var(--space-4)",
 						borderRadius: "var(--radius-md)",
 						cursor: "pointer",
-						transition: "all 150ms ease",
-						border: option.current
-							? "2px solid var(--accent-calm)"
-							: "1px solid var(--border-subtle)",
-						background: option.current
-							? "var(--accent-calm-light)"
-							: "var(--bg-primary)",
+						border:
+							value === option.id
+								? "2px solid var(--accent-calm)"
+								: "1px solid var(--border-subtle)",
+						background:
+							value === option.id
+								? "var(--accent-calm-light)"
+								: "var(--bg-primary)",
 					}}
+					type="button"
 					onClick={() => onChange(option.id)}
-					onKeyDown={(e) => {
-						if (e.key === "Enter" || e.key === " ") {
-							e.preventDefault();
-							onChange(option.id);
-						}
-					}}
 				>
 					<div
 						className="storage-icon"
 						style={{
-							width: 48,
-							height: 48,
+							width: "48px",
+							height: "48px",
 							borderRadius: "12px",
 							display: "flex",
 							alignItems: "center",
 							justifyContent: "center",
-							fontSize: "1.5rem",
-							background: option.current
-								? "var(--accent-calm)"
-								: "var(--bg-tertiary)",
-							color: option.current ? "white" : "var(--text-secondary)",
+							background:
+								value === option.id
+									? "var(--accent-calm-light)"
+									: "var(--bg-surface)",
+							color:
+								value === option.id
+									? "var(--accent-calm)"
+									: "var(--text-secondary)",
+							flexShrink: 0,
 						}}
-						aria-hidden="true"
 					>
 						{option.icon}
 					</div>
@@ -107,27 +89,29 @@ export function StorageSettings({
 							style={{
 								fontSize: "var(--text-sm)",
 								color: "var(--text-secondary)",
+								marginTop: "var(--space-1)",
 							}}
 						>
 							{option.description}
 						</div>
 					</div>
-				</div>
-			))}
-			<div className="storage-features" style={{ marginTop: "var(--space-4)" }}>
-				<h3 style={{ fontSize: "var(--text-sm)", fontWeight: 600 }}>
-					Características seleccionadas:
-				</h3>
-				<ul className="feature-list" style={{ marginTop: "var(--space-2)" }}>
-					{options
-						.find((o) => o.id === value)
-						?.features.map((feature) => (
-							<li key={feature} style={{ marginBottom: "var(--space-1)" }}>
-								✓ {feature}
-							</li>
+					<div className="storage-features">
+						{option.features.map((feature) => (
+							<span
+								key={feature}
+								className="storage-feature"
+								style={{
+									marginLeft: "var(--space-2)",
+									fontSize: "0.75rem",
+									color: "var(--text-secondary)",
+								}}
+							>
+								{feature}
+							</span>
 						))}
-				</ul>
-			</div>
+					</div>
+				</button>
+			))}
 		</article>
 	);
 }

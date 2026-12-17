@@ -13,12 +13,14 @@ import {
 	ShieldIcon,
 } from "./icons";
 
-function NavItem({
-	href,
-	icon,
-	label,
-	active = false,
-}: { href: string; icon: React.ReactNode; label: string; active?: boolean }) {
+interface NavItemProps {
+	href: string;
+	icon: React.ReactNode;
+	label: string;
+	active?: boolean;
+}
+
+function NavItem({ href, icon, label, active = false }: NavItemProps) {
 	return (
 		<a
 			href={href}
@@ -31,97 +33,99 @@ function NavItem({
 	);
 }
 
+const STORAGE_OPTIONS = [
+	{
+		id: "engram",
+		name: "Engram (Local-First)",
+		icon: "🧠",
+		description:
+			"Cifrado en dispositivo (AES-256), sin servidores externos, control total, funciona offline, exportación JSON",
+		features: [
+			"Cifrado en dispositivo (AES-256)",
+			"Sin servidores externos",
+			"Control total de tus datos",
+			"Funciona offline",
+			"Exportación JSON en cualquier momento",
+		],
+		current: true,
+	},
+	{
+		id: "postgresql",
+		name: "PostgreSQL (Cloud)",
+		icon: "🐘",
+		description:
+			"Sincronización multi-dispositivo, backups automáticos, colaboración con terapeuta, requiere cuenta y conexión",
+		features: [
+			"Sincronización multi-dispositivo",
+			"Backups automáticos",
+			"Colaboración con terapeuta",
+			"Requiere cuenta y conexión",
+			"Datos en servidor gestionado",
+		],
+		current: false,
+	},
+];
+
+const DATA_CATEGORIES = [
+	{
+		id: "checkins",
+		label: "Check-ins emocionales",
+		description: "Estado emocional, energía, estrés, etiquetas y notas diarias",
+		enabled: true,
+	},
+	{
+		id: "conversations",
+		label: "Conversaciones con Gentle",
+		description: "Historial de chat, respuestas de IA y contexto de sesión",
+		enabled: true,
+	},
+	{
+		id: "stress",
+		label: "Registros de estrés y pausas",
+		description:
+			"Niveles de estrés, sesiones de pausa y ejercicios completados",
+		enabled: true,
+	},
+	{
+		id: "impostor",
+		label: "Ejercicios de impostor y reflexiones",
+		description: "Respuestas a ejercicios cognitivos y reflexiones guiadas",
+		enabled: true,
+	},
+	{
+		id: "voice",
+		label: "Datos de voz (STT/TTS)",
+		description: "Grabaciones temporales para reconocimiento y síntesis de voz",
+		enabled: false,
+	},
+];
+
+const MEMORY_SETTINGS = [
+	{
+		id: "longTerm",
+		label: "Memoria a largo plazo",
+		description: "Patrones emocionales, preferencias, contexto de trabajo",
+		enabled: true,
+	},
+	{
+		id: "anonymousSharing",
+		label: "Compartir con compañeros (anónimo)",
+		description:
+			"Contribuye a mejorar el modelo con datos agregados y anonimizados",
+		enabled: false,
+	},
+	{
+		id: "autoCleanup",
+		label: "Auto-limpieza (90 días)",
+		description: "Elimina automáticamente conversaciones antiguas > 90 días",
+		enabled: true,
+	},
+];
+
 export function SettingsPrivacy() {
 	const [activeStorage, setActiveStorage] = useState("engram");
-	const [dataCategories, setDataCategories] = useState([
-		{
-			id: "checkins",
-			label: "Check-ins emocionales",
-			description:
-				"Estado emocional, energía, estrés, etiquetas y notas diarias",
-			enabled: true,
-		},
-		{
-			id: "conversations",
-			label: "Conversaciones con Gentle",
-			description: "Historial de chat, respuestas de IA y contexto de sesión",
-			enabled: true,
-		},
-		{
-			id: "stress",
-			label: "Registros de estrés y pausas",
-			description:
-				"Niveles de estrés, sesiones de pausa y ejercicios completados",
-			enabled: true,
-		},
-		{
-			id: "impostor",
-			label: "Ejercicios de impostor y reflexiones",
-			description: "Respuestas a ejercicios cognitivos y reflexiones guiadas",
-			enabled: true,
-		},
-		{
-			id: "voice",
-			label: "Datos de voz (STT/TTS)",
-			description:
-				"Grabaciones temporales para reconocimiento y síntesis de voz",
-			enabled: false,
-		},
-	]);
-	const [memorySettings, setMemorySettings] = useState([
-		{
-			id: "longTerm",
-			label: "Memoria a largo plazo",
-			description: "Patrones emocionales, preferencias, contexto de trabajo",
-			enabled: true,
-		},
-		{
-			id: "anonymousSharing",
-			label: "Compartir con compañeros (anónimo)",
-			description:
-				"Contribuye a mejorar el modelo con datos agregados y anonimizados",
-			enabled: false,
-		},
-		{
-			id: "autoCleanup",
-			label: "Auto-limpieza (90 días)",
-			description: "Elimina automáticamente conversaciones antiguas > 90 días",
-			enabled: true,
-		},
-	]);
-
-	const storageOptions = [
-		{
-			id: "engram",
-			name: "Engram (Local-First)",
-			icon: "🧠",
-			description:
-				"Cifrado en dispositivo (AES-256), sin servidores externos, control total, funciona offline, exportación JSON",
-			features: [
-				"Cifrado en dispositivo (AES-256)",
-				"Sin servidores externos",
-				"Control total de tus datos",
-				"Funciona offline",
-				"Exportación JSON en cualquier momento",
-			],
-			current: true,
-		},
-		{
-			id: "postgresql",
-			name: "PostgreSQL (Cloud)",
-			icon: "🐘",
-			description:
-				"Sincronización multi-dispositivo, backups automáticos, colaboración con terapeuta, requiere cuenta y conexión",
-			features: [
-				"Sincronización multi-dispositivo",
-				"Backups automáticos",
-				"Colaboración con terapeuta",
-				"Requiere cuenta y conexión",
-				"Datos en servidor gestionado",
-			],
-			current: false,
-		},
-	];
+	const [dataCategories, setDataCategories] = useState(DATA_CATEGORIES);
+	const [memorySettings, setMemorySettings] = useState(MEMORY_SETTINGS);
 
 	const toggleDataCategory = (id: string) => {
 		setDataCategories((prev) =>
@@ -311,7 +315,7 @@ export function SettingsPrivacy() {
 				<StorageSettings
 					value={activeStorage}
 					onChange={setActiveStorage}
-					options={storageOptions}
+					options={STORAGE_OPTIONS}
 				/>
 				<DataCategoriesSettings
 					categories={dataCategories}
