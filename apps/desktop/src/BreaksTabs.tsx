@@ -6,11 +6,7 @@ interface BreaksTabsProps {
 	tabs: { id: string; label: string }[];
 }
 
-export function BreaksTabs({
-	activeTab,
-	onChange,
-	tabs,
-}: BreaksTabsProps) {
+export function BreaksTabs({ activeTab, onChange, tabs }: BreaksTabsProps) {
 	return (
 		<div className="tabs" role="tablist" aria-label="Tipos de pausa">
 			{tabs.map((tab) => (
@@ -25,9 +21,7 @@ export function BreaksTabs({
 						padding: "var(--space-2) var(--space-4)",
 						border: "none",
 						background:
-							activeTab === tab.id
-								? "var(--accent-calm-light)"
-								: "transparent",
+							activeTab === tab.id ? "var(--accent-calm-light)" : "transparent",
 						color:
 							activeTab === tab.id
 								? "var(--accent-calm)"
@@ -40,9 +34,7 @@ export function BreaksTabs({
 						minWidth: "44px",
 						minHeight: "44px",
 						borderBottom:
-							activeTab === tab.id
-								? "2px solid var(--accent-calm)"
-								: "none",
+							activeTab === tab.id ? "2px solid var(--accent-calm)" : "none",
 					}}
 					type="button"
 				>

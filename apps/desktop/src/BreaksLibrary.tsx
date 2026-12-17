@@ -158,11 +158,7 @@ export function BreaksLibrary() {
 						</button>
 					</div>
 				</header>
-				<BreaksTabs
-					tabs={TABS}
-					activeTab={activeTab}
-					onChange={setActiveTab}
-				/>
+				<BreaksTabs tabs={TABS} activeTab={activeTab} onChange={setActiveTab} />
 				<div
 					style={{
 						textAlign: "center",
