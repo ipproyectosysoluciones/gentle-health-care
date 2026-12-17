@@ -94,3 +94,28 @@ export function BellIcon() {
 		</svg>
 	);
 }
+
+function NavItem({
+	href,
+	icon,
+	label,
+	active = false,
+}: {
+	href: string;
+	icon: React.ReactNode;
+	label: string;
+	active?: boolean;
+}) {
+	return (
+		<a
+			href={href}
+			className={`nav-item ${active ? "active" : ""}`}
+			aria-current={active ? "page" : undefined}
+		>
+			<span className="nav-icon">{icon}</span>
+			<span>{label}</span>
+		</a>
+	);
+}
+
+export { NavItem };
