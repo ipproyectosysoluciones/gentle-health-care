@@ -1,3 +1,12 @@
+---
+title: INSTALLATION
+owner: ops-team
+sources:
+  - apps/desktop/package.json
+  - apps/cli/package.json
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Installation (Instalación)
