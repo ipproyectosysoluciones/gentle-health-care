@@ -1,66 +1,63 @@
+import {
+	BurnoutPreventionService,
+	CheckInService,
+	StressLogService,
+	checkInRepository,
+	stressLogRepository,
+} from "@ghc/core";
 import chalk from "chalk";
 import { Command } from "commander";
 import ora from "ora";
 
+const checkInService = new CheckInService(checkInRepository);
+const stressLogService = new StressLogService(stressLogRepository);
+const burnoutService = new BurnoutPreventionService(
+	checkInService,
+	stressLogService,
+);
+
 export const burnoutCommand = new Command("burnout")
-	.description("Burnout risk assessment and prevention")
-	.option("-a, --assess", "Assess current burnout risk")
-	.option("--plan", "Show prevention plan")
-	.option("--safety", "Show safety protocol (for high/critical risk)")
+	.description("Burnout prevention assessment")
+	.option("--assess", "Assess burnout risk", false)
+	.option("--user <id>", "User ID (default: default-user)", "default-user")
 	.action(async (options) => {
-		const spinner = ora("Processing burnout assessment...").start();
+		const spinner = ora("Assessing burnout risk...").start();
 
 		try {
-			if (options.assess) {
-				// TODO: Integrate with @ghc/core BurnoutPreventionService
-				spinner.succeed(chalk.green("Burnout risk assessment"));
-				console.log(
-					chalk.gray(`
-Risk Level: Moderate (Score: 42/100)
-Active Indicators:
-  - Stress alto (≥7): 25 pts
-  - Energía baja (≤3): 0 pts
-  - Emoción muy_baja: 0 pts
-  - Emoción baja: 15 pts
-  - Estrés sostenido: 2 pts
-
-Recommended Actions:
-  1. Pausa activa ahora (micro 5 min)
-  2. Revisar compromisos - delegar 1 tarea
-  3. Check-in emocional esta tarde
-        `),
-				);
-			} else if (options.plan) {
-				spinner.succeed(chalk.green("Prevention plan"));
-				console.log(chalk.gray("TODO: Show prevention plan"));
-			} else if (options.safety) {
-				spinner.succeed(chalk.yellow("Safety Protocol"));
-				console.log(
-					chalk.gray(`
-🚨 RIESGO ALTO DETECTADO - PROTOCOLO DE SEGURIDAD
-
-Acciones Inmediatas (30 min):
-  ⏸️ Pausa obligatoria - 15 min desconexión total
-  📱 Notificar a tu red - "Necesito una pausa por salud"
-  🛡️ Activar modo protección - Silenciar no crítico
-
-Plan Recuperación (24h):
-  💬 Sesión con Gentle
-  ✅ Revisar compromisos - delegar 3 tareas
-  🏥 Evaluación médica si persiste
-
-Recursos 24/7:
-  📞 Teléfono Esperanza: 717 003 717 (España) / 988 (EE.UU.)
-  💬 Crisis Text Line: Envía "HOME" al 741741
-  🚑 Emergencias: 112 (Europa) / 911 (EE.UU.)
-  🧠 Buscar Psicólogo: Colegio Oficial / Psychology Today
-        `),
-				);
-			} else {
-				burnoutCommand.help();
+			if (!options.assess) {
+				spinner.fail("Use --assess to run burnout risk assessment");
+				process.exit(1);
 			}
+
+			const result = await burnoutService.assessBurnoutRisk(options.user);
+
+			spinner.stop();
+
+			const riskColors: Record<string, (text: string) => string> = {
+				low: chalk.green,
+				moderate: chalk.yellow,
+				high: chalk.redBright,
+				critical: chalk.red,
+			};
+
+			const color = riskColors[result.riskLevel] || chalk.white;
+
+			console.log(chalk.cyan("\n🔥 Burnout Risk Assessment\n"));
+			console.log(`Risk Level: ${color(result.riskLevel.toUpperCase())}`);
+			console.log(`\nIndicators:`);
+			Object.entries(result.indicators).forEach(([key, value]) => {
+				const label = key
+					.replace(/_/g, " ")
+					.replace(/\b\w/g, (l) => l.toUpperCase());
+				console.log(`  ${label}: ${value ? chalk.red("✓") : chalk.green("✗")}`);
+			});
+			console.log(`\nRecommended Actions:`);
+			result.recommendedActions.forEach((action, i) => {
+				console.log(`  ${i + 1}. ${action}`);
+			});
+			console.log(`\nAssessed: ${result.assessedAt.toISOString()}`);
 		} catch (error) {
-			spinner.fail(chalk.red("Failed"));
+			spinner.fail(chalk.red("Failed to assess burnout risk"));
 			console.error(
 				chalk.red(error instanceof Error ? error.message : String(error)),
 			);
