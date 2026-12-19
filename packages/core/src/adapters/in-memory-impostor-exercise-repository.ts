@@ -10,12 +10,10 @@ export class InMemoryImpostorExerciseRepository {
 
 	async save(exercise: ImpostorExercise): Promise<Result<void, Error>> {
 		this.exercises.set(exercise.id, exercise);
-
 		if (!this.userIndex.has(exercise.userId)) {
 			this.userIndex.set(exercise.userId, new Set());
 		}
 		this.userIndex.get(exercise.userId)?.add(exercise.id);
-
 		return { ok: true, value: undefined };
 	}
 
@@ -26,33 +24,27 @@ export class InMemoryImpostorExerciseRepository {
 	async findByUserId(
 		userId: string,
 	): Promise<Result<ImpostorExercise[], Error>> {
-		const exerciseIds = this.userIndex.get(userId) || new Set();
-		const exercises: ImpostorExercise[] = [];
-
-		for (const id of exerciseIds) {
-			const exercise = this.exercises.get(id);
-			if (exercise) exercises.push(exercise);
+		const userExIds = this.userIndex.get(userId);
+		if (!userExIds) return { ok: true, value: [] };
+		const results: ImpostorExercise[] = [];
+		for (const id of userExIds) {
+			const ex = this.exercises.get(id);
+			if (ex) results.push(ex);
 		}
-
-		exercises.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-
-		return { ok: true, value: exercises };
+		return { ok: true, value: results };
 	}
 
 	async findIncompleteByUserId(
 		userId: string,
 	): Promise<Result<ImpostorExercise[], Error>> {
-		const exerciseIds = this.userIndex.get(userId) || new Set();
-		const exercises: ImpostorExercise[] = [];
-
-		for (const id of exerciseIds) {
-			const exercise = this.exercises.get(id);
-			if (exercise && !exercise.completed) {
-				exercises.push(exercise);
-			}
+		const userExIds = this.userIndex.get(userId);
+		if (!userExIds) return { ok: true, value: [] };
+		const results: ImpostorExercise[] = [];
+		for (const id of userExIds) {
+			const ex = this.exercises.get(id);
+			if (ex && !ex.completed) results.push(ex);
 		}
-
-		return { ok: true, value: exercises };
+		return { ok: true, value: results };
 	}
 
 	async update(exercise: ImpostorExercise): Promise<Result<void, Error>> {
