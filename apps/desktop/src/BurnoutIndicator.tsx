@@ -6,6 +6,7 @@ interface BurnoutIndicatorProps {
 	color: string;
 	icon: React.ReactNode;
 	description: string;
+	active?: boolean;
 }
 
 export function BurnoutIndicator({
