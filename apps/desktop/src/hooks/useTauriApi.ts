@@ -1,10 +1,9 @@
 /**
- * React hooks for Tauri API
- * Provides typed, reactive access to backend commands
+ * React hooks for Tauri API - Core hooks
+ * Check-in, User, Stress, Breaks, Exercises, Reflections, Burnout
  */
 
 import { useCallback, useEffect, useState } from "react";
-import * as api from "../lib/api-client";
 import type {
 	UseCheckinsReturn,
 	UseLatestCheckinReturn,
@@ -32,11 +31,6 @@ import type {
 	UseCreateReflectionReturn,
 	UseReflectionsByTypeReturn,
 	UseBurnoutRiskReturn,
-	UseSidecarsReturn,
-	UseMigrationsReturn,
-	UseMigrationStatusReturn,
-	UseSystemHealthReturn,
-	UseAppInfoReturn,
 } from "./useTauriApi-types";
 import * as api from "../lib/api-client";
 
@@ -115,12 +109,12 @@ function useList<T>(
 	const loadMore = useCallback(async () => {
 		if (!currentPerfilId || loading || !hasMore) return;
 		await load(currentPerfilId, defaultLimit, offset);
-	}, [currentPerfilId, loading, hasMore, offset, load, defaultLimit]);
+	}, [currentPerfilId, loading, hasMore, offset, load]);
 
 	const refresh = useCallback(async () => {
 		if (!currentPerfilId) return;
-		await load(currentPerfilId, defaultLimit, 0);
-	}, [currentPerfilId, load, defaultLimit]);
+		await load(currentPerfilId, 50, 0);
+	}, [currentPerfilId]);
 
 	return { items, loading, error, load, loadMore, refresh, hasMore };
 }
@@ -129,26 +123,26 @@ function useList<T>(
 // Check-in hooks
 // ============================================
 
-export function useCheckins(perfilId: string): UseCheckinsReturn {
+export function useCheckins(perfilId: string) {
 	return useList(
 		(pid, limit, offset) => api.listCheckins(pid, limit, offset),
 		50,
 	);
 }
 
-export function useCreateCheckin(): UseCreateCheckinReturn {
+export function useCreateCheckin() {
 	return useAsync(api.createCheckin);
 }
 
-export function useUpdateCheckin(): UseUpdateCheckinReturn {
+export function useUpdateCheckin() {
 	return useAsync(api.updateCheckin);
 }
 
-export function useDeleteCheckin(): UseDeleteCheckinReturn {
+export function useDeleteCheckin() {
 	return useAsync(api.deleteCheckin);
 }
 
-export function useLatestCheckin(perfilId: string): UseLatestCheckinReturn {
+export function useLatestCheckin(perfilId: string) {
 	const [data, setData] = useState<api.CheckinResponse | null>(null);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
@@ -167,9 +161,7 @@ export function useLatestCheckin(perfilId: string): UseLatestCheckinReturn {
 		}
 	}, [perfilId]);
 
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
+	useEffect(() => { fetch(); }, [fetch]);
 
 	return { data, loading, error, refetch: fetch };
 }
@@ -178,27 +170,27 @@ export function useLatestCheckin(perfilId: string): UseLatestCheckinReturn {
 // User/Profile hooks
 // ============================================
 
-export function useCreateUser(): UseUserReturn {
+export function useCreateUser() {
 	return useAsync(api.createUser);
 }
 
-export function useGetUser(): UseGetUserReturn {
+export function useGetUser() {
 	return useAsync(api.getUser);
 }
 
-export function useGetUserByEmail(): UseGetUserByEmailReturn {
+export function useGetUserByEmail() {
 	return useAsync(api.getUserByEmail);
 }
 
-export function useUpdateProfile(): UseUpdateProfileReturn {
+export function useUpdateProfile() {
 	return useAsync(api.updateProfile);
 }
 
-export function useUpdatePreferences(): UseUpdatePreferencesReturn {
+export function useUpdatePreferences() {
 	return useAsync(api.updatePreferences);
 }
 
-export function usePreferences(perfilId: string): UsePreferencesReturn {
+export function usePreferences(perfilId: string) {
 	const [data, setData] = useState<api.UserPreferencesResponse | null>(null);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
@@ -217,13 +209,9 @@ export function usePreferences(perfilId: string): UsePreferencesReturn {
 		}
 	}, [perfilId]);
 
-	const refetch = useCallback(async () => {
-		await fetch();
-	}, [fetch]);
+	const refetch = useCallback(async () => { await fetch(); }, [fetch]);
 
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
+	useEffect(() => { fetch(); }, [fetch]);
 
 	return { data, loading, error, refetch };
 }
@@ -232,18 +220,18 @@ export function usePreferences(perfilId: string): UsePreferencesReturn {
 // Stress Log hooks
 // ============================================
 
-export function useStressLogs(perfilId: string): UseStressLogsReturn {
+export function useStressLogs(perfilId: string) {
 	return useList(
 		(pid, limit, offset) => api.listStressLogs(pid, undefined, undefined, limit, offset),
 		50,
 	);
 }
 
-export function useCreateStressLog(): UseCreateStressLogReturn {
+export function useCreateStressLog() {
 	return useAsync(api.createStressLog);
 }
 
-export function useLatestStressLog(perfilId: string): UseLatestStressLogReturn {
+export function useLatestStressLog(perfilId: string) {
 	const [data, setData] = useState<api.StressLogResponse | null>(null);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
@@ -262,9 +250,7 @@ export function useLatestStressLog(perfilId: string): UseLatestStressLogReturn {
 		}
 	}, [perfilId]);
 
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
+	useEffect(() => { fetch(); }, [fetch]);
 
 	return { data, loading, error, refetch: fetch };
 }
@@ -273,22 +259,22 @@ export function useLatestStressLog(perfilId: string): UseLatestStressLogReturn {
 // Break Session hooks
 // ============================================
 
-export function useBreaks(perfilId: string): UseBreaksReturn {
+export function useBreaks(perfilId: string) {
 	return useList(
 		(pid, limit, offset) => api.listBreaks(pid, limit, offset),
 		50,
 	);
 }
 
-export function useStartBreak(): UseStartBreakReturn {
+export function useStartBreak() {
 	return useAsync(api.startBreak);
 }
 
-export function useCompleteBreak(): UseCompleteBreakReturn {
+export function useCompleteBreak() {
 	return useAsync(api.completeBreak);
 }
 
-export function useActiveBreak(perfilId: string): UseActiveBreakReturn {
+export function useActiveBreak(perfilId: string) {
 	const [data, setData] = useState<api.BreakSessionResponse | null>(null);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
@@ -307,9 +293,7 @@ export function useActiveBreak(perfilId: string): UseActiveBreakReturn {
 		}
 	}, [perfilId]);
 
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
+	useEffect(() => { fetch(); }, [fetch]);
 
 	return { data, loading, error, refetch: fetch };
 }
@@ -318,22 +302,22 @@ export function useActiveBreak(perfilId: string): UseActiveBreakReturn {
 // Impostor Exercise hooks
 // ============================================
 
-export function useExercises(perfilId: string): UseExercisesReturn {
+export function useExercises(perfilId: string) {
 	return useList(
 		(pid, limit, offset) => api.listExercises(pid, limit, offset),
 		50,
 	);
 }
 
-export function useStartExercise(): UseStartExerciseReturn {
+export function useStartExercise() {
 	return useAsync(api.startExercise);
 }
 
-export function useCompleteExercise(): UseCompleteExerciseReturn {
+export function useCompleteExercise() {
 	return useAsync(api.completeExercise);
 }
 
-export function useIncompleteExercises(perfilId: string): UseIncompleteExercisesReturn {
+export function useIncompleteExercises(perfilId: string) {
 	const [data, setData] = useState<api.ImpostorExerciseResponse[]>([]);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
@@ -352,9 +336,7 @@ export function useIncompleteExercises(perfilId: string): UseIncompleteExercises
 		}
 	}, [perfilId]);
 
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
+	useEffect(() => { fetch(); }, [fetch]);
 
 	return { data, loading, error, refetch: fetch };
 }
@@ -363,18 +345,18 @@ export function useIncompleteExercises(perfilId: string): UseIncompleteExercises
 // Reflection hooks
 // ============================================
 
-export function useReflections(perfilId: string): UseReflectionsReturn {
+export function useReflections(perfilId: string) {
 	return useList(
 		(pid, limit, offset) => api.listReflections(pid, limit, offset),
 		50,
 	);
 }
 
-export function useCreateReflection(): UseCreateReflectionReturn {
+export function useCreateReflection() {
 	return useAsync(api.createReflection);
 }
 
-export function useReflectionsByType(perfilId: string, tipo: string): UseReflectionsByTypeReturn {
+export function useReflectionsByType(perfilId: string, tipo: string) {
 	const [data, setData] = useState<api.ReflectionResponse[]>([]);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
@@ -393,9 +375,7 @@ export function useReflectionsByType(perfilId: string, tipo: string): UseReflect
 		}
 	}, [perfilId, tipo]);
 
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
+	useEffect(() => { fetch(); }, [fetch]);
 
 	return { data, loading, error, refetch: fetch };
 }
@@ -404,7 +384,7 @@ export function useReflectionsByType(perfilId: string, tipo: string): UseReflect
 // Burnout hooks
 // ============================================
 
-export function useBurnoutRisk(perfilId: string): UseBurnoutRiskReturn {
+export function useBurnoutRisk(perfilId: string) {
 	const [data, setData] = useState<api.BurnoutRiskResponse | null>(null);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
@@ -423,195 +403,88 @@ export function useBurnoutRisk(perfilId: string): UseBurnoutRiskReturn {
 		}
 	}, [perfilId]);
 
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
+	useEffect(() => { fetch(); }, [fetch]);
 
 	return { data, loading, error, refetch: fetch };
 }
 
 // ============================================
-// Sidecar hooks
+// Generic hooks
 // ============================================
 
-export function useSidecars(): UseSidecarsReturn {
-	const [data, setData] = useState<api.SidecarStatus[]>([]);
+function useAsync<T, Args extends unknown[]>(
+	fn: (...args: Args) => Promise<T>,
+) {
+	const [data, setData] = useState<T | null>(null);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
 
-	const fetch = useCallback(async () => {
-		setLoading(true);
-		setError(null);
-		try {
-			const result = await api.getSidecarStatus();
-			setData(result);
-		} catch (err) {
-			setError(err instanceof Error ? err : new Error(String(err)));
-		} finally {
-			setLoading(false);
-		}
-	}, []);
+	const execute = useCallback(
+		async (...args: Args): Promise<T | null> => {
+			setLoading(true);
+			setError(null);
+			try {
+				const result = await fn(...args);
+				setData(result);
+				return result;
+			} catch (err) {
+				const error = err instanceof Error ? err : new Error(String(err));
+				setError(error);
+				return null;
+			} finally {
+				setLoading(false);
+			}
+		},
+		[fn],
+	);
 
-	const start = useCallback(async () => {
-		setLoading(true);
-		setError(null);
-		try {
-			const result = await api.startSidecars();
-			setData(result);
-		} catch (err) {
-			setError(err instanceof Error ? err : new Error(String(err)));
-		} finally {
-			setLoading(false);
-		}
-	}, []);
-
-	const stop = useCallback(async () => {
-		setLoading(true);
-		setError(null);
-		try {
-			const result = await api.stopSidecars();
-			setData(result);
-		} catch (err) {
-			setError(err instanceof Error ? err : new Error(String(err)));
-		} finally {
-			setLoading(false);
-		}
-	}, []);
-
-	const restart = useCallback(async (name: string) => {
-		setLoading(true);
-		setError(null);
-		try {
-			const result = await api.restartSidecar(name);
-			setData((prev) => prev.map((s) => (s.name === name ? result : s)));
-		} catch (err) {
-			setError(err instanceof Error ? err : new Error(String(err)));
-		} finally {
-			setLoading(false);
-		}
-	}, []);
-
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
-
-	return { data, loading, error, fetch: start, start, stop, restart };
+	return { data, loading, error, execute };
 }
 
-// ============================================
-// Database hooks
-// ============================================
-
-export function useMigrations() {
-	return useAsync(api.runMigrations);
-}
-
-export function useMigrationStatus() {
-	const [data, setData] = useState<unknown>(null);
+function useList<T>(
+	fetchFn: (perfilId: string, limit: number, offset: number) => Promise<T[]>,
+	defaultLimit = 50,
+) {
+	const [items, setItems] = useState<T[]>([]);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
+	const [offset, setOffset] = useState(0);
+	const [hasMore, setHasMore] = useState(true);
+	const [currentPerfilId, setCurrentPerfilId] = useState<string | null>(null);
 
-	const fetch = useCallback(async () => {
-		setLoading(true);
-		setError(null);
-		try {
-			const result = await api.getMigrationStatus();
-			setData(result);
-		} catch (err) {
-			setError(err instanceof Error ? err : new Error(String(err)));
-		} finally {
-			setLoading(false);
-		}
-	}, []);
+	const load = useCallback(
+		async (perfilId: string, limit = 50, customOffset?: number) => {
+			setLoading(true);
+			setError(null);
+			const newOffset = customOffset ?? 0;
+			try {
+				const newItems = await fetchFn(perfilId, limit, newOffset);
+				if (newOffset === 0) {
+					setItems(newItems);
+				} else {
+					setItems((prev) => [...prev, ...newItems]);
+				}
+				setHasMore(newItems.length >= limit);
+				setOffset(newOffset + newItems.length);
+				setCurrentPerfilId(perfilId);
+			} catch (err) {
+				setError(err instanceof Error ? err : new Error(String(err)));
+			} finally {
+				setLoading(false);
+			}
+		},
+		[fetchFn],
+	);
 
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
+	const loadMore = useCallback(async () => {
+		if (!currentPerfilId || loading || !hasMore) return;
+		await load(currentPerfilId, 50, offset);
+	}, [currentPerfilId, loading, hasMore, offset]);
 
-	return { data, loading, error, refetch: fetch };
+	const refresh = useCallback(async () => {
+		if (!currentPerfilId) return;
+		await load(currentPerfilId, 50, 0);
+	}, [currentPerfilId]);
+
+	return { items, loading, error, load, loadMore, refresh, hasMore };
 }
-
-// ============================================
-// Health hooks
-// ============================================
-
-export function useSystemHealth(): UseSystemHealthReturn {
-	const [data, setData] = useState<api.SystemHealthResponse | null>(null);
-	const [loading, setLoading] = useState(false);
-	const [error, setError] = useState<Error | null>(null);
-
-	const fetch = useCallback(async () => {
-		setLoading(true);
-		setError(null);
-		try {
-			const result = await api.getSystemHealth();
-			setData(result);
-		} catch (err) {
-			setError(err instanceof Error ? err : new Error(String(err)));
-		} finally {
-			setLoading(false);
-		}
-	}, []);
-
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
-
-	return { data, loading, error, refetch: fetch };
-}
-
-export function useAppInfo(): UseAppInfoReturn {
-	const [data, setData] = useState<api.AppInfoResponse | null>(null);
-	const [loading, setLoading] = useState(false);
-	const [error, setError] = useState<Error | null>(null);
-
-	const fetch = useCallback(async () => {
-		setLoading(true);
-		setError(null);
-		try {
-			const result = await api.getAppInfo();
-			setData(result);
-		} catch (err) {
-			setError(err instanceof Error ? err : new Error(String(err)));
-		} finally {
-			setLoading(false);
-		}
-	}, []);
-
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
-
-	return { data, loading, error, refetch: fetch };
-}
-
-// ============================================
-// Re-export API types
-// ============================================
-
-export type {
-	CreateCheckinInput,
-	UpdateCheckinInput,
-	CheckinResponse,
-	CreateUserInput,
-	UpdateProfileInput,
-	UpdatePreferencesInput,
-	UserPreferencesInput,
-	UserResponse,
-	UserPreferencesResponse,
-	CreateStressLogInput,
-	StressLogResponse,
-	StartBreakInput,
-	BreakSessionResponse,
-	StartExerciseInput,
-	CompleteExerciseInput,
-	ImpostorExerciseResponse,
-	CreateReflectionInput,
-	ReflectionResponse,
-	BurnoutIndicators,
-	BurnoutRiskResponse,
-	SidecarStatus,
-	HealthCheckResult,
-	SystemHealthResponse,
-	AppInfoResponse,
-} from "../lib/api-client";
