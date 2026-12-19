@@ -35,6 +35,7 @@ export class BurnoutPreventionService {
 		riskLevel: "low" | "moderate" | "high" | "critical";
 		indicators: Record<string, boolean>;
 		recommendedActions: string[];
+		assessedAt: Date;
 	}> {
 		const [checkInsResult, stressLogsResult] = await Promise.all([
 			this.checkInService.getByUserIdAndDateRange(
@@ -54,6 +55,7 @@ export class BurnoutPreventionService {
 				riskLevel: "low" as const,
 				indicators: {},
 				recommendedActions: ["Unable to assess risk due to data access error"],
+				assessedAt: new Date(),
 			};
 		}
 
@@ -88,6 +90,7 @@ export class BurnoutPreventionService {
 			riskLevel,
 			indicators,
 			recommendedActions,
+			assessedAt: new Date(),
 		};
 	}
 

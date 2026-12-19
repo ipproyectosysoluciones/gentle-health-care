@@ -1,3 +1,14 @@
+---
+title: Product Requirements Document (PRD)
+owner: product-team
+sources:
+  - packages/core/src/**
+  - apps/desktop/src/**
+  - apps/cli/src/**
+verified: 2df65ed
+status: current
+---
+
 # GENTLE HEALTH CARE
 ## Product Requirements Document (PRD)
 
@@ -607,7 +618,7 @@ Los valores cuantitativos de rendimiento, consumo de memoria y tiempos de respue
 
 El perfil único debe funcionar como referencia de identidad para los módulos de la aplicación.
 
-```mermaid id="profilemodel"
+```mermaid
 flowchart TD
     A[Instalación Gentle Health Care] --> B[Perfil local único]
     B --> C[Preferencias]

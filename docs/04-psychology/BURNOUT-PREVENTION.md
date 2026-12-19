@@ -1,9 +1,36 @@
+---
+title: BURNOUT PREVENTION
+owner: psychology-team
+sources:
+  - apps/desktop/src/BurnoutPrevention.tsx
+  - apps/desktop/src/BurnoutNavItem.tsx
+  - apps/desktop/src/BurnoutIndicator.tsx
+  - apps/desktop/src/BurnoutRiskGauge.tsx
+  - apps/desktop/src/BurnoutAction.tsx
+  - apps/desktop/src/icons.tsx
+verified: 2df65ed
+status: current
+---
+---
+title: Burnout Prevention
+owner: 04 Psychology-team
+sources:
+  - apps/desktop/src/BurnoutPrevention.tsx
+  - apps/desktop/src/BurnoutNavItem.tsx
+  - apps/desktop/src/BurnoutIndicator.tsx
+  - apps/desktop/src/BurnoutRiskGauge.tsx
+  - apps/desktop/src/BurnoutAction.tsx
+  - apps/desktop/src/icons.tsx
+verified: 2df65ed
+status: current
+---
+
 # GENTLE HEALTH CARE
 
 ## Burnout Prevention (Prevención del burnout)
 
-**Versión:** 0.2  
-**Estado:** Borrador de prevención para revisión  
+**Versión:** 0.3  
+**Estado:** Actualizado con implementación de UI  
 **Documento de referencia:** Paper Fundacional v0.2 / PRD v0.2  
 **Producto:** Gentle Health Care  
 **Lema:** The human side of technology.  
@@ -104,14 +131,83 @@ Gentle Health Care no solo acompaña el malestar emocional: lo anticipa. Este do
 | Valores & micro-pasos | ACT | 5 min | Re-conectar con sentido |
 | Pausa activa física | Ergonomía / movilidad | 2-5 min | Reducir tensión musculoesquelética |
 
-# 6. Alcance en el MVP
+# 7. Implementación de UI (Desktop)
 
-- Detección: check-in diario + 8 preguntas Mayo Clinic + scoring simple.
-- Prevención primaria: recordatorio de pausas, biblioteca de micro-ejercicios (respiración, grounding, movilidad).
-- Prevención secundaria: plan de acción guiado 14 días, alerta a usuario ("parece que estás en riesgo"), sugerencia de contacto con profesional.
-- Fuera de MVP: MBI-GS completo, derivación automática a red de terapeutas, integración con RRHH, analytics agregados anónimos para empresa.
+> Inferred: The following UI components implement the burnout prevention strategy in the desktop application.
 
-# 7. Referencias
+## 7.1. Componentes principales
+
+| Componente | Archivo | Líneas | Descripción |
+|------------|---------|--------|-------------|
+| BurnoutPrevention | `apps/desktop/src/BurnoutPrevention.tsx` | ~280 | Componente principal que integra sidebar, gauge, indicadores y acciones |
+| BurnoutRiskGauge | `apps/desktop/src/BurnoutRiskGauge.tsx` | ~70 | Gauge SVG circular animado con nivel de riesgo (0-100%) |
+| BurnoutIndicator | `apps/desktop/src/BurnoutIndicator.tsx` | ~70 | Tarjetas de indicadores con barra de progreso y descripción |
+| BurnoutAction | `apps/desktop/src/BurnoutAction.tsx` | ~60 | Botones de acción primaria/secundaria con icono emoji |
+| BurnoutNavItem | `apps/desktop/src/BurnoutNavItem.tsx` | ~35 | Elemento de navegación reutilizable (button con estilos inline) |
+| NavItem (shared) | `apps/desktop/src/icons.tsx` | ~45 | Componente de navegación compartido exportado desde icons.tsx |
+
+## 7.2. Flujo de la pantalla principal (`BurnoutPrevention`)
+
+1. **Sidebar** (`<nav class="sidebar">`): Navegación con 7 secciones usando `NavItem` de `icons.tsx`
+   - Inicio, Seguimiento, Pausas (activo), Acompañamiento, Burnout, Voz, Configuración
+   - Iconos: HomeIcon, ChartIcon, ClockIcon, MessageIcon, ShieldIcon, MicIcon, SettingsIcon
+2. **Topbar**: Título "Monitor de Estrés", botón tema (`ThemeIcon`), notificaciones (`BellIcon`), avatar usuario
+3. **BurnoutRiskGauge**: Gauge SVG circular 240×240px con animación de stroke-dashoffset
+   - Riesgo Bajo (<30%): verde (`--accent-green`)
+   - Riesgo Moderado (30-69%): ámbar (`--accent-amber`)
+   - Riesgo Alto (≥70%): rosa (`--accent-rose`)
+   - Muestra porcentaje y etiqueta dentro del gauge
+4. **Indicadores** (grid responsivo `minmax(280px, 1fr)`): 3 tarjetas `BurnoutIndicator`
+   - Cada una: icono SVG, nombre, valor %, barra de progreso, descripción
+5. **Acciones** (grid responsivo `minmax(260px, 1fr)`): 4 botones `BurnoutAction`
+   - Primarias: Programar pausas, Respiración guiada
+   - Secundarias: Hablar con Gentle, Ver informe detallado
+
+## 7.3. Niveles de riesgo visuales (implementados en `BurnoutRiskGauge`)
+
+| Nivel | Rango | Color CSS Variable | Etiqueta |
+|-------|-------|-------------------|----------|
+| Bajo | < 30% | `var(--accent-green)` | Riesgo Bajo |
+| Moderado | 30-69% | `var(--accent-amber)` | Riesgo Moderado |
+| Alto | ≥ 70% | `var(--accent-rose)` | Riesgo Alto |
+
+## 7.4. Indicadores mostrados (valores por defecto en `BurnoutPrevention`)
+
+| Indicador | Valor | Color | Descripción |
+|-----------|-------|-------|-------------|
+| Estrés sostenido | 68% | `var(--accent-amber)` | Nivel de estrés mantenido en el tiempo |
+| Recuperación | 72% | `var(--accent-green)` | Capacidad de recuperación entre jornadas |
+| Carga laboral | 78% | `var(--accent-rose)` | Intensidad y volumen de trabajo actual |
+
+## 7.5. Acciones disponibles
+
+| Acción | Primaria | Icono | Descripción |
+|--------|----------|-------|-------------|
+| Programar pausas | Sí | ⏸️ | Configura recordatorios de micro-pausas cada 90 min |
+| Respiración guiada | Sí | 🧘 | Ejercicios de respiración de 3 minutos |
+| Hablar con Gentle | No | 💬 | Abre chat con el asistente |
+| Ver informe detallado | No | 📊 | Análisis de tendencias y recomendaciones |
+
+## 7.6. Accesibilidad y diseño
+
+- **Semántica HTML**: `<nav>`, `<main>`, `<header>`, `<article>` usados correctamente
+- **ARIA**: `aria-label` en navegación, `aria-hidden="true"` en iconos decorativos, `role="img"` + `aria-label` en gauge SVG
+- **Contraste**: Tokens semánticos (`--accent-*`, `--text-*`, `--bg-*`) garantizan 4.5:1
+- **Touch targets**: Mínimo 44px (`minHeight: 44px` en NavItem)
+- **Responsive**: CSS Grid con `auto-fit`/`minmax` para indicadores y acciones
+- **Estados**: `active` visual en sidebar, `primary` variant en botones de acción
+- **Animaciones**: `transition: 300ms ease` en gauge, `0.2s ease` en acciones
+
+## 7.7. Patrones de código
+
+- **Estilos inline** con variables CSS (`var(--space-*)`, `var(--radius-*)`, `var(--accent-*)`)
+- **Componentes funcionales** con TypeScript interfaces para props
+- **Hooks**: `useState` para riskLevel, `useRef` + `useEffect` para animación gauge
+- **Reutilización**: `NavItem` compartido en `icons.tsx` para consistencia
+- **PR size**: Cada componente ≤400 líneas (cumple política de PRs chained)
+
+
+# 8. Referencias
 
 1. **OMS.** *CIE-11: Clasificación Internacional de Enfermedades, 11ª revisión*. 2019. Código QD85 – Burn-out.
 2. **Maslach C., Leiter M.P.** *Understanding the burnout experience: recent research and its implications for psychiatry*. World Psychiatry. 2016;15(2):103-111.

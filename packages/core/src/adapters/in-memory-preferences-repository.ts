@@ -23,13 +23,13 @@ export class InMemoryPreferencesRepository {
 
 	async update(
 		userId: string,
-		preferences: Partial<UserPreferences>,
+		updates: Partial<UserPreferences>,
 	): Promise<Result<void, Error>> {
 		const existing = this.preferences.get(userId);
 		if (!existing) {
 			return { ok: false, error: new Error("User preferences not found") };
 		}
-		this.preferences.set(userId, { ...existing, ...preferences });
+		this.preferences.set(userId, { ...existing, ...updates });
 		return { ok: true, value: undefined };
 	}
 }
