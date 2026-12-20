@@ -1,0 +1,214 @@
+/**
+ * Gentle Health Care - Cards & Stats Styles
+ * Card layouts, stat cards, stat cards hover, burnout gauge, burnout indicators
+ */
+
+/* ============================================
+   Stat Cards
+   ============================================ */
+
+.stat-card {
+	background-color: var(--bg-secondary);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	padding: var(--space-6);
+	text-align: center;
+}
+
+.stat-card:hover {
+	border-color: var(--accent-calm);
+	box-shadow: var(--shadow-sm);
+}
+
+/* ============================================
+   Burnout Gauge
+   ============================================ */
+
+.burnout-gauge-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.risk-label {
+	text-align: center;
+}
+
+.risk-level {
+	font-size: var(--font-size-xl);
+	font-weight: var(--font-weight-semibold);
+}
+
+.risk-level.low {
+	color: var(--accent-green);
+}
+
+.risk-level.moderate {
+	color: var(--accent-amber);
+}
+
+.risk-level.high {
+	color: var(--accent-rose);
+}
+
+.risk-level.critical {
+	color: var(--accent-rose-dark);
+}
+
+/* ============================================
+   Burnout Indicators
+   ============================================ */
+
+.burnout-indicator {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	background-color: var(--bg-secondary);
+	border-radius: var(--radius-lg);
+	border: 1px solid var(--border-subtle);
+}
+
+.burnout-indicator.active {
+	border-color: var(--accent-calm);
+	background-color: var(--bg-tertiary);
+}
+
+.burnout-indicator h3 {
+	font-size: var(--font-size-base);
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-text-primary);
+	margin: 0;
+}
+
+.burnout-indicator .indicator-value {
+	font-size: var(--font-size-2xl);
+	font-weight: var(--font-weight-bold);
+	color: var(--accent-calm);
+}
+
+.burnout-indicator .indicator-description {
+	font-size: var(--font-size-sm);
+	color: var(--color-text-secondary);
+}
+
+/* ============================================
+   Burnout Action Cards
+   ============================================ */
+
+.burnout-action {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--space-4);
+	background-color: var(--bg-secondary);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	cursor: pointer;
+	transition: all var(--transition-fast);
+}
+
+.burnout-action.primary {
+	border-color: var(--accent-calm);
+	background-color: var(--bg-tertiary);
+}
+
+.burnout-action:hover {
+	border-color: var(--accent-calm);
+	box-shadow: var(--shadow-sm);
+}
+
+.burnout-action-header {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	flex: 1;
+}
+
+.burnout-action-icon {
+	width: 40px;
+	height: 40px;
+	border-radius: var(--radius-md);
+	background-color: var(--accent-calm);
+	color: var(--color-text-inverse);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--font-size-lg);
+}
+
+.burnout-action-name {
+	font-size: var(--font-size-base);
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-text-primary);
+}
+
+.burnout-action-description {
+	font-size: var(--font-size-sm);
+	color: var(--color-text-secondary);
+}
+
+/* ============================================
+   Burnout Risk Gauge
+   ============================================ */
+
+.burnout-risk-gauge {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.burnout-risk-gauge svg {
+	width: 240px;
+	height: 240px;
+}
+
+.burnout-risk-gauge .gauge-bg {
+	fill: none;
+	stroke: var(--bg-tertiary);
+	stroke-width: 16;
+}
+
+.burnout-risk-gauge .gauge-progress {
+	fill: none;
+	stroke-width: 16;
+	stroke-linecap: round;
+	transition: stroke-dashoffset var(--transition-normal);
+}
+
+.burnout-risk-gauge .gauge-progress.low {
+	stroke: var(--accent-green);
+}
+
+.burnout-risk-gauge .gauge-progress.moderate {
+	stroke: var(--accent-amber);
+}
+
+.burnout-risk-gauge .gauge-progress.high {
+	stroke: var(--accent-rose);
+}
+
+.burnout-risk-gauge .gauge-progress.critical {
+	stroke: var(--accent-rose-dark);
+}
+
+.gauge-center {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	text-align: center;
+}
+
+.gauge-value {
+	font-size: var(--font-size-3xl);
+	font-weight: var(--font-weight-bold);
+	color: var(--color-text-primary);
+}
+
+.gauge-label {
+	font-size: var(--font-size-sm);
+	color: var(--color-text-secondary);
+}
