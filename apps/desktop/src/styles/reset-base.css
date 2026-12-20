@@ -1,0 +1,75 @@
+/**
+ * Gentle Health Care - Reset & Base Styles
+ * Reset margins/padding, base typography, base links, buttons, inputs
+ */
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-size: 16px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	font-family: var(--font-family-base);
+	font-size: var(--font-size-base);
+	line-height: var(--line-height-normal);
+	color: var(--color-text-primary);
+	background-color: var(--color-bg-primary);
+	min-height: 100vh;
+}
+
+#root {
+	min-height: 100vh;
+}
+
+a {
+	color: var(--accent-calm);
+	text-decoration: none;
+	transition: color var(--transition-fast);
+}
+
+a:hover {
+	color: var(--accent-calm-dark);
+}
+
+button {
+	font-family: inherit;
+	font-size: inherit;
+	cursor: pointer;
+	border: none;
+	background: none;
+}
+
+input,
+select,
+textarea {
+	font-family: inherit;
+	font-size: inherit;
+	color: inherit;
+	background: var(--color-bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md);
+	padding: var(--space-2) var(--space-3);
+	transition: border-color var(--transition-fast), box-shadow
+		var(--transition-fast);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+	outline: none;
+	border-color: var(--accent-calm);
+	box-shadow: 0 0 0 3px var(--accent-calm-light);
+}
