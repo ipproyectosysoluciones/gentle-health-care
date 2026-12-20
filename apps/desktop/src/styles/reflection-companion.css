@@ -1,0 +1,229 @@
+/**
+ * Gentle Health Care - Reflection & Companion Styles
+ * Reflection types, previews, companion chat styles
+ */
+
+/* ============================================
+   Reflection Types
+   ============================================ */
+
+.reflection-types {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	margin-bottom: var(--space-4);
+}
+
+.reflection-type-btn {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-3);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md);
+	background-color: var(--bg-secondary);
+	cursor: pointer;
+	transition: all var(--transition-fast);
+}
+
+.reflection-type-btn:hover {
+	border-color: var(--accent-calm);
+}
+
+.reflection-type-btn.active {
+	border-color: var(--accent-calm);
+	background-color: var(--accent-calm-light);
+}
+
+.reflection-form textarea {
+	width: 100%;
+	height: 120px;
+	padding: var(--space-3);
+	border-radius: var(--border-radius-md);
+	border: 1px solid var(--border-color);
+	font-family: inherit;
+	font-size: var(--font-size-base);
+	color: var(--color-text-primary);
+	background-color: var(--bg-secondary);
+	resize: vertical;
+	transition: border-color var(--transition-fast);
+}
+
+.reflection-form textarea:focus {
+	outline: none;
+	border-color: var(--accent-calm);
+	box-shadow: 0 0 0 3px var(--accent-calm-light);
+}
+
+.type-section {
+	margin-bottom: var(--space-6);
+}
+
+.type-section h3 {
+	font-size: var(--font-size-base);
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-text-primary);
+	margin-bottom: var(--space-3);
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.type-icon {
+	width: 24px;
+	height: 24px;
+	font-size: var(--font-size-lg);
+}
+
+.reflection-preview {
+	background-color: var(--bg-secondary);
+	border-radius: var(--radius-md);
+	padding: var(--space-3);
+	margin-bottom: var(--space-3);
+	border: 1px solid var(--border-subtle);
+}
+
+.reflection-preview p {
+	font-size: var(--font-size-sm);
+	color: var(--color-text-secondary);
+	margin-bottom: var(--space-2);
+}
+
+.reflection-card {
+	background-color: var(--bg-secondary);
+	border-radius: var(--radius-lg);
+	padding: var(--space-4);
+	border: 1px solid var(--border-subtle);
+	margin-bottom: var(--space-3);
+}
+
+.reflection-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin-bottom: var(--space-2);
+}
+
+.reflection-type {
+	width: 32px;
+	height: 32px;
+	border-radius: var(--radius-md);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--font-size-lg);
+}
+
+.reflection-content {
+	font-size: var(--font-size-base);
+	color: var(--color-text-primary);
+	line-height: var(--line-height-relaxed);
+}
+
+/* ============================================
+   Companion Styles
+   ============================================ */
+
+.companion-avatar {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--radius-full);
+	background-color: var(--accent-calm);
+	color: var(--color-text-inverse);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--font-size-2xl);
+}
+
+.companion-info h2 {
+	font-size: var(--font-size-xl);
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-text-primary);
+}
+
+.companion-status {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-size: var(--font-size-sm);
+	color: var(--color-text-secondary);
+}
+
+.status-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: var(--radius-full);
+	background-color: var(--accent-green);
+}
+
+.companion-info .status {
+	font-size: var(--font-size-sm);
+	font-weight: var(--font-weight-medium);
+	color: var(--color-text-primary);
+}
+
+/* ============================================
+   Typing Indicator
+   ============================================ */
+
+.typing-indicator {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-3);
+	background-color: var(--bg-tertiary);
+	border-radius: var(--radius-md);
+}
+
+.typing-dots {
+	display: flex;
+	gap: var(--space-1);
+}
+
+.typing-dots span {
+	width: 6px;
+	height: 6px;
+	background-color: var(--color-text-secondary);
+	border-radius: var(--radius-full);
+	animation: typing 1.4s infinite both;
+}
+
+.typing-dots span:nth-child(2) {
+	animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+	animation-delay: 0.4s;
+}
+
+@keyframes typing {
+	0% {
+		transform: scale(0.5);
+	}
+	50% {
+		transform: scale(1);
+	}
+	100% {
+		transform: scale(0.5);
+	}
+}
+
+/* ============================================
+   Warning & File Input Styles
+   ============================================ */
+
+.warning-text {
+	font-size: var(--font-size-sm);
+	color: var(--accent-rose);
+	margin-bottom: var(--space-2);
+}
+
+.file-input {
+	width: 100%;
+	padding: var(--space-2);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md);
+	background-color: var(--bg-secondary);
+	color: var(--color-text-primary);
+}
