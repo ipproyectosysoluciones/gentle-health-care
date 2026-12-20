@@ -1,0 +1,225 @@
+/**
+ * Gentle Health Care - Layout Styles
+ * Sidebar, topbar, dashboard grid, page layout
+ */
+
+/* ============================================
+   Sidebar
+   ============================================ */
+
+.sidebar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	height: 100vh;
+	width: 260px;
+	background-color: var(--bg-secondary);
+	border-right: 1px solid var(--border-subtle);
+	display: flex;
+	flex-direction: column;
+	z-index: var(--z-dropdown);
+}
+
+.sidebar-header {
+	padding: var(--space-6);
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-item {
+	display: flex;
+	align-items: center;
+	padding: var(--space-3);
+	cursor: pointer;
+	border-radius: var(--radius-md);
+	color: var(--text-secondary);
+	transition: all var(--transition-fast);
+}
+
+.nav-item:hover {
+	background-color: var(--bg-tertiary);
+	color: var(--text-primary);
+}
+
+.nav-item.active {
+	background-color: var(--accent-calm-light);
+	color: var(--accent-calm);
+}
+
+.sidebar-footer {
+	padding: var(--space-4);
+	border-top: 1px solid var(--border-subtle);
+}
+
+.user-avatar {
+	width: 40px;
+	height: 40px;
+	border-radius: var(--radius-full);
+	background-color: var(--accent-calm);
+	color: var(--color-text-inverse);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: var(--font-weight-semibold);
+}
+
+/* ============================================
+   Topbar
+   ============================================ */
+
+.topbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: var(--space-4) var(--space-6);
+	border-bottom: 1px solid var(--border-subtle);
+	background-color: var(--bg-secondary);
+}
+
+.page-title {
+	font-size: var(--font-size-xl);
+	font-weight: var(--font-weight-semibold);
+	color: var(--text-primary);
+}
+
+.topbar-actions {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.topbar-user {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.theme-toggle {
+	width: 40px;
+	height: 40px;
+	border-radius: var(--radius-full);
+	background-color: var(--bg-tertiary);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	border: none;
+}
+
+.theme-toggle:hover {
+	background-color: var(--accent-calm-light);
+	color: var(--accent-calm);
+}
+
+.user-avatar-small {
+	width: 32px;
+	height: 32px;
+	border-radius: var(--radius-full);
+	background-color: var(--accent-calm);
+	color: var(--color-text-inverse);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: var(--font-weight-semibold);
+	font-size: var(--font-size-sm);
+}
+
+/* ============================================
+   Dashboard
+   ============================================ */
+
+.dashboard {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+	padding: var(--space-4);
+	margin-left: 260px;
+}
+
+.dashboard-section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.dashboard-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+}
+
+.dashboard-header h2 {
+	font-size: var(--font-size-xl);
+	font-weight: var(--font-weight-semibold);
+	color: var(--text-primary);
+}
+
+.dashboard-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: var(--space-5);
+}
+
+/* ============================================
+   Cards
+   ============================================ */
+
+.card {
+	background-color: var(--bg-secondary);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	padding: var(--space-5);
+}
+
+.card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin-bottom: var(--space-4);
+}
+
+.card-header h2,
+.card-header h3 {
+	font-size: var(--font-size-lg);
+	font-weight: var(--font-weight-semibold);
+	color: var(--text-primary);
+	margin-bottom: var(--space-2);
+}
+
+.card-header h3 {
+	font-size: var(--font-size-base);
+}
+
+.card > :last-child {
+	margin-bottom: 0;
+}
+
+/* ============================================
+   Loading & Empty States
+   ============================================ */
+
+.loading-screen,
+.page-loading {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 100vh;
+	color: var(--text-secondary);
+}
+
+.empty-state {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 200px;
+	color: var(--text-secondary);
+	text-align: center;
+}
+
+.loading-gauge {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 200px;
+	color: var(--text-secondary);
+}
