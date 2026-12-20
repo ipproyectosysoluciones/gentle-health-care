@@ -1,0 +1,213 @@
+/**
+ * Gentle Health Care - Buttons & Forms Styles
+ * Button variants, form inputs, slider, toggle option
+ */
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--space-3) var(--space-5);
+	font-size: var(--font-size-base);
+	font-weight: var(--font-weight-medium);
+	border-radius: var(--border-radius-md);
+	border: 1px solid var(--border-color);
+	cursor: pointer;
+	transition: all var(--transition-fast);
+	font-family: inherit;
+}
+
+.btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.btn-primary {
+	background-color: var(--accent-calm);
+	color: var(--color-text-inverse);
+}
+
+.btn-primary:hover:not(:disabled) {
+	background-color: var(--accent-calm-dark);
+}
+
+.btn-secondary {
+	background-color: var(--bg-tertiary);
+	color: var(--color-text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+	background-color: var(--bg-hover);
+}
+
+.btn-outline {
+	background-color: transparent;
+	border-color: var(--border-color);
+	color: var(--color-text-primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+	background-color: var(--bg-hover);
+	border-color: var(--accent-calm);
+	color: var(--accent-calm);
+}
+
+.btn-danger {
+	background-color: var(--accent-rose);
+	color: var(--color-text-inverse);
+}
+
+.btn-danger:hover:not(:disabled) {
+	background-color: var(--accent-rose-dark);
+}
+
+.btn-ghost {
+	background-color: transparent;
+	border-color: transparent;
+	color: var(--color-text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+	background-color: var(--bg-hover);
+	color: var(--color-text-primary);
+}
+
+.btn-sm {
+	padding: var(--space-2) var(--space-3);
+	font-size: var(--font-size-sm);
+}
+
+.btn-lg {
+	padding: var(--space-5) var(--space-6);
+	font-size: var(--font-size-lg);
+}
+
+/* ============================================
+   Forms
+   ============================================ */
+
+.form-group {
+	margin-bottom: var(--space-4);
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: var(--space-5);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="time"],
+input[type="date"],
+select {
+	font-family: inherit;
+	font-size: var(--font-size-base);
+	color: var(--color-text-primary);
+	background: var(--color-bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md);
+	padding: var(--space-2) var(--space-3);
+	transition: border-color var(--transition-fast), box-shadow
+		var(--transition-fast);
+}
+
+input[type="range"] {
+	width: 100%;
+	height: 6px;
+	border-radius: var(--radius-full);
+	background: var(--bg-tertiary);
+	outline: none;
+}
+
+.slider-container {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.slider-value {
+	font-size: var(--font-size-sm);
+	color: var(--color-text-secondary);
+}
+
+input[type="checkbox"] {
+	width: var(--space-4);
+	height: var(--space-4);
+	cursor: pointer;
+}
+
+.toggle-option {
+	display: flex;
+	align-items: center;
+	cursor: pointer;
+	gap: var(--space-3);
+}
+
+.toggle-option:hover {
+	color: var(--accent-calm);
+}
+
+.settings-options {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.settings-options .toggle-option {
+	font-size: var(--font-size-base);
+}
+
+/* ============================================
+   Modals & Dialogs
+   ============================================ */
+
+.modal-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	background-color: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: var(--z-modal);
+}
+
+.modal-content {
+	background-color: var(--bg-secondary);
+	border-radius: var(--radius-lg);
+	padding: var(--space-6);
+	max-width: 500px;
+	width: 90%;
+	max-height: 90vh;
+	overflow-y: auto;
+	box-shadow: var(--shadow-lg);
+}
+
+.modal-title {
+	font-size: var(--font-size-xl);
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-text-primary);
+	margin-bottom: var(--space-4);
+}
+
+.modal-content form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.form-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--space-3);
+	margin-top: var(--space-4);
+}
