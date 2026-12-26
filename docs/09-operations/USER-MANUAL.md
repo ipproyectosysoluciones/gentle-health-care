@@ -1,3 +1,11 @@
+---
+title: USER MANUAL
+owner: ops-team
+sources:
+  - apps/desktop/src/**
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## User Manual (Manual de usuario)
