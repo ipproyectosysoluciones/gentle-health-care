@@ -1,0 +1,58 @@
+{
+	"$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+	"productName": "Gentle Health Care",
+	"version": "0.2.0",
+	"identifier": "app.gentle.healthcare",
+	"build": {
+		"frontendDist": "../build",
+		"devUrl": "http://localhost:3000",
+		"beforeDevCommand": "npm run dev",
+		"beforeBuildCommand": "npm run build"
+	},
+	"app": {
+		"windows": [
+			{
+				"title": "Gentle Health Care",
+				"width": 1200,
+				"height": 800,
+				"resizable": true,
+				"fullscreen": false,
+				"minWidth": 800,
+				"minHeight": 600
+			}
+		],
+		"security": {
+			"csp": "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' http://localhost:* ws://localhost:*"
+		}
+	},
+	"bundle": {
+		"active": true,
+		"targets": "all",
+		"icon": [
+			"icons/32x32.png",
+			"icons/128x128.png",
+			"icons/128x128@2x.png",
+			"icons/icon.icns",
+			"icons/icon.ico"
+		],
+		"android": {
+			"debugApplicationIdSuffix": ".debug"
+		},
+
+		"windows": {
+			"wix": {
+				"language": "en-US",
+				"upgradeCode": "00000000-0000-0000-0000-000000000000"
+			}
+		}
+	},
+	"plugins": {
+		"shell": {
+			"allowlist": [
+				{ "name": "postgres", "cmd": "postgres", "args": true },
+				{ "name": "ollama", "cmd": "ollama", "args": true },
+				{ "name": "engram", "cmd": "engram", "args": true }
+			]
+		}
+	}
+}
