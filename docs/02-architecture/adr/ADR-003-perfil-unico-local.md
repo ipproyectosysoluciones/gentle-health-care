@@ -1,3 +1,11 @@
+---
+title: Perfil Unico Local
+owner: architecture-team
+sources:
+  - docs/02-architecture/adr/ADR-003-perfil-unico-local.md
+verified: 2df65ed
+status: current
+---
 # ADR-003: Perfil único local por instalación
 
 **Estado:** Aprobado
