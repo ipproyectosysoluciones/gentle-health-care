@@ -34,9 +34,10 @@ export class InMemoryCheckInRepository {
 		startDate: Date,
 		endDate: Date,
 	): Promise<Result<CheckIn[], Error>> {
-		const userCheckInIds = this.userIndex.get(userId) || new Set();
-		const checkIns: CheckIn[] = [];
+		const userCheckInIds = this.userIndex.get(userId);
+		if (!userCheckInIds) return { ok: true, value: [] };
 
+		const results: CheckIn[] = [];
 		for (const id of userCheckInIds) {
 			const checkIn = this.checkIns.get(id);
 			if (
@@ -44,37 +45,31 @@ export class InMemoryCheckInRepository {
 				checkIn.createdAt >= startDate &&
 				checkIn.createdAt <= endDate
 			) {
-				checkIns.push(checkIn);
+				results.push(checkIn);
 			}
 		}
-
-		// Sort by date descending
-		checkIns.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-
-		return { ok: true, value: checkIns };
+		return { ok: true, value: results };
 	}
 
 	async findLatestByUserId(
 		userId: string,
 	): Promise<Result<CheckIn | null, Error>> {
-		const userCheckInIds = this.userIndex.get(userId) || new Set();
-		let latest: CheckIn | null = null;
-		let latestTime = 0;
+		const userCheckInIds = this.userIndex.get(userId);
+		if (!userCheckInIds) return { ok: true, value: null };
 
+		let latest: CheckIn | null = null;
 		for (const id of userCheckInIds) {
 			const checkIn = this.checkIns.get(id);
-			if (checkIn && checkIn.createdAt.getTime() > latestTime) {
+			if (checkIn && (!latest || checkIn.createdAt > latest.createdAt)) {
 				latest = checkIn;
-				latestTime = checkIn.createdAt.getTime();
 			}
 		}
-
 		return { ok: true, value: latest };
 	}
 
 	async update(checkIn: CheckIn): Promise<Result<void, Error>> {
 		if (!this.checkIns.has(checkIn.id)) {
-			return { ok: false, error: new Error("CheckIn not found") };
+			return { ok: false, error: new Error("Check-in not found") };
 		}
 		this.checkIns.set(checkIn.id, checkIn);
 		return { ok: true, value: undefined };
@@ -82,12 +77,15 @@ export class InMemoryCheckInRepository {
 
 	async delete(id: string): Promise<Result<void, Error>> {
 		const checkIn = this.checkIns.get(id);
-		if (checkIn) {
-			this.checkIns.delete(id);
-			this.userIndex.get(checkIn.userId)?.delete(id);
-		}
+		if (!checkIn) return { ok: true, value: undefined };
+
+		this.checkIns.delete(id);
+		this.userIndex.get(checkIn.userId)?.delete(id);
 		return { ok: true, value: undefined };
 	}
 }
 
+/**
+ * Singleton instance for application use.
+ */
 export const checkInRepository = new InMemoryCheckInRepository();

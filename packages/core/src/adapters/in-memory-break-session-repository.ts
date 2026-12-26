@@ -10,12 +10,10 @@ export class InMemoryBreakSessionRepository {
 
 	async save(session: BreakSession): Promise<Result<void, Error>> {
 		this.sessions.set(session.id, session);
-
 		if (!this.userIndex.has(session.userId)) {
 			this.userIndex.set(session.userId, new Set());
 		}
 		this.userIndex.get(session.userId)?.add(session.id);
-
 		return { ok: true, value: undefined };
 	}
 
@@ -24,37 +22,31 @@ export class InMemoryBreakSessionRepository {
 	}
 
 	async findByUserId(userId: string): Promise<Result<BreakSession[], Error>> {
-		const sessionIds = this.userIndex.get(userId) || new Set();
+		const userSessions = this.userIndex.get(userId);
+		if (!userSessions) return { ok: true, value: [] };
 		const sessions: BreakSession[] = [];
-
-		for (const id of sessionIds) {
-			const session = this.sessions.get(id);
-			if (session) sessions.push(session);
+		for (const id of userSessions) {
+			const s = this.sessions.get(id);
+			if (s) sessions.push(s);
 		}
-
-		sessions.sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime());
-
 		return { ok: true, value: sessions };
 	}
 
 	async findActiveByUserId(
 		userId: string,
 	): Promise<Result<BreakSession | null, Error>> {
-		const sessionIds = this.userIndex.get(userId) || new Set();
-
-		for (const id of sessionIds) {
-			const session = this.sessions.get(id);
-			if (session && !session.completed) {
-				return { ok: true, value: session };
-			}
+		const userSessions = this.userIndex.get(userId);
+		if (!userSessions) return { ok: true, value: null };
+		for (const id of userSessions) {
+			const s = this.sessions.get(id);
+			if (s && !s.completed) return { ok: true, value: s };
 		}
-
 		return { ok: true, value: null };
 	}
 
 	async update(session: BreakSession): Promise<Result<void, Error>> {
 		if (!this.sessions.has(session.id)) {
-			return { ok: false, error: new Error("Session not found") };
+			return { ok: false, error: new Error("Break session not found") };
 		}
 		this.sessions.set(session.id, session);
 		return { ok: true, value: undefined };
