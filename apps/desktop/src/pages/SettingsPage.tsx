@@ -263,7 +263,7 @@ export function SettingsPage() {
 							<div
 								className={`message message-${message.type}`}
 								onClick={() => setMessage(null)}
-							onKeyDown={(e) => e.stopPropagation()}
+								onKeyDown={(e) => e.stopPropagation()}
 							>
 								{message.text}
 							</div>
