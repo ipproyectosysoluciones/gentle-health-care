@@ -10,18 +10,15 @@ export class InMemoryStressLogRepository {
 
 	async save(stressLog: StressLog): Promise<Result<void, Error>> {
 		this.stressLogs.set(stressLog.id, stressLog);
-
 		if (!this.userIndex.has(stressLog.userId)) {
 			this.userIndex.set(stressLog.userId, new Set());
 		}
 		this.userIndex.get(stressLog.userId)?.add(stressLog.id);
-
 		return { ok: true, value: undefined };
 	}
 
 	async findById(id: string): Promise<Result<StressLog | null, Error>> {
-		const stressLog = this.stressLogs.get(id) ?? null;
-		return { ok: true, value: stressLog };
+		return { ok: true, value: this.stressLogs.get(id) ?? null };
 	}
 
 	async findByUserIdAndDateRange(
@@ -29,36 +26,32 @@ export class InMemoryStressLogRepository {
 		startDate: Date,
 		endDate: Date,
 	): Promise<Result<StressLog[], Error>> {
-		const userLogIds = this.userIndex.get(userId) || new Set();
-		const logs: StressLog[] = [];
+		const userLogIds = this.userIndex.get(userId);
+		if (!userLogIds) return { ok: true, value: [] };
 
+		const results: StressLog[] = [];
 		for (const id of userLogIds) {
 			const log = this.stressLogs.get(id);
 			if (log && log.createdAt >= startDate && log.createdAt <= endDate) {
-				logs.push(log);
+				results.push(log);
 			}
 		}
-
-		logs.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-
-		return { ok: true, value: logs };
+		return { ok: true, value: results };
 	}
 
 	async findLatestByUserId(
 		userId: string,
 	): Promise<Result<StressLog | null, Error>> {
-		const userLogIds = this.userIndex.get(userId) || new Set();
-		let latest: StressLog | null = null;
-		let latestTime = 0;
+		const userLogIds = this.userIndex.get(userId);
+		if (!userLogIds) return { ok: true, value: null };
 
+		let latest: StressLog | null = null;
 		for (const id of userLogIds) {
 			const log = this.stressLogs.get(id);
-			if (log && log.createdAt.getTime() > latestTime) {
+			if (log && (!latest || log.createdAt > latest.createdAt)) {
 				latest = log;
-				latestTime = log.createdAt.getTime();
 			}
 		}
-
 		return { ok: true, value: latest };
 	}
 }

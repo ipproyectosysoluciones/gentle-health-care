@@ -1,116 +1,89 @@
+import {
+	BreakSessionService,
+	CheckInService,
+	StressLogService,
+	breakSessionRepository,
+	checkInRepository,
+	stressLogRepository,
+} from "@ghc/core";
 import chalk from "chalk";
 import { Command } from "commander";
 import ora from "ora";
 
-interface HealthCheckResult {
-	name: string;
-	status: "up" | "down";
-	latency_ms?: number;
-	free_space_gb?: number;
-	encrypted?: boolean;
-	model_loaded?: boolean;
-	voice_loaded?: boolean;
-	connected?: boolean;
-	error?: string;
-}
+const checkInService = new CheckInService(checkInRepository);
+const stressLogService = new StressLogService(stressLogRepository);
+const breakSessionService = new BreakSessionService(breakSessionRepository);
 
 export const healthCommand = new Command("health")
-	.description("System health checks")
-	.option("-c, --check", "Run all health checks")
-	.option("--db", "Check database connectivity")
-	.option("--voice", "Check voice models (Whisper/Piper)")
-	.option("--engram", "Check Engram connection")
+	.description("System health check")
+	.option("--check", "Run health check", false)
+	.option("--user <id>", "User ID (default: default-user)", "default-user")
 	.action(async (options) => {
-		const spinner = ora("Running health checks...").start();
+		const spinner = ora("Running health check...").start();
 
-		const checks = [
-			{ name: "Database (SQLite+SQLCipher)", check: checkDatabase },
-			{ name: "Voice STT (Whisper.cpp)", check: checkVoiceSTT },
-			{ name: "Voice TTS (Piper)", check: checkVoiceTTS },
-			{ name: "Engram Memory", check: checkEngram },
-			{ name: "Storage Space", check: checkStorage },
-		];
-
-		const results: HealthCheckResult[] = [];
-
-		for (const { name, check } of checks) {
-			spinner.text = `Checking ${name}...`;
-			try {
-				const result = await check();
-				results.push({ name, status: "up", ...result });
-			} catch (error) {
-				results.push({
-					name,
-					status: "down",
-					error: error instanceof Error ? error.message : String(error),
-				});
+		try {
+			if (!options.check) {
+				spinner.fail("Use --check to run health check");
+				process.exit(1);
 			}
+
+			// Check data access
+			const [checkins, stressLogs, breaks] = await Promise.all([
+				checkInService.getLatestByUserId(options.user),
+				stressLogService.getLatestByUserId(options.user),
+				breakSessionService.getActiveByUserId(options.user),
+			]);
+
+			const checks = [
+				{
+					name: "Database connection",
+					status: "ok",
+					details: "In-memory repositories",
+				},
+				{
+					name: "Check-in service",
+					status: checkins.ok ? "ok" : "error",
+					details: checkins.ok ? "Responsive" : checkins.error.message,
+				},
+				{
+					name: "Stress log service",
+					status: stressLogs.ok ? "ok" : "error",
+					details: stressLogs.ok ? "Responsive" : stressLogs.error.message,
+				},
+				{
+					name: "Break session service",
+					status: breaks.ok ? "ok" : "error",
+					details: breaks.ok ? "Responsive" : breaks.error.message,
+				},
+			];
+
+			const allOk = checks.every((c) => c.status === "ok");
+
+			spinner.stop();
+
+			console.log(chalk.cyan("\n🏥 System Health Check\n"));
+
+			for (const check of checks) {
+				const statusIcon =
+					check.status === "ok" ? chalk.green("✓") : chalk.red("✗");
+				const statusText =
+					check.status === "ok" ? chalk.green("OK") : chalk.red("ERROR");
+				console.log(`  ${statusIcon} ${check.name}: ${statusText}`);
+				if (check.details) console.log(`    ${chalk.gray(check.details)}`);
+			}
+
+			console.log(
+				`\n  Overall: ${allOk ? chalk.green("HEALTHY") : chalk.red("UNHEALTHY")}`,
+			);
+
+			if (!allOk) {
+				process.exit(1);
+			}
+		} catch (error) {
+			spinner.fail(chalk.red("Health check failed"));
+			console.error(
+				chalk.red(error instanceof Error ? error.message : String(error)),
+			);
+			process.exit(1);
 		}
-
-		spinner.stop();
-
-		const allUp = results.every((r) => r.status === "up");
-		console.log(
-			allUp
-				? chalk.green("\n✅ All systems healthy")
-				: chalk.yellow("\n⚠️  Some systems degraded"),
-		);
-
-		console.log(`\n${chalk.bold("Health Checks:")}`);
-		for (const { name, status, ...rest } of results) {
-			const icon = status === "up" ? chalk.green("●") : chalk.red("●");
-			console.log(`  ${icon} ${name}: ${status}`);
-			if (rest.latency_ms !== undefined)
-				console.log(`    Latency: ${rest.latency_ms}ms`);
-			if (rest.free_space_gb !== undefined)
-				console.log(`    Free space: ${rest.free_space_gb}GB`);
-			if (rest.encrypted !== undefined)
-				console.log(`    Encrypted: ${rest.encrypted ? "yes" : "no"}`);
-			if (rest.model_loaded !== undefined)
-				console.log(`    Model loaded: ${rest.model_loaded ? "yes" : "no"}`);
-			if (rest.voice_loaded !== undefined)
-				console.log(`    Voice loaded: ${rest.voice_loaded ? "yes" : "no"}`);
-			if (rest.connected !== undefined)
-				console.log(`    Connected: ${rest.connected ? "yes" : "no"}`);
-			if (rest.error) console.log(`    Error: ${chalk.red(rest.error)}`);
-		}
-
-		if (!allUp) process.exit(1);
 	});
-
-async function checkDatabase(): Promise<{ latency_ms: number }> {
-	// TODO: Actual SQLite connection check
-	return { latency_ms: 5 };
-}
-
-async function checkVoiceSTT(): Promise<{
-	latency_ms: number;
-	model_loaded: boolean;
-}> {
-	// TODO: Check Whisper.cpp model loaded
-	return { latency_ms: 100, model_loaded: true };
-}
-
-async function checkVoiceTTS(): Promise<{
-	latency_ms: number;
-	voice_loaded: boolean;
-}> {
-	// TODO: Check Piper voice loaded
-	return { latency_ms: 50, voice_loaded: true };
-}
-
-async function checkEngram(): Promise<{
-	latency_ms: number;
-	connected: boolean;
-}> {
-	// TODO: Check Engram connection
-	return { latency_ms: 20, connected: true };
-}
-
-async function checkStorage(): Promise<{
-	free_space_gb: number;
-	encrypted: boolean;
-}> {
-	// TODO: Check disk space
-	return { free_space_gb: 45.2, encrypted: true };
-}

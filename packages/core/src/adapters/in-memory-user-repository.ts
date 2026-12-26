@@ -5,65 +5,57 @@ import type { UserId } from "@ghc/types";
 import type { Result } from "@ghc/types";
 import { err, ok } from "@ghc/types";
 
-/**
- * In-memory implementation of UserRepository for development/testing.
- * En producción se reemplazaría por adaptador PostgreSQL/SQLite.
- */
 export class InMemoryUserRepository {
-	private users = new Map<string, UserProfile>();
-	private emails = new Map<string, string>(); // email -> userId
+	private profiles = new Map<string, UserProfile>();
+	private emailIndex = new Map<string, string>(); // email -> userId
 
 	async create(profile: UserProfile): Promise<Result<void, Error>> {
-		if (profile.email && this.emails.has(profile.email.toLowerCase())) {
+		if (profile.email && this.emailIndex.has(profile.email)) {
 			return { ok: false, error: new Error("Email already registered") };
 		}
-		this.users.set(profile.id, profile);
-		if (profile.email) {
-			this.emails.set(profile.email.toLowerCase(), profile.id);
-		}
+		this.profiles.set(profile.id, profile);
+		if (profile.email) this.emailIndex.set(profile.email, profile.id);
 		return { ok: true, value: undefined };
 	}
 
 	async findById(id: string): Promise<Result<UserProfile | null, Error>> {
-		const profile = this.users.get(id) ?? null;
-		return { ok: true, value: profile };
+		return { ok: true, value: this.profiles.get(id) ?? null };
 	}
 
 	async findByEmail(email: string): Promise<Result<UserProfile | null, Error>> {
-		const userId = this.emails.get(email.toLowerCase());
+		const userId = this.emailIndex.get(email);
 		if (!userId) return { ok: true, value: null };
-		return { ok: true, value: this.users.get(userId) ?? null };
+		return { ok: true, value: this.profiles.get(userId) ?? null };
 	}
 
 	async update(profile: UserProfile): Promise<Result<void, Error>> {
-		if (!this.users.has(profile.id)) {
+		if (!this.profiles.has(profile.id)) {
 			return { ok: false, error: new Error("User not found") };
 		}
-		this.users.set(profile.id, profile);
+		this.profiles.set(profile.id, profile);
+		if (profile.email) this.emailIndex.set(profile.email, profile.id);
 		return { ok: true, value: undefined };
 	}
 
 	async updatePreferences(
 		userId: string,
-		preferences: Partial<UserPreferences>,
+		prefs: Partial<UserPreferences>,
 	): Promise<Result<void, Error>> {
-		const user = this.users.get(userId);
-		if (!user) return { ok: false, error: new Error("User not found") };
-
-		this.users.set(userId, {
-			...user,
-			preferences: { ...user.preferences, ...preferences },
-			updatedAt: new Date(),
+		const profile = this.profiles.get(userId);
+		if (!profile) {
+			return { ok: false, error: new Error("User not found") };
+		}
+		this.profiles.set(userId, {
+			...profile,
+			preferences: { ...profile.preferences, ...prefs },
 		});
 		return { ok: true, value: undefined };
 	}
 
 	async delete(id: string): Promise<Result<void, Error>> {
-		const user = this.users.get(id);
-		if (user?.email) {
-			this.emails.delete(user.email.toLowerCase());
-		}
-		this.users.delete(id);
+		const profile = this.profiles.get(id);
+		if (profile?.email) this.emailIndex.delete(profile.email);
+		this.profiles.delete(id);
 		return { ok: true, value: undefined };
 	}
 }

@@ -7,6 +7,7 @@
  * - Eventos de dominio
  * - Repositorios (interfaces)
  * - Servicios de dominio
+ * - Adaptadores en memoria (para desarrollo y testing)
  */
 
 // Types
@@ -26,3 +27,6 @@ export * from "./repositories/index.js";
 
 // Services
 export * from "./services/index.js";
+
+// Adapters (in-memory implementations)
+export * from "./adapters/index.js";
