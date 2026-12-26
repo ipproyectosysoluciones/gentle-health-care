@@ -1,3 +1,12 @@
+---
+title: Database Design
+owner: architecture-team
+sources:
+  - packages/core/src/repositories/**
+verified: 2df65ed
+status: current
+---
+
 # GENTLE HEALTH CARE
 
 ## Database Design (Diseño de base de datos)
