@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import chalk from "chalk";
 import { program } from "commander";
-import { version } from "../package.json";
+import pkg from "../package.json" with { type: "json" };
+const { version } = pkg;
 import { breakCommand } from "./commands/break.js";
 import { burnoutCommand } from "./commands/burnout.js";
 import { checkinCommand } from "./commands/checkin.js";

@@ -1,3 +1,4 @@
+import { CheckInService, checkInRepository, userRepository } from "@ghc/core";
 import chalk from "chalk";
 import { Command } from "commander";
 import ora from "ora";
@@ -10,6 +11,9 @@ const CheckinSchema = z.object({
 	tags: z.array(z.string()).optional(),
 	notes: z.string().max(500).optional(),
 });
+
+// Initialize services with in-memory repositories
+const checkInService = new CheckInService(checkInRepository);
 
 export const checkinCommand = new Command("checkin")
 	.description("Register emotional check-in")
@@ -47,9 +51,40 @@ export const checkinCommand = new Command("checkin")
 				});
 			}
 
-			// TODO: Integrate with @ghc/core CheckInService
+			// Use the actual CheckInService
+			const createInput: {
+				userId: string;
+				emotionalState: string;
+				energyLevel: number;
+				stressLevel: number;
+				tags?: readonly string[];
+				notes?: string;
+			} = {
+				userId: "default-user",
+				emotionalState: data.emotionalState,
+				energyLevel: data.energyLevel,
+				stressLevel: data.stressLevel,
+			};
+
+			if (data.tags?.length) {
+				createInput.tags = data.tags as readonly string[];
+			}
+
+			if (data.notes?.trim()) {
+				createInput.notes = data.notes.trim();
+			}
+
+			const result = await checkInService.create(createInput);
+
+			if (!result.ok) {
+				spinner.fail(
+					chalk.red(`Failed to create check-in: ${result.error.message}`),
+				);
+				process.exit(1);
+			}
+
 			spinner.succeed(chalk.green("Check-in registered successfully"));
-			console.log(chalk.gray(JSON.stringify(data, null, 2)));
+			console.log(chalk.gray(JSON.stringify(result.value, null, 2)));
 		} catch (error) {
 			spinner.fail(chalk.red("Failed to register check-in"));
 			if (error instanceof z.ZodError) {

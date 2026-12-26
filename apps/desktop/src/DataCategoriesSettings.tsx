@@ -20,10 +20,6 @@ export function DataCategoriesSettings({
 		<article
 			className="section-card"
 			style={{
-				background: "var(--bg-secondary)",
-				border: "1px solid var(--border-subtle)",
-				borderRadius: "var(--radius-lg)",
-				padding: "var(--space-6)",
 				marginBottom: "var(--space-6)",
 			}}
 		>
@@ -32,10 +28,10 @@ export function DataCategoriesSettings({
 				style={{
 					fontSize: "var(--text-lg)",
 					fontWeight: 600,
-					marginBottom: "var(--space-1)",
+					marginBottom: "var(--space-4)",
 				}}
 			>
-				Categorías de Datos
+				Categorías de datos
 			</h2>
 			<p
 				className="section-desc"
@@ -44,12 +40,13 @@ export function DataCategoriesSettings({
 					marginBottom: "var(--space-5)",
 				}}
 			>
-				Elige qué tipos de datos quieres almacenar y gestionar.
+				Elige qué tipos de datos quieres almacenar.
 			</p>
 			{categories.map((category) => (
-				<div
+				<button
+					type="button"
 					key={category.id}
-					className="data-category"
+					className="section-card-item"
 					style={{
 						display: "flex",
 						alignItems: "center",
@@ -57,31 +54,27 @@ export function DataCategoriesSettings({
 						padding: "var(--space-3)",
 						borderRadius: "var(--radius-md)",
 						cursor: "pointer",
-						transition: "all 150ms ease",
 						border: "1px solid var(--border-subtle)",
 						background: "var(--bg-primary)",
 					}}
 					onClick={() => onToggle(category.id)}
-					onKeyDown={(e) => {
-						if (e.key === "Enter" || e.key === " ") {
-							e.preventDefault();
-							onToggle(category.id);
-						}
-					}}
 				>
 					<label className="checkbox-container">
 						<input
 							type="checkbox"
 							checked={category.enabled}
-							onChange={() => onToggle(category.id)}
+							onChange={(e) => {
+								e.stopPropagation();
+								onToggle(category.id);
+							}}
 							style={{ width: 0, height: 0, opacity: 0 }}
 						/>
 						<span
 							className="checkbox-checkmark"
 							style={{
 								display: "inline-block",
-								width: 24,
-								height: 24,
+								width: "24px",
+								height: "24px",
 								border: `2px solid ${
 									category.enabled
 										? "var(--accent-calm)"
@@ -105,19 +98,19 @@ export function DataCategoriesSettings({
 								</span>
 							)}
 						</span>
-						<span>{category.label}</span>
+						<span className="category-label">{category.label}</span>
+						<span
+							className="category-desc"
+							style={{
+								fontSize: "var(--text-sm)",
+								color: "var(--text-secondary)",
+								flex: 1,
+							}}
+						>
+							{category.description}
+						</span>
 					</label>
-					<span
-						className="category-desc"
-						style={{
-							fontSize: "var(--text-sm)",
-							color: "var(--text-secondary)",
-							flex: 1,
-						}}
-					>
-						{category.description}
-					</span>
-				</div>
+				</button>
 			))}
 		</article>
 	);
