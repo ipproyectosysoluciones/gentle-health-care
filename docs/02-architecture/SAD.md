@@ -1,3 +1,13 @@
+---
+title: Software Architecture Document (SAD)
+owner: architecture-team
+sources:
+  - packages/core/src/**
+  - apps/desktop/src/**
+verified: 2df65ed
+status: current
+---
+
 # GENTLE HEALTH CARE
 
 ## Software Architecture Document (SAD)
