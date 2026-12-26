@@ -10,12 +10,10 @@ export class InMemoryReflectionRepository {
 
 	async save(reflection: Reflection): Promise<Result<void, Error>> {
 		this.reflections.set(reflection.id, reflection);
-
 		if (!this.userIndex.has(reflection.userId)) {
 			this.userIndex.set(reflection.userId, new Set());
 		}
 		this.userIndex.get(reflection.userId)?.add(reflection.id);
-
 		return { ok: true, value: undefined };
 	}
 
@@ -24,34 +22,28 @@ export class InMemoryReflectionRepository {
 	}
 
 	async findByUserId(userId: string): Promise<Result<Reflection[], Error>> {
-		const reflectionIds = this.userIndex.get(userId) || new Set();
-		const reflections: Reflection[] = [];
-
-		for (const id of reflectionIds) {
-			const reflection = this.reflections.get(id);
-			if (reflection) reflections.push(reflection);
+		const userRefIds = this.userIndex.get(userId);
+		if (!userRefIds) return { ok: true, value: [] };
+		const results: Reflection[] = [];
+		for (const id of userRefIds) {
+			const r = this.reflections.get(id);
+			if (r) results.push(r);
 		}
-
-		reflections.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-
-		return { ok: true, value: reflections };
+		return { ok: true, value: results };
 	}
 
 	async findByUserIdAndType(
 		userId: string,
 		type: string,
 	): Promise<Result<Reflection[], Error>> {
-		const reflectionIds = this.userIndex.get(userId) || new Set();
-		const reflections: Reflection[] = [];
-
-		for (const id of reflectionIds) {
-			const reflection = this.reflections.get(id);
-			if (reflection && reflection.type === type) {
-				reflections.push(reflection);
-			}
+		const userRefIds = this.userIndex.get(userId);
+		if (!userRefIds) return { ok: true, value: [] };
+		const results: Reflection[] = [];
+		for (const id of userRefIds) {
+			const r = this.reflections.get(id);
+			if (r && r.type === type) results.push(r);
 		}
-
-		return { ok: true, value: reflections };
+		return { ok: true, value: results };
 	}
 }
 
