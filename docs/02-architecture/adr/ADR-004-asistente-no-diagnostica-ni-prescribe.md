@@ -1,3 +1,11 @@
+---
+title: Asistente No Diagnostica Ni Prescribe
+owner: architecture-team
+sources:
+  - docs/02-architecture/adr/ADR-004-asistente-no-diagnostica-ni-prescribe.md
+verified: 2df65ed
+status: current
+---
 # ADR-004: El asistente no diagnostica ni prescribe
 
 **Estado:** Aprobado
