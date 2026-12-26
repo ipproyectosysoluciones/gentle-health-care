@@ -46,7 +46,7 @@ La aplicación tendrá identidad propia y funcionamiento **prioritariamente loca
 |------------|------|---------------|
 | **Base de datos principal** | PostgreSQL + pgvector | **Eliminado** → Sidecar `engram-psychology` (BadgerDB + HNSW + BM25) |
 | **Búsqueda semántica / RAG** | RAG externo (LangChain) | **Sidecar nativo**: Vector (HNSW) + BM25 + RRF = RAG unificado |
-| **Embeddings** | API externa (OpenAI) | **ONNX Runtime local** (BGE-base-es / BAAI) |
+| **Embeddings** | API externa (OpenAI) | **ONNX Runtime local** (multilingual-e5-base — int8 local / fp32 VPS) |
 | **Memoria conversacional** | PostgreSQL | **Engram upstream** (SQLite + FTS5) — *solo memoria de agente* |
 | **Monitoreo (Prometheus/Grafana)** | ✅ Incluido | **❌ Eliminado** — Health checks internos vía sidecar |
 | **Dependencias externas** | PostgreSQL, Redis, Elasticsearch | **Cero** — Todo embebido en sidecars |
@@ -67,7 +67,7 @@ graph TB
     end
 
     subgraph "Sidecars (Procesos embebidos)"
-        Psych[engram-psychology\n:7438\n• ONNX Embedder BGE-base-es\n• HNSW Vector Index\n• BM25 + RRF Hybrid Search\n• KB: RegistroEmocional, Ejercicio, PatronBurnout\n• BadgerDB KV]
+        Psych[engram-psychology\n:7438\n• ONNX Embedder multilingual-e5-base\n• HNSW Vector Index\n• BM25 + RRF Hybrid Search\n• KB: RegistroEmocional, Ejercicio, PatronBurnout\n• BadgerDB KV]
         Ollama[Ollama\n:11434\n• llama3.2:3b\n• phi3:mini\n• Embeddings fallback]
         Engram[Engram Daemon\n:7437\n• SQLite + FTS5\n• MCP Server (27 tools)\n• Memoria agente: sessions, prompts, observations\n• Git Sync + Cloud opcional]
     end
@@ -143,7 +143,7 @@ type ConocimientoPsicoeducativo struct {
 
 ```mermaid
 graph LR
-    Query[Consulta Usuario\n\"me siento agotado\"] --> Embed[ONNX Embedder\nBGE-base-es\n384 dims]
+    Query[Consulta Usuario\n\"me siento agotado\"] --> Embed[ONNX Embedder\nmultilingual-e5-base\n768 dims]
     Embed --> VecSearch[HNSW Vector Search\nk-NN cosine similarity\nTop 20]
     Query --> LexSearch[BM25 Lexical Search\nFull-text + TF-IDF\nTop 20]
     VecSearch --> RRF[Reciprocal Rank Fusion\nRRF(k=60)\nScore fusionado]
@@ -385,9 +385,9 @@ psychology_detect_burnout_patterns({usuario_id: "usr_123", window_days: 14})
 | Dependencia v0.1/v0.2 | Estado v0.3 | Reemplazo |
 |----------------------|-------------|-----------|
 | **PostgreSQL** | ❌ Eliminado | **BadgerDB** (KV embebido en sidecar) |
-| **pgvector** | ❌ Eliminado | **HNSW** (github.com/klauspost/hnsw) |
+| **pgvector** | ❌ Eliminado | **HNSW** (github.com/coder/hnsw — Export/Import nativo) |
 | **RAG Framework** (LangChain/LlamaIndex) | ❌ Eliminado | **RAG Nativo** (Vector + BM25 + RRF en sidecar) |
-| **OpenAI/Embeddings API** | ❌ Eliminado | **ONNX Runtime** + **BGE-base-es** (modelo local) |
+| **OpenAI/Embeddings API** | ❌ Eliminado | **ONNX Runtime** + **multilingual-e5-base** (modelo local, int8/fp32) |
 | **Redis/Redisearch** | ❌ Eliminado | **BadgerDB + HNSW + BM25** |
 | **Elasticsearch/Opensearch** | ❌ Eliminado | **BM25 nativo** (bleve/tantivy) |
 | **Prometheus/Thanos** | ❌ **Eliminado** | **Health checks internos** (`/health` en cada sidecar) |
@@ -460,8 +460,8 @@ async fn psychology_get_exercise(tipo: String, user_id: String, contexto: String
 
 | Semana | Entregable |
 |--------|------------|
-| 1 | **ONNX Embedder**: `LocalEmbedder` con BGE-base-es (ONNX Runtime), batch inference, normalización L2 |
-| 2 | **HNSW Index**: Wrapper sobre `github.com/klauspost/hnsw` (Insert, Search, Persist/Load) |
+| 1 | **ONNX Embedder**: `LocalEmbedder` con multilingual-e5-base (ONNX Runtime), batch inference, normalización L2 |
+| 2 | **HNSW Index**: Wrapper sobre `github.com/coder/hnsw` (Insert, Search, Export/Import) |
 | 2 | **BM25 Index**: `bleve` o `tantivy` para búsqueda léxica |
 | 3 | **Hybrid Search**: RRF fusion, API `/search`, `/embed`, `/upsert`, `/similar` |
 | 3 | **Models**: `RegistroEmocional`, `EjercicioPsicologico`, `PatronBurnout`, `ConocimientoPsicoeducativo` |
@@ -502,6 +502,7 @@ async fn psychology_get_exercise(tipo: String, user_id: String, contexto: String
 |---------|-------|---------|
 | **v0.1** | 2026-11 | PostgreSQL + pgvector + RAG externo + Prometheus |
 | **v0.2** | 2026-12-18 | Migración a Engram concept (paper), PostgreSQL aún presente |
+| **v0.3.1** | 2026-12-26 | **Corrección de referencias verificadas**: `bge-base-es` no existe en HF → `multilingual-e5-base` (int8 local / fp32 VPS, 768 dims); `klauspost/hnsw` no existe → `coder/hnsw` (Export/Import nativo) |
 | **v0.3** | 2026-12-20 | **Arquitectura real**: Sidecars especializados, cero deps externas, MCP dual |
 
 ---
@@ -518,7 +519,7 @@ async fn psychology_get_exercise(tipo: String, user_id: String, contexto: String
 │       │                                                            │
 │       ▼                                                            │
 │  Tauri Commands ──▶ Sidecar: engram-psychology (Go)               │
-│       │                    • ONNX Embedder (BGE-base-es)          │
+│       │                    • ONNX Embedder (multilingual-e5-base)          │
 │       │                    • HNSW Vector + BM25 + RRF             │
 │       │                    • BadgerDB KV                          │
 │       │                    • MCP Server (6 tools clínicos)        │
