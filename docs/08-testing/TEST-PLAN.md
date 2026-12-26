@@ -1,3 +1,12 @@
+---
+title: TEST PLAN
+owner: qa-team
+sources:
+  - packages/core/src/**/*.test.ts
+  - apps/desktop/src/**/*.test.tsx
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Test Plan (Plan de testing)
@@ -49,32 +58,33 @@ Detalla el plan de ejecución de pruebas para Gentle Health Care: fases, casos d
 # 3. Fases de testing
 
 ```mermaid
-gantt
-    title Test Plan Timeline (MVP)
-    dateFormat  YYYY-MM-DD
-    axisFormat  %m/%d
-    
-    section Sprint 1-2: Foundation
-    Unit/Integration Core      :active, f1, 2025-01-06, 14d
-    CI Pipeline Setup          :f2, after f1, 7d
-    Contract Tests             :f3, after f1, 7d
-    
-    section Sprint 3-4: Features
-    Unit/Integration Skills    :active, f4, 2025-01-20, 21d
-    E2E Critical CUJs          :f5, after f4, 14d
-    Clinical Regression Setup  :f6, 2025-01-20, 21d
-    
-    section Sprint 5: Hardening
-    Security Testing           :active, f7, 2025-02-10, 14d
-    Accessibility Audit        :f8, after f7, 7d
-    Performance Baseline       :f9, after f7, 7d
-    Localization QA            :f10, after f7, 7d
-    
-    section Sprint 6: Release
-    Pre-release Full Suite     :active, f11, 2025-02-24, 14d
-    Staging Manual Testing     :f12, after f11, 7d
-    Release Candidate          :milestone, f13, 2025-03-10, 0d
-    Production Monitoring      :f14, after f13, 30d
+flowchart TD
+    subgraph Sprint_1_2_Foundation
+        F1[Unit/Integration Core] --> F2[CI Pipeline Setup]
+        F1 --> F3[Contract Tests]
+    end
+
+    subgraph Sprint_3_4_Features
+        F4[Unit/Integration Skills] --> F5[E2E Critical CUJs]
+        F4 --> F6[Clinical Regression Setup]
+    end
+
+    subgraph Sprint_5_Hardening
+        F7[Security Testing] --> F8[Accessibility Audit]
+        F7 --> F9[Performance Baseline]
+        F7 --> F10[Localization QA]
+    end
+
+    subgraph Sprint_6_Release
+        F11[Pre-release Full Suite] --> F12[Staging Manual Testing]
+        F12 --> F13[Release Candidate]
+        F13 --> F14[Production Monitoring]
+    end
+
+    Sprint_1_2_Foundation --> Sprint_3_4_Features --> Sprint_5_Hardening --> Sprint_6_Release
+
+    classDef milestone fill:#fff3e0,stroke:#ef6c00,stroke-width:2px;
+    class F13 milestone;
 ```
 
 # 4. Casos de prueba por funcionalidad (Trazabilidad)
