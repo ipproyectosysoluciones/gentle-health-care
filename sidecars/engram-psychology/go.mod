@@ -3,7 +3,9 @@ module github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psyc
 go 1.27
 
 require (
+	github.com/daulet/tokenizers v1.27.0
 	github.com/dgraph-io/badger/v4 v4.9.6
+	github.com/yalue/onnxruntime_go v1.38.1
 	golang.org/x/crypto v0.62.0
 )
 
