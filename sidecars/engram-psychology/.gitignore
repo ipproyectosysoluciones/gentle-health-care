@@ -1,0 +1,8 @@
+# Assets descargables (scripts/download-*.sh): nunca en git.
+# Slash inicial = sólo en la raíz del sidecar (no ignora internal/models/).
+/models/
+/third_party/
+/bin/
+
+# Estado local: datos clínicos cifrados y material de claves (DataDir)
+/data/
