@@ -6,11 +6,13 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/mark3labs/mcp-go/mcp"
 
 	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/embedder"
 	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/mcpserver"
+	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/models"
 	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/search"
 )
 
@@ -145,6 +147,40 @@ func TestGetExerciseHandler(t *testing.T) {
 	}
 	if r := call(t, mcpserver.ToolGetExercise, eng, map[string]any{"query": ""}); !r.IsError {
 		t.Error("get_exercise con query vacía debería marcar error")
+	}
+}
+
+func TestGetExerciseInjectsUserContext(t *testing.T) {
+	eng := newEngine(t)
+	must(t, eng.Upsert("ejer:t3", "ejercicio de respiración para la ansiedad", "ejercicio"))
+	now := time.Now()
+	must(t, eng.RecordCheckin(models.RegistroEmocional{
+		ID: "reg:t3", EmotionalState: "ansioso", EnergyLevel: 2, StressLevel: 9,
+		Tags: []string{"trabajo"}, CreatedAt: now, UpdatedAt: now,
+	}))
+	res := call(t, mcpserver.ToolGetExercise, eng, map[string]any{"query": "respiración ansiedad"})
+	if res.IsError {
+		t.Fatalf("get_exercise error: %s", resultText(t, res))
+	}
+	txt := resultText(t, res)
+	if !strings.Contains(txt, "Contexto del usuario") {
+		t.Errorf("get_exercise debería inyectar el contexto del usuario (S2): %q", txt)
+	}
+	if !strings.Contains(txt, "ansioso") {
+		t.Errorf("el contexto debería incluir el último estado: %q", txt)
+	}
+}
+
+func TestGetExerciseWithoutCheckinsNoContext(t *testing.T) {
+	eng := newEngine(t)
+	must(t, eng.Upsert("ejer:t3", "ejercicio de respiración para la ansiedad", "ejercicio"))
+	res := call(t, mcpserver.ToolGetExercise, eng, map[string]any{"query": "respiración ansiedad"})
+	if res.IsError {
+		t.Fatalf("get_exercise error: %s", resultText(t, res))
+	}
+	// Sin check-ins la salida es idéntica al comportamiento previo (byte-identical).
+	if txt := resultText(t, res); strings.Contains(txt, "Contexto del usuario") {
+		t.Errorf("sin check-ins no debería inyectarse contexto: %q", txt)
 	}
 }
 
