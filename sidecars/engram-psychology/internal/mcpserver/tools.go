@@ -112,8 +112,21 @@ func handleGetExercise(_ context.Context, eng *search.Engine, args map[string]an
 	if len(hits) == 0 {
 		return mcp.NewToolResultText("no se encontraron ejercicios o fichas para: " + query), nil
 	}
+	// Personalized prompts (S2): aggregate the last 14 days of check-ins
+	// from the encrypted store and inject the context line when present.
+	// Graceful degradation: on store error or no check-ins the output is
+	// byte-identical to the non-personalized version.
+	now := time.Now()
+	ctx := search.UserContext{}
+	if checkins, err := eng.CheckinsInRange(now.AddDate(0, 0, -14), now); err == nil {
+		ctx = search.ContextFromCheckins(checkins, 14)
+	}
 	var sb strings.Builder
 	sb.WriteString(fmt.Sprintf("%d candidato(s) para %q:\n", len(hits), query))
+	if ctx.HasData() {
+		sb.WriteString(ctx.PromptFragment())
+		sb.WriteString("\n")
+	}
 	for i, h := range hits {
 		rec, err := eng.Get(h.ID)
 		if err != nil {
