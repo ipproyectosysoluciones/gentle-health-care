@@ -106,7 +106,9 @@ func TestSeedCorpusValid(t *testing.T) {
 		if it.Category != seed.CategoryEjercicio && it.Category != seed.CategoryPsicoeducacion {
 			t.Fatalf("item %s con categoría inválida: %s", it.ID, it.Category)
 		}
-		if !strings.HasPrefix(it.ID, "ejercicio:") && it.Category != seed.CategoryEjercicio {
+		// Un ID con prefijo 'ejercicio:' debe ser de categoría ejercicio; las
+		// fichas ('ficha:') se validan en TestSeedCorpusCards.
+		if strings.HasPrefix(it.ID, "ejercicio:") && it.Category != seed.CategoryEjercicio {
 			t.Fatalf("item %s: categoría %s no coherente con el ID", it.ID, it.Category)
 		}
 	}
