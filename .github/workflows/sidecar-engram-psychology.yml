@@ -1,0 +1,62 @@
+name: Sidecar engram-psychology CI
+
+# CI dedicado al sidecar Go (Fase 1 v0.3). Se dispara sólo cuando cambian el
+# sidecar o este workflow, para no encarecer el CI del monorepo TS.
+#
+# Las pruebas unitarias/integración usan un embedder fake determinista, por
+# lo que NO requieren los assets del modelo ONNX (266 MB). Sí requieren las
+# librerías nativas (libtokenizers + libonnxruntime), que download-libs.sh
+# provee de forma idempotente.
+
+on:
+  pull_request:
+    paths:
+      - "sidecars/engram-psychology/**"
+      - ".github/workflows/sidecar-engram-psychology.yml"
+  push:
+    branches: [dev, main]
+    paths:
+      - "sidecars/engram-psychology/**"
+      - ".github/workflows/sidecar-engram-psychology.yml"
+
+concurrency:
+  group: sidecar-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  vet-test-build:
+    name: vet + test + build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sidecars/engram-psychology
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+          cache-dependency-path: sidecars/engram-psychology/go.sum
+
+      - name: Download native libs (libtokenizers + libonnxruntime)
+        run: ./scripts/download-libs.sh
+
+      - name: Vet
+        run: make vet
+
+      - name: Test
+        run: make test
+
+      - name: Build (HTTP + MCP binaries)
+        run: make build-all
+
+      - name: Upload binaries (artifact for manual inspection)
+        uses: actions/upload-artifact@v4
+        with:
+          name: engram-psychology-binaries
+          path: |
+            sidecars/engram-psychology/bin/engram-psychology
+            sidecars/engram-psychology/bin/engram-psychology-mcp
+          retention-days: 7
