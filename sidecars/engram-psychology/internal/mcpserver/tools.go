@@ -9,10 +9,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 
+	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/patterns"
 	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/search"
 )
 
@@ -142,10 +144,17 @@ func handleCompleteExercise(_ context.Context, eng *search.Engine, args map[stri
 	return mcp.NewToolResultText(fmt.Sprintf("ejercicio %q marcado como completado", id)), nil
 }
 
-func handleDetectPatterns(_ context.Context, _ *search.Engine, args map[string]any) (*mcp.CallToolResult, error) {
-	window := argInt(args, "window_days", 14)
-	return mcp.NewToolResultErrorf(
-		"detect_burnout_patterns: la detección de patrones (ventana de %d días) se implementa en la Fase 2 del plan v0.3 (S9); en la Fase 1 el endpoint /patterns y esta herramienta devuelven un gate honesto", window), nil
+func handleDetectPatterns(_ context.Context, eng *search.Engine, args map[string]any) (*mcp.CallToolResult, error) {
+	window := argInt(args, "window_days", patterns.Window14)
+	if window != patterns.Window14 && window != patterns.Window30 {
+		window = patterns.Window14
+	}
+	now := time.Now().UTC()
+	checkins, err := eng.CheckinsInRange(now.AddDate(0, 0, -window), now)
+	if err != nil {
+		return mcp.NewToolResultErrorf("detect_burnout_patterns: %v", err), nil
+	}
+	return mcp.NewToolResultJSON(patterns.Detect(checkins, window, now))
 }
 
 func firstLine(s string) string {
@@ -206,7 +215,7 @@ func toolDef(name string) mcp.Tool {
 		)
 	case ToolDetectPatterns:
 		return mcp.NewTool(name,
-			mcp.WithDescription("Detecta patrones de burnout en una ventana temporal (Fase 2; gate honesto en Fase 1)."),
+			mcp.WithDescription("Detecta patrones de burnout en una ventana temporal (14 o 30 días) a partir de los check-ins emocionales registrados."),
 			mcp.WithInteger("window_days", mcp.Description("Ventana de análisis en días (14 o 30).")),
 		)
 	}

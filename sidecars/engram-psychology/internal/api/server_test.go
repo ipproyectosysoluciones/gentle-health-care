@@ -111,20 +111,45 @@ func TestHealthReportsContract(t *testing.T) {
 	}
 }
 
-func TestWithoutEngineEndpointsAnswer503Patterns501(t *testing.T) {
+func TestWithoutEngineEndpointsAnswer503(t *testing.T) {
 	srv := newServer(t, false)
-	for _, op := range []string{"embed", "search", "upsert", "similar"} {
+	for _, op := range []string{"embed", "search", "upsert", "similar", "checkin", "patterns"} {
 		resp, _ := postJSON(t, srv, "/"+op, map[string]any{})
 		if resp.StatusCode != http.StatusServiceUnavailable {
 			t.Errorf("POST /%s status = %d, want 503", op, resp.StatusCode)
 		}
 	}
-	resp, body := postJSON(t, srv, "/patterns", map[string]any{})
-	if resp.StatusCode != http.StatusNotImplemented {
-		t.Errorf("POST /patterns status = %d, want 501", resp.StatusCode)
+}
+
+func TestCheckinAndPatternsCycle(t *testing.T) {
+	srv := newServer(t, true)
+	// Tres check-ins de alto estrés / baja energía dentro de la ventana.
+	for _, id := range []string{"reg:c1", "reg:c2", "reg:c3"} {
+		resp, body := postJSON(t, srv, "/checkin", map[string]any{
+			"id": id, "emotional_state": "agotado", "energy_level": 2, "stress_level": 9,
+		})
+		if resp.StatusCode != http.StatusOK {
+			t.Fatalf("checkin %s: %d %v", id, resp.StatusCode, body)
+		}
 	}
-	if phase, _ := body["phase"].(float64); phase != 2 {
-		t.Errorf("patterns phase = %v, want 2", body["phase"])
+	resp, body := postJSON(t, srv, "/patterns", map[string]any{"window_days": 14})
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("patterns: %d %v", resp.StatusCode, body)
+	}
+	risk, _ := body["risk_level"].(string)
+	if risk != "high" && risk != "critical" {
+		t.Errorf("risk = %s, want high/critical (estrés 9, energía 2)", risk)
+	}
+	if _, ok := body["indicators"].(map[string]any); !ok {
+		t.Error("patterns sin indicators")
+	}
+}
+
+func TestPatternsRejectsInvalidWindow(t *testing.T) {
+	srv := newServer(t, true)
+	resp, _ := postJSON(t, srv, "/patterns", map[string]any{"window_days": 7})
+	if resp.StatusCode != http.StatusBadRequest {
+		t.Errorf("window_days 7 = %d, want 400", resp.StatusCode)
 	}
 }
 

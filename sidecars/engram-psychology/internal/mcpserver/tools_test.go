@@ -168,14 +168,17 @@ func TestCompleteExerciseHandler(t *testing.T) {
 	}
 }
 
-func TestDetectPatternsHonestGate(t *testing.T) {
+func TestDetectPatternsReturnsPatronBurnout(t *testing.T) {
 	eng := newEngine(t)
+	// Sin check-ins registrados: la tool devuelve un PatronBurnout honesto
+	// (datos insuficientes), no un gate de error como en la Fase 1.
 	res := call(t, mcpserver.ToolDetectPatterns, eng, map[string]any{"window_days": 14})
-	if !res.IsError {
-		t.Fatal("detect_patterns debería ser un gate honesto (error) en Fase 1")
+	if res.IsError {
+		t.Fatalf("detect_patterns no debería ser un error de tool: %s", resultText(t, res))
 	}
-	if !strings.Contains(resultText(t, res), "Fase 2") {
-		t.Errorf("mensaje = %q (debería mencionar Fase 2)", resultText(t, res))
+	txt := resultText(t, res)
+	if !strings.Contains(txt, "risk_level") || !strings.Contains(txt, "datos_insuficientes") {
+		t.Errorf("resultado = %q (esperaba PatronBurnout con datos_insuficientes)", txt)
 	}
 }
 
