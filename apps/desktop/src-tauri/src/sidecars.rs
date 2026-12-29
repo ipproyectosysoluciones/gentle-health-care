@@ -184,8 +184,15 @@ impl SidecarManager {
 
         // engram-psychology sidecar (v0.3 Fase 3: clinical KB, hybrid search, patterns)
         let ep_data_dir = app_data_dir.join("engram-psychology");
-        std::fs::create_dir_all(&ep_data_dir)
-            .map_err(|e| SidecarError::ConfigError(e.to_string()))?;
+        // Optional sidecar: a data-dir pre-creation failure must not block the
+        // required sidecars (review R4); the sidecar creates its data dir on
+        // startup anyway.
+        if let Err(e) = std::fs::create_dir_all(&ep_data_dir) {
+            tracing::warn!(
+                "engram-psychology data dir pre-creation failed ({}); the sidecar will create it at startup",
+                e
+            );
+        }
 
         let engram_psychology = SidecarConfig {
             name: "engram-psychology".to_string(),
@@ -194,11 +201,17 @@ impl SidecarManager {
             env_vars: {
                 let mut env = HashMap::new();
                 env.insert("EP_PORT".to_string(), "7438".to_string());
+                // EP_MODEL_PATH intentionally unset: the sidecar default
+                // (./models/multilingual-e5-base) is cwd-relative and the app
+                // environment can override it (tokio inherits the parent env).
+                // Model bundling via externalBin is v0.3 Fase 4 (release).
                 env.insert("EP_DATA_DIR".to_string(), ep_data_dir.to_string_lossy().to_string());
                 env
             },
             working_dir: Some(app_data_dir.to_path_buf()),
             health_check_url: Some("http://127.0.0.1:7438/health".to_string()),
+            // ONNX model load measured ~17s in smoke tests; 60s budget.
+            // Optional: the app degrades gracefully without the sidecar.
             startup_timeout_secs: 60,
             required: false,
         };
