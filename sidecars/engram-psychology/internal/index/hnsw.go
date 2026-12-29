@@ -20,6 +20,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"sync"
 
 	hnsw "github.com/coder/hnsw"
@@ -117,6 +118,11 @@ func (v *VectorIndex) Search(vec []float32, k int) ([]Scored, error) {
 	for _, n := range nodes {
 		out = append(out, Scored{ID: n.Key, Score: 1 - hnsw.CosineDistance(vec, n.Value)})
 	}
+	// coder/hnsw no garantiza que Search devuelva los nodos ordenados por
+	// distancia. Ordenamos por score descendente (mayor similitud primero) para
+	// que Search/Similar sean deterministas y los ranks de la fusión RRF —que
+	// usan la posición— sean correctos.
+	sort.Slice(out, func(i, j int) bool { return out[i].Score > out[j].Score })
 	return out, nil
 }
 
