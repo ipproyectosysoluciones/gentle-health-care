@@ -75,6 +75,21 @@ func TestLoadSeedsExercises(t *testing.T) {
 	}
 }
 
+// TestSeedCorpusCards fija el mínimo de fichas psicoeducativas de S1 (T2).
+func TestSeedCorpusCards(t *testing.T) {
+	if len(seed.Cards) < 30 {
+		t.Fatalf("corpus de fichas = %d; S1 exige 30+", len(seed.Cards))
+	}
+	for _, c := range seed.Cards {
+		if c.Category != seed.CategoryPsicoeducacion {
+			t.Errorf("ficha %s: categoría = %q, want psicoeducacion", c.ID, c.Category)
+		}
+		if !strings.HasPrefix(c.ID, "ficha:") {
+			t.Errorf("ficha %s: el ID debe llevar el prefijo 'ficha:'", c.ID)
+		}
+	}
+}
+
 func TestSeedCorpusValid(t *testing.T) {
 	seen := map[string]bool{}
 	for _, it := range seed.All() {
