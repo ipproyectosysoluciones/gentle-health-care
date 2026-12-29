@@ -143,4 +143,14 @@ var Exercises = []Item{
 			"hablar en una reunión, probar algo nuevo). Planea cuándo y cómo la harás. " +
 			"La incomodidad elegida entrena la tolerancia y amplía la zona de confort de forma deliberada.",
 	},
+	{ID: "ejercicio:growth-05", Title: "El fracaso como dato", Category: CategoryEjercicio, Source: "original", License: LicenseOriginal,
+		Tags: []string{"growth", "fracaso", "aprendizaje"},
+		Content: "El fracaso como dato: piensa en un intento que no salió como querías. En lugar de juzgarte, trátalo como un " +
+			"experimento: ¿qué te enseñó el resultado? ¿Qué variable cambiarías la próxima vez? Extraer el aprendizaje convierte " +
+			"el revés en información accionable."},
+	{ID: "ejercicio:growth-06", Title: "Esfuerzo sobre talento", Category: CategoryEjercicio, Source: "original", License: LicenseOriginal,
+		Tags: []string{"growth", "esfuerzo", "mentalidad"},
+		Content: "Esfuerzo sobre talento: identifica un área donde confías en tu talento natural. Reescríbelo enfocándote en el " +
+			"esfuerzo: ¿cuánto has trabajado realmente en ello? Recordar que la habilidad se construye con práctica reduce la " +
+			"presión de tener que destacar sin esfuerzo."},
 }
