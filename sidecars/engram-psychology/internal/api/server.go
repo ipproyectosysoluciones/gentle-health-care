@@ -1,0 +1,180 @@
+// Package api exposes the engram-psychology REST contract. Phase 1 wires
+// /health, /embed, /search, /upsert and /similar to the hybrid engine;
+// /patterns stays an honest 501 until Phase 2 (S9).
+package api
+
+import (
+	"encoding/json"
+	"errors"
+	"io"
+	"net/http"
+	"strings"
+
+	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/embedder"
+	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/search"
+)
+
+// Version is reported by /health; overridable in tests.
+var Version = "0.3.0-phase1"
+
+// maxBodyBytes bounds request bodies (embeddings and clinical records).
+const maxBodyBytes = 2 << 20 // 2 MiB
+
+// Server carries the dependencies the HTTP handlers need. A nil Engine
+// means the model assets are absent: engine endpoints answer 503 instead
+// of pretending to work.
+type Server struct {
+	mux    *http.ServeMux
+	engine *search.Engine
+}
+
+// New builds the route table for the sidecar contract:
+// /health, /embed, /search, /upsert, /similar, /patterns.
+func New(engine *search.Engine) *Server {
+	s := &Server{mux: http.NewServeMux(), engine: engine}
+	s.mux.HandleFunc("GET /health", s.handleHealth)
+	s.mux.HandleFunc("POST /embed", s.withEngine(s.handleEmbed))
+	s.mux.HandleFunc("POST /search", s.withEngine(s.handleSearch))
+	s.mux.HandleFunc("POST /upsert", s.withEngine(s.handleUpsert))
+	s.mux.HandleFunc("POST /similar", s.withEngine(s.handleSimilar))
+	s.mux.HandleFunc("POST /patterns", s.notImplemented("patterns"))
+	return s
+}
+
+// Handler returns the root http.Handler.
+func (s *Server) Handler() http.Handler { return s.mux }
+
+// withEngine guards engine-dependent endpoints with an honest 503 when the
+// model assets are missing.
+func (s *Server) withEngine(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if s.engine == nil {
+			writeJSON(w, http.StatusServiceUnavailable, map[string]any{
+				"error":  "embedder_unavailable",
+				"detail": "assets del modelo ausentes: ejecuta scripts/download-model.sh y scripts/download-libs.sh",
+			})
+			return
+		}
+		next(w, r)
+	}
+}
+
+func (s *Server) handleHealth(w http.ResponseWriter, _ *http.Request) {
+	state := "degraded"
+	if s.engine != nil {
+		state = "ok"
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"status":    state,
+		"service":   "engram-psychology",
+		"version":   Version,
+		"endpoints": []string{"/health", "/embed", "/search", "/upsert", "/similar", "/patterns"},
+	})
+}
+
+// notImplemented keeps the contract honest until the backing engine lands.
+func (s *Server) notImplemented(op string) http.HandlerFunc {
+	return func(w http.ResponseWriter, _ *http.Request) {
+		writeJSON(w, http.StatusNotImplemented, map[string]any{
+			"error":  "not_implemented",
+			"op":     op,
+			"phase":  2,
+			"detail": "detección de patrones burnout (ventana 14/30 días) — Fase 2 del plan v0.3",
+		})
+	}
+}
+
+func (s *Server) handleEmbed(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		Kind  string   `json:"kind"`
+		Texts []string `json:"texts"`
+	}
+	if err := decode(r, &req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	kind := embedder.KindPassage
+	if strings.EqualFold(req.Kind, "query") {
+		kind = embedder.KindQuery
+	}
+	vecs, err := s.engine.Embed(kind, req.Texts)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	dim := 0
+	if len(vecs) > 0 {
+		dim = len(vecs[0])
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"dim": dim, "vectors": vecs})
+}
+
+func (s *Server) handleSearch(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		Query string `json:"query"`
+		K     int    `json:"k"`
+	}
+	if err := decode(r, &req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	hits, err := s.engine.Search(req.Query, req.K)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"results": hits, "count": len(hits)})
+}
+
+func (s *Server) handleUpsert(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		ID   string `json:"id"`
+		Text string `json:"text"`
+		Kind string `json:"kind"`
+	}
+	if err := decode(r, &req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	if err := s.engine.Upsert(req.ID, req.Text, req.Kind); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "id": req.ID})
+}
+
+func (s *Server) handleSimilar(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		ID string `json:"id"`
+		K  int    `json:"k"`
+	}
+	if err := decode(r, &req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	hits, err := s.engine.Similar(req.ID, req.K)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"results": hits, "count": len(hits)})
+}
+
+func decode(r *http.Request, dst any) error {
+	if r.Body == nil {
+		return errors.New("cuerpo JSON requerido")
+	}
+	// Limita el cuerpo; +1 byte para detectar el desborde.
+	dec := json.NewDecoder(io.LimitReader(r.Body, maxBodyBytes+1))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(dst); err != nil {
+		return err
+	}
+	return nil
+}
+
+func writeJSON(w http.ResponseWriter, code int, body any) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(code)
+	_ = json.NewEncoder(w).Encode(body)
+}
