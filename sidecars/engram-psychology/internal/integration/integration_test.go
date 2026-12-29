@@ -106,10 +106,14 @@ func TestFullStackModelToAPIToRestart(t *testing.T) {
 		}
 	}
 
-	// 5. /patterns is an honest Fase 2 gate.
-	resp, _ = post(t, srv, "/patterns", map[string]any{"window_days": 14})
-	if resp.StatusCode != http.StatusNotImplemented {
-		t.Fatalf("patterns status = %d, want 501", resp.StatusCode)
+	// 5. /patterns runs burnout detection over check-ins (Fase 2 T4). With no
+	// check-ins in the window it returns an honest insufficient-data result.
+	resp, body = post(t, srv, "/patterns", map[string]any{"window_days": 14})
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("patterns status = %d, want 200", resp.StatusCode)
+	}
+	if risk, _ := body["risk_level"].(string); risk == "" {
+		t.Error("patterns sin risk_level")
 	}
 
 	// 6. Close and reopen: the encrypted store + indexes must survive.

@@ -8,12 +8,15 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
+	"strings"
 	"sync"
 	"time"
 
 	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/embedder"
 	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/index"
 	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/keys"
+	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/models"
 	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/store"
 )
 
@@ -212,6 +215,53 @@ func (e *Engine) Delete(id string) error {
 	}
 	_ = e.lex.Delete(id)
 	return e.vec.Save(e.dir)
+}
+
+// checkinPrefix namespaces structured emotional check-ins in the store,
+// separate from the knowledge-base records (which are indexed for search).
+const checkinPrefix = "checkin:"
+
+// RecordCheckin stores a structured emotional check-in for time-window
+// analysis (Fase 2 T4). Check-ins are the user's private emotional history:
+// they are persisted encrypted but NOT indexed in the vector/lexical search
+// (those indexes are for knowledge-base content, not personal emotional data).
+func (e *Engine) RecordCheckin(rec models.RegistroEmocional) error {
+	if err := rec.Validate(); err != nil {
+		return err
+	}
+	data, err := json.Marshal(rec)
+	if err != nil {
+		return fmt.Errorf("record checkin %s: marshal: %w", rec.ID, err)
+	}
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.st.Put(checkinPrefix+rec.ID, data)
+}
+
+// CheckinsInRange returns the structured check-ins recorded within
+// [start, end], sorted by creation time. Used by burnout-pattern detection.
+func (e *Engine) CheckinsInRange(start, end time.Time) ([]models.RegistroEmocional, error) {
+	var out []models.RegistroEmocional
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	err := e.st.List(func(id string, value []byte) error {
+		if !strings.HasPrefix(id, checkinPrefix) {
+			return nil
+		}
+		var rec models.RegistroEmocional
+		if err := json.Unmarshal(value, &rec); err != nil {
+			return nil // not a check-in (or corrupt); skip
+		}
+		if !rec.CreatedAt.Before(start) && !rec.CreatedAt.After(end) {
+			out = append(out, rec)
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("checkins in range: %w", err)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].CreatedAt.Before(out[j].CreatedAt) })
+	return out, nil
 }
 
 // Embed exposes the embedder for the /embed endpoint (requires embedder).

@@ -1,6 +1,7 @@
-// Package api exposes the engram-psychology REST contract. Phase 1 wires
-// /health, /embed, /search, /upsert and /similar to the hybrid engine;
-// /patterns stays an honest 501 until Phase 2 (S9).
+// Package api exposes the engram-psychology REST contract. It wires
+// /health, /embed, /search, /upsert and /similar to the hybrid engine, and
+// (Fase 2) /checkin and /patterns for emotional history capture and
+// burnout-pattern detection.
 package api
 
 import (
@@ -9,8 +10,11 @@ import (
 	"io"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/embedder"
+	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/models"
+	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/patterns"
 	"github.com/ipproyectosysoluciones/gentle-health-care/sidecars/engram-psychology/internal/search"
 )
 
@@ -37,7 +41,8 @@ func New(engine *search.Engine) *Server {
 	s.mux.HandleFunc("POST /search", s.withEngine(s.handleSearch))
 	s.mux.HandleFunc("POST /upsert", s.withEngine(s.handleUpsert))
 	s.mux.HandleFunc("POST /similar", s.withEngine(s.handleSimilar))
-	s.mux.HandleFunc("POST /patterns", s.notImplemented("patterns"))
+	s.mux.HandleFunc("POST /checkin", s.withEngine(s.handleCheckin))
+	s.mux.HandleFunc("POST /patterns", s.withEngine(s.handlePatterns))
 	return s
 }
 
@@ -72,16 +77,51 @@ func (s *Server) handleHealth(w http.ResponseWriter, _ *http.Request) {
 	})
 }
 
-// notImplemented keeps the contract honest until the backing engine lands.
-func (s *Server) notImplemented(op string) http.HandlerFunc {
-	return func(w http.ResponseWriter, _ *http.Request) {
-		writeJSON(w, http.StatusNotImplemented, map[string]any{
-			"error":  "not_implemented",
-			"op":     op,
-			"phase":  2,
-			"detail": "detección de patrones burnout (ventana 14/30 días) — Fase 2 del plan v0.3",
-		})
+// handleCheckin records a structured emotional check-in (Fase 2 T4) for
+// time-window pattern analysis. Timestamps are set server-side when absent.
+func (s *Server) handleCheckin(w http.ResponseWriter, r *http.Request) {
+	var rec models.RegistroEmocional
+	if err := decode(r, &rec); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
 	}
+	if rec.CreatedAt.IsZero() {
+		rec.CreatedAt = time.Now().UTC()
+	}
+	rec.UpdatedAt = rec.CreatedAt
+	if err := s.engine.RecordCheckin(rec); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "id": rec.ID})
+}
+
+// handlePatterns runs burnout-pattern detection over the trailing window
+// (14 or 30 days) and returns the PatronBurnout (Fase 2 T4; replaces the
+// Phase 1 501 stub).
+func (s *Server) handlePatterns(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		WindowDays int `json:"window_days"`
+	}
+	if err := decode(r, &req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	window := req.WindowDays
+	if window == 0 {
+		window = patterns.Window14
+	}
+	if window != patterns.Window14 && window != patterns.Window30 {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "window_days debe ser 14 o 30"})
+		return
+	}
+	now := time.Now().UTC()
+	checkins, err := s.engine.CheckinsInRange(now.AddDate(0, 0, -window), now)
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, patterns.Detect(checkins, window, now))
 }
 
 func (s *Server) handleEmbed(w http.ResponseWriter, r *http.Request) {
