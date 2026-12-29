@@ -1,4 +1,4 @@
-//! Sidecar management for PostgreSQL, Ollama, and Engram
+//! Sidecar management for PostgreSQL, Ollama, Engram, and engram-psychology
 
 use crate::error::{AppError, SidecarError, Result};
 use serde::{Deserialize, Serialize};
@@ -95,12 +95,26 @@ impl SidecarManager {
 
         self.app_data_dir = Some(app_data_dir.clone());
 
+        for config in Self::build_sidecar_configs(&app_data_dir)? {
+            self.register(config);
+        }
+
+        Ok(())
+    }
+
+    /// Build the sidecar configurations for the given app data directory.
+    ///
+    /// Creates each sidecar's data directory as a side effect and returns the
+    /// configs in startup order. Extracted from `initialize` so the contracts
+    /// (ports, health checks, data dirs, required flags) are unit-testable
+    /// without a Tauri runtime.
+    fn build_sidecar_configs(app_data_dir: &Path) -> Result<Vec<SidecarConfig>> {
         // PostgreSQL sidecar
         let pg_data_dir = app_data_dir.join("postgresql");
         std::fs::create_dir_all(&pg_data_dir)
             .map_err(|e| SidecarError::ConfigError(e.to_string()))?;
 
-        self.register(SidecarConfig {
+        let postgresql = SidecarConfig {
             name: "postgresql".to_string(),
             binary_name: if cfg!(windows) { "postgres.exe" } else { "postgres" }.to_string(),
             args: vec![
@@ -120,18 +134,18 @@ impl SidecarManager {
                 env.insert("PGDATA".to_string(), pg_data_dir.to_string_lossy().to_string());
                 env
             },
-            working_dir: Some(app_data_dir.clone()),
+            working_dir: Some(app_data_dir.to_path_buf()),
             health_check_url: Some("postgresql://localhost:5432".to_string()),
             startup_timeout_secs: 30,
             required: true,
-        });
+        };
 
         // Ollama sidecar
         let ollama_data_dir = app_data_dir.join("ollama");
         std::fs::create_dir_all(&ollama_data_dir)
             .map_err(|e| SidecarError::ConfigError(e.to_string()))?;
 
-        self.register(SidecarConfig {
+        let ollama = SidecarConfig {
             name: "ollama".to_string(),
             binary_name: if cfg!(windows) { "ollama.exe" } else { "ollama" }.to_string(),
             args: vec!["serve".to_string()],
@@ -141,18 +155,18 @@ impl SidecarManager {
                 env.insert("OLLAMA_MODELS".to_string(), ollama_data_dir.to_string_lossy().to_string());
                 env
             },
-            working_dir: Some(app_data_dir.clone()),
+            working_dir: Some(app_data_dir.to_path_buf()),
             health_check_url: Some("http://127.0.0.1:11434/api/version".to_string()),
             startup_timeout_secs: 60,
             required: true,
-        });
+        };
 
         // Engram sidecar
         let engram_data_dir = app_data_dir.join("engram");
         std::fs::create_dir_all(&engram_data_dir)
             .map_err(|e| SidecarError::ConfigError(e.to_string()))?;
 
-        self.register(SidecarConfig {
+        let engram = SidecarConfig {
             name: "engram".to_string(),
             binary_name: if cfg!(windows) { "engram.exe" } else { "engram" }.to_string(),
             args: vec!["serve".to_string()],
@@ -162,13 +176,47 @@ impl SidecarManager {
                 env.insert("ENGRAM_BIND".to_string(), "127.0.0.1:7777".to_string());
                 env
             },
-            working_dir: Some(app_data_dir.clone()),
+            working_dir: Some(app_data_dir.to_path_buf()),
             health_check_url: Some("http://127.0.0.1:7777/health".to_string()),
             startup_timeout_secs: 30,
             required: false, // Optional for now
-        });
+        };
 
-        Ok(())
+        // engram-psychology sidecar (v0.3 Fase 3: clinical KB, hybrid search, patterns)
+        let ep_data_dir = app_data_dir.join("engram-psychology");
+        // Optional sidecar: a data-dir pre-creation failure must not block the
+        // required sidecars (review R4); the sidecar creates its data dir on
+        // startup anyway.
+        if let Err(e) = std::fs::create_dir_all(&ep_data_dir) {
+            tracing::warn!(
+                "engram-psychology data dir pre-creation failed ({}); the sidecar will create it at startup",
+                e
+            );
+        }
+
+        let engram_psychology = SidecarConfig {
+            name: "engram-psychology".to_string(),
+            binary_name: if cfg!(windows) { "engram-psychology.exe" } else { "engram-psychology" }.to_string(),
+            args: Vec::new(),
+            env_vars: {
+                let mut env = HashMap::new();
+                env.insert("EP_PORT".to_string(), "7438".to_string());
+                // EP_MODEL_PATH intentionally unset: the sidecar default
+                // (./models/multilingual-e5-base) is cwd-relative and the app
+                // environment can override it (tokio inherits the parent env).
+                // Model bundling via externalBin is v0.3 Fase 4 (release).
+                env.insert("EP_DATA_DIR".to_string(), ep_data_dir.to_string_lossy().to_string());
+                env
+            },
+            working_dir: Some(app_data_dir.to_path_buf()),
+            health_check_url: Some("http://127.0.0.1:7438/health".to_string()),
+            // ONNX model load measured ~17s in smoke tests; 60s budget.
+            // Optional: the app degrades gracefully without the sidecar.
+            startup_timeout_secs: 60,
+            required: false,
+        };
+
+        Ok(vec![postgresql, ollama, engram, engram_psychology])
     }
 
     /// Register a sidecar configuration
@@ -416,5 +464,103 @@ impl SidecarManager {
 impl Default for SidecarManager {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn temp_app_data_dir(test_name: &str) -> PathBuf {
+        let dir = std::env::temp_dir()
+            .join("gentle-health-care-sidecar-tests")
+            .join(test_name);
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("create temp app data dir");
+        dir
+    }
+
+    fn config_named<'a>(configs: &'a [SidecarConfig], name: &str) -> Option<&'a SidecarConfig> {
+        configs.iter().find(|c| c.name == name)
+    }
+
+    #[test]
+    fn preserves_existing_sidecar_configs() {
+        let dir = temp_app_data_dir("preserve-existing");
+        let configs = SidecarManager::build_sidecar_configs(&dir).expect("configs build");
+
+        let pg = config_named(&configs, "postgresql").expect("postgresql registered");
+        assert_eq!(
+            pg.binary_name,
+            if cfg!(windows) { "postgres.exe" } else { "postgres" }
+        );
+        assert!(
+            pg.args.iter().any(|a| a == "port=5432"),
+            "postgres listens on 5432"
+        );
+        assert_eq!(
+            pg.env_vars.get("PGDATA").map(|p| p.ends_with("postgresql")),
+            Some(true)
+        );
+        assert_eq!(
+            pg.health_check_url.as_deref(),
+            Some("postgresql://localhost:5432")
+        );
+        assert_eq!(pg.startup_timeout_secs, 30);
+        assert!(pg.required);
+        assert_eq!(pg.working_dir.as_deref(), Some(dir.as_path()));
+
+        let ollama = config_named(&configs, "ollama").expect("ollama registered");
+        assert_eq!(ollama.args, vec!["serve".to_string()]);
+        assert_eq!(
+            ollama.env_vars.get("OLLAMA_HOST").map(String::as_str),
+            Some("127.0.0.1:11434")
+        );
+        assert_eq!(
+            ollama.health_check_url.as_deref(),
+            Some("http://127.0.0.1:11434/api/version")
+        );
+        assert_eq!(ollama.startup_timeout_secs, 60);
+        assert!(ollama.required);
+
+        let engram = config_named(&configs, "engram").expect("engram registered");
+        assert_eq!(engram.args, vec!["serve".to_string()]);
+        assert_eq!(
+            engram.env_vars.get("ENGRAM_BIND").map(String::as_str),
+            Some("127.0.0.1:7777")
+        );
+        assert_eq!(
+            engram.health_check_url.as_deref(),
+            Some("http://127.0.0.1:7777/health")
+        );
+        assert!(!engram.required, "engram upstream stays optional");
+    }
+
+    #[test]
+    fn registers_engram_psychology_sidecar() {
+        let dir = temp_app_data_dir("engram-psychology");
+        let configs = SidecarManager::build_sidecar_configs(&dir).expect("configs build");
+        assert_eq!(configs.len(), 4, "three legacy sidecars plus engram-psychology");
+
+        let ep = config_named(&configs, "engram-psychology")
+            .expect("engram-psychology registered");
+        assert_eq!(
+            ep.binary_name,
+            if cfg!(windows) { "engram-psychology.exe" } else { "engram-psychology" }
+        );
+        assert!(ep.args.is_empty(), "config comes from env vars, no CLI args");
+        assert_eq!(ep.env_vars.get("EP_PORT").map(String::as_str), Some("7438"));
+        let data_dir = ep.env_vars.get("EP_DATA_DIR").expect("EP_DATA_DIR set");
+        assert!(data_dir.ends_with("engram-psychology"));
+        assert!(Path::new(data_dir).is_dir(), "data dir created at startup");
+        assert_eq!(
+            ep.health_check_url.as_deref(),
+            Some("http://127.0.0.1:7438/health")
+        );
+        assert_eq!(
+            ep.startup_timeout_secs, 60,
+            "ONNX model load needs a generous budget"
+        );
+        assert!(!ep.required, "app degrades gracefully without the clinical sidecar");
     }
 }
