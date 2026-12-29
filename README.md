@@ -78,10 +78,9 @@ graph TB
     end
     
     subgraph LocalInfra["Local Infrastructure (Sidecars)"]
-        PG[(PostgreSQL 16 + pgcrypto)]
+        PSY[engram-psychology sidecar\nBadgerDB cifrado + HNSW + BM25]
         OLLAMA[Ollama LLM Local]
         ENGRAM[Engram Memory]
-        VECTOR[sqlite-vec / pgvector]
     end
     
     subgraph Knowledge["Knowledge Layer"]
@@ -95,18 +94,18 @@ graph TB
     UI --> REFLECT
     UI --> CRISIS
     
-    CONV --> PG
+    CONV --> PSY
     CONV --> OLLAMA
     CONV --> ENGRAM
     CONV --> RAG
     
-    PAUSE --> PG
-    CHECK --> PG
-    REFLECT --> PG
-    CRISIS --> PG
+    PAUSE --> PSY
+    CHECK --> PSY
+    REFLECT --> PSY
+    CRISIS --> PSY
     
     RAG --> DOCS
-    RAG --> VECTOR
+    RAG --> PSY
     
     style Client fill:#1A1218,stroke:#F095C8,stroke-width:2px
     style LocalInfra fill:#1A1218,stroke:#D7A0B8,stroke-width:2px
@@ -238,7 +237,7 @@ docs/
 |-------|------------|-----|
 | **Runtime** | Tauri v2 (Rust) + Bun | Native binary, small, secure, sidecar support |
 | **Frontend** | React 18 + Tailwind CSS 4 | Declarative, design system, tree-shaking |
-| **Database** | PostgreSQL 16 + pgvector | ACID, relational + vectors, pgcrypto |
+| **Database** | engram-psychology sidecar (BadgerDB + HNSW + BM25) | KV embebido cifrado AES-256-GCM, búsqueda híbrida vector+léxico, local-first |
 | **LLM Local** | Ollama (Llama 3.2, Phi-3, Mistral GGUF) | Zero API keys, runs offline, quantized |
 | **Memory** | Engram | Episodic memory, local-first, portable |
 | **NLU** | ONNX Runtime + DistilBERT (INT8) | < 50 MB, on-device intent classification |
@@ -253,7 +252,7 @@ docs/
 |-----------|----------------|
 | **Local-first** | Zero emotional data leaves device; sidecars only bind `127.0.0.1` |
 | **No diagnosis / No prescription** | Hard-coded in Safety Agent + Dialog Manager templates |
-| **Privacy by design** | pgcrypto column encryption, PII scrubber on telemetry, granular consent |
+| **Privacy by design** | BadgerDB AES-256-GCM en reposo (clave keyfile-0600 / Argon2id), PII scrubber on telemetry, granular consent |
 | **Evidence-based** | Every capsule cites source (CBT, ACT, MSC, MBCT, DBT, Positive Psych) |
 | **Accessibility first** | WCAG 2.2 AA tokens, keyboard nav, screen readers, reduced motion |
 | **Clinical safety** | 4-level risk assessment, local crisis resources, follow-up automation |
