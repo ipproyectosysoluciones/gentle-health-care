@@ -95,8 +95,9 @@ func TestSeedCorpusValid(t *testing.T) {
 			t.Fatalf("item %s: categoría %s no coherente con el ID", it.ID, it.Category)
 		}
 	}
-	if len(seed.Exercises) == 0 {
-		t.Fatal("no hay ejercicios sembrados")
+	// S1 exige un corpus mínimo de 50 ejercicios validados.
+	if len(seed.Exercises) < 50 {
+		t.Fatalf("corpus de ejercicios = %d; S1 exige 50+", len(seed.Exercises))
 	}
 	// Las cuatro categorías de ejercicio deben estar presentes.
 	cats := map[string]int{}
