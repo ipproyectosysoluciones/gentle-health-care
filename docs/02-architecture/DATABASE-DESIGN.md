@@ -28,13 +28,15 @@ El presente documento es una derivación del Paper Fundacional (Sección 9.3) y 
 
 # 2. Alcance
 
-- PostgreSQL: datos sensibles, registros emocionales, consentimientos, configuración de protocolos, retenciones y actividades de bienestar.
+- Sidecar engram-psychology (BadgerDB cifrado): datos sensibles, registros emocionales, consentimientos, configuración de protocolos, retenciones y actividades de bienestar.
 - Engram: preferencias y recuerdos no clínicos autorizados.
 - Registros clínicos futuros: tratamiento y separación adicionales.
 
 # 3. Modelo de datos
 
-## 3.1. Almacenamiento sensible en PostgreSQL
+## 3.1. Almacenamiento sensible en el sidecar engram-psychology (BadgerDB)
+
+En v0.3 el almacenamiento sensible ya no es relacional: **PostgreSQL fue eliminado**. Los registros clínicos se persisten como **documentos KV cifrados (AES-256-GCM)** en BadgerDB dentro del sidecar `engram-psychology`, organizados en cuatro modelos clínicos: `RegistroEmocional`, `EjercicioPsicologico`, `PatronBurnout` y `ConocimientoPsicoeducativo`. La búsqueda híbrida combina índices **HNSW** (vectorial, embeddings multilingual-e5-base) y **BM25** (léxico, analizador español) con fusión RRF. Las entidades que se detallan a continuación se conservan como **diccionario de datos lógico**; su persistencia física es KV (un documento por registro), no tablas relacionales.
 
 ### 3.1.1. PerfilLocal
 
@@ -121,6 +123,8 @@ Engram no recibirá automáticamente historias clínicas, transcripciones sensib
 
 # 4. Esquema lógico
 
+> En v0.3 la persistencia física es KV (BadgerDB); el diagrama siguiente representa la vista lógica de las entidades y sus relaciones, no tablas relacionales.
+
 ```mermaid
 flowchart TD
     A[PerfilLocal unico] --> B[Consentimientos]
@@ -136,12 +140,12 @@ flowchart TD
 # 5. Políticas de retención y eliminación
 
 - La retención será configurable por el usuario.
-- La eliminación integral deberá contemplar PostgreSQL, Engram, archivos locales y respaldos.
+- La eliminación integral deberá contemplar el sidecar engram-psychology (BadgerDB), Engram, archivos locales y respaldos.
 - La exportación deberá utilizar un formato documentado.
 
 # 6. Seguridad de los datos
 
-- Cifrado de bases de datos y respaldos.
+- Cifrado en reposo AES-256-GCM de BadgerDB y respaldos (clave keyfile-0600 o derivada Argon2id).
 - Control de acceso.
 - Minimización de datos.
 - No registrar contenido emocional en logs técnicos.
@@ -153,4 +157,4 @@ flowchart TD
 
 ---
 
-**Fin del Database Design v0.2 — Borrador para revisión.**
+**Fin del Database Design v0.3.**

@@ -456,6 +456,8 @@ async fn psychology_get_exercise(tipo: String, user_id: String, contexto: String
 
 ## Plan de Implementación (Fases)
 
+> **Estado de implementación (2026-12):** la **Fase 1 está completada**. El sidecar `engram-psychology` está implementado en Go —embedder ONNX multilingual-e5-base (int8 local / fp32 VPS), índices HNSW + BM25 con fusión RRF, BadgerDB cifrado AES-256-GCM (clave híbrida keyfile-0600 / Argon2id), API REST en `:7438` y servidor MCP stdio con 6 herramientas clínicas— sobre 4 modelos de dominio (RegistroEmocional, EjercicioPsicologico, PatronBurnout, ConocimientoPsicoeducativo). Entregado en 12 slices revisables (PRs #282–#293, milestone *v0.3 Fase 1*). Las Fases 2–4 permanecen planeadas.
+
 ### Fase 1: Sidecar `engram-psychology` Core (Semanas 1-3)
 
 | Semana | Entregable |
