@@ -51,7 +51,12 @@
 			"allowlist": [
 				{ "name": "postgres", "cmd": "postgres", "args": true },
 				{ "name": "ollama", "cmd": "ollama", "args": true },
-				{ "name": "engram", "cmd": "engram", "args": true }
+				{ "name": "engram", "cmd": "engram", "args": true },
+				{
+					"name": "engram-psychology",
+					"cmd": "engram-psychology",
+					"args": true
+				}
 			]
 		}
 	}

@@ -1,7 +1,7 @@
 //! Gentle Health Care - Tauri Backend
 //!
 //! Local-first emotional accompaniment app for tech professionals.
-//! Manages sidecars (PostgreSQL, Ollama, Engram) and exposes Tauri commands.
+//! Manages sidecars (PostgreSQL, Ollama, Engram, engram-psychology) and exposes Tauri commands.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
