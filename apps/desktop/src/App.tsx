@@ -42,6 +42,11 @@ const ReflectionsPage = lazy(() =>
 		default: m.ReflectionsPage,
 	})),
 );
+const EmotionalTimeline = lazy(() =>
+	import("./pages/EmotionalTimeline").then((m) => ({
+		default: m.EmotionalTimeline,
+	})),
+);
 
 // ============================================
 // Layout Components
@@ -63,6 +68,7 @@ function Sidebar() {
 					label="Acompañamiento"
 				/>
 				<NavItem to="/burnout" icon={<ShieldIcon />} label="Burnout" />
+				<NavItem to="/timeline" icon={<HeartIcon />} label="Timeline" />
 				<NavItem to="/voice" icon={<MicIcon />} label="Voz" />
 				<NavItem to="/settings" icon={<SettingsIcon />} label="Configuración" />
 			</nav>
@@ -226,6 +232,19 @@ const MicIcon = () => (
 	</svg>
 );
 
+const HeartIcon = () => (
+	<svg
+		width="20"
+		height="20"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth="2"
+		aria-hidden="true"
+	>
+		<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+	</svg>
+);
 const SettingsIcon = () => (
 	<svg
 		width="20"
@@ -278,6 +297,7 @@ function AppRoutes() {
 			<Route path="/tracking" element={<StressMonitorPage />} />
 			<Route path="/breaks" element={<BreaksPage />} />
 			<Route path="/burnout" element={<BurnoutPage />} />
+			<Route path="/timeline" element={<EmotionalTimeline />} />
 			<Route path="/companion" element={<CompanionPage />} />
 			<Route path="/voice" element={<CompanionPage />} />
 			<Route path="/exercises" element={<ExercisesPage />} />
