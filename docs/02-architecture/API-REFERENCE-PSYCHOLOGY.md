@@ -481,3 +481,6 @@ Todos los cambios en los endpoints psychology deben:
 **Propietario:** architecture-team | IP Proyectos y Soluciones  
 **Revisado por:** @lordastaroth (reviewer of record)  
 **Próxima revisión:** Post-release v0.3.0 o ante cambios significativos en endpoints
+---
+
+*Fin del documento API-REFERENCE-PSYCHOLOGY v0.3.0*
