@@ -77,7 +77,7 @@ func TestUpsertGetRoundTrip(t *testing.T) {
 	if rec.ID != "reg:1" || rec.Kind != "registro" || rec.Text != recFraude {
 		t.Fatalf("record = %+v", rec)
 	}
-	if rec.CreatedAt.IsZero() || rec.UpdatedAt.IsZero() {
+	if rec.CreatedAt.IsZero() || rec.ActualizadoEn.IsZero() {
 		t.Fatal("timestamps vacíos")
 	}
 	if _, err := e.Get("no-existe"); err == nil {
