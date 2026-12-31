@@ -362,3 +362,44 @@ pub async fn psychology_get_exercise(
     Ok(get_exercise_rpc(&wire))
 }
 
+/// Mark an exercise as completed with the user's response.
+#[tauri::command]
+pub async fn psychology_complete(
+    id: String,
+    response: Option<String>,
+) -> Result<PsychologyCompleteResponse> {
+    let body = json!({
+        "ejercicio_id": id,
+        "respuesta": response.unwrap_or_default(),
+    });
+    let wire: WireCompleteResponse = ep_post(&ep_base_url(), "/complete_exercise", &body).await?;
+    Ok(PsychologyCompleteResponse {
+        tok: wire.tok,
+        id: wire.id,
+    })
+}
+
+/// Detect burnout patterns over the trailing window (14 or 30 days).
+#[tauri::command]
+pub async fn psychology_patterns(window_days: Option<i32>) -> Result<PsychologyPatternsResponse> {
+    let body = json!({ "window_days": window_days.unwrap_or(EP_DEFAULT_PATTERNS_WINDOW) });
+    let patterns: WirePatterns = ep_post(&ep_base_url(), "/patterns", &body).await?;
+    Ok(PsychologyPatternsResponse {
+        result: patterns_summary(&patterns),
+    })
+}
+
+/// Record an emotional check-in in the sidecar (pattern analysis source).
+#[tauri::command]
+pub async fn psychology_checkin(
+    input: PsychologyCheckinInput,
+) -> Result<PsychologyCheckinResponse> {
+    let id = uuid::Uuid::new_v4().to_string();
+    let body = serde_json::to_value(checkin_wire(&input, &id))?;
+    let wire: WireCheckinResponse = ep_post(&ep_base_url(), "/checkin", &body).await?;
+    Ok(PsychologyCheckinResponse {
+        ok: wire.ok,
+        id: wire.id,
+    })
+}
+
