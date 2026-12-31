@@ -353,3 +353,7 @@ interface PatternsInput {
 
 ---
 
+
+---
+
+*Fin del documento API-REFERENCE-PSYCHOLOGY v0.3.0 (parte 1/2)*
