@@ -1,3 +1,11 @@
+---
+title: Separacion Memoria Contexto Datos Sensibles
+owner: architecture-team
+sources:
+  - docs/02-architecture/adr/ADR-002-separacion-memoria-contexto-datos-sensibles.md
+verified: 2df65ed
+status: current
+---
 # ADR-002: Separación de memoria contextual y datos sensibles
 
 **Estado:** Aprobado

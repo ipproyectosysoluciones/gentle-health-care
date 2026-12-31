@@ -1,3 +1,11 @@
+---
+title: Rag Licencias Verificadas
+owner: architecture-team
+sources:
+  - docs/02-architecture/adr/ADR-005-rag-licencias-verificadas.md
+verified: 2df65ed
+status: current
+---
 # ADR-005: RAG local con licencias verificadas
 
 **Estado:** Aprobado

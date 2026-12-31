@@ -1,9 +1,36 @@
+---
+title: UX UI SPECIFICATION
+owner: ux-team
+sources:
+  - apps/desktop/src/BurnoutPrevention.tsx
+  - apps/desktop/src/BurnoutNavItem.tsx
+  - apps/desktop/src/BurnoutIndicator.tsx
+  - apps/desktop/src/BurnoutRiskGauge.tsx
+  - apps/desktop/src/BurnoutAction.tsx
+  - apps/desktop/src/icons.tsx
+verified: 2df65ed
+status: current
+---
+---
+title: UX/UI Specification
+owner: 06 Experience-team
+sources:
+  - apps/desktop/src/BurnoutPrevention.tsx
+  - apps/desktop/src/BurnoutNavItem.tsx
+  - apps/desktop/src/BurnoutIndicator.tsx
+  - apps/desktop/src/BurnoutRiskGauge.tsx
+  - apps/desktop/src/BurnoutAction.tsx
+  - apps/desktop/src/icons.tsx
+verified: 2df65ed
+status: current
+---
+
 # GENTLE HEALTH CARE
 
 ## UX/UI Specification (Especificación UX/UI)
 
-**Versión:** 0.2  
-**Estado:** Borrador de especificación UX/UI para revisión  
+**Versión:** 0.3  
+**Estado:** Actualizado con componentes de Burnout Prevention  
 **Documento de referencia:** Paper Fundacional v0.2 / PRD v0.2  
 **Producto:** Gentle Health Care  
 **Lema:** The human side of technology.  
@@ -139,6 +166,40 @@ graph TD
 | Datos | Ver uso almacenamiento, Backup cifrado (opcional), Borrar todo (irreversible) |
 | Seguridad | Plan de seguridad personal, Recursos locales, Modo crisis |
 | Ayuda | FAQ, Contacto, Versión, Licencias |
+
+## 4.10. Monitor de Estrés / Burnout Prevention (Desktop)
+
+> Inferred: Implemented in `apps/desktop/src/BurnoutPrevention.tsx` and related components.
+
+## 4.10. Monitor de Estrés / Burnout Prevention (Desktop)
+
+> Inferred: Implemented in `apps/desktop/src/BurnoutPrevention.tsx` and related components.
+
+- **Ruta**: `/burnout` (accesible desde sidebar)
+- **Layout**: Sidebar fija (280px) + área principal con topbar
+- **Topbar**: Título "Monitor de Estrés", botón tema (`ThemeIcon`), botón notificaciones (`BellIcon`), avatar usuario
+- **Sección principal** (`BurnoutRiskGauge`): Gauge SVG circular 240×240px con nivel de riesgo (0-100%)
+  - Código de color: Verde `--accent-green` (<30%), Ámbar `--accent-amber` (30-69%), Rosa `--accent-rose` (≥70%)
+  - Etiqueta de riesgo: "Riesgo Bajo", "Riesgo Moderado", "Riesgo Alto"
+  - Animación: `stroke-dashoffset` con `useRef` + `useEffect`, transición 300ms
+  - Accesibilidad: `role="img"` + `aria-label`, texto dentro del SVG (porcentaje + etiqueta)
+- **Indicadores** (grid 3 columnas, responsive `minmax(280px, 1fr)`):
+  - Estrés sostenido (ámbar `--accent-amber`): 68% — estrés mantenido en el tiempo
+  - Recuperación (verde `--accent-green`): 72% — capacidad de recuperación entre jornadas
+  - Carga laboral (rosa `--accent-rose`): 78% — intensidad y volumen de trabajo actual
+  - Cada tarjeta (`BurnoutIndicator`): icono SVG en badge 40px, nombre, valor %, barra progreso 6px, descripción
+- **Acciones** (grid 2+ columnas, responsive `minmax(260px, 1fr)`):
+  - Programar pausas (primaria, `--accent-calm-light`): ⏸️ Micro-pausas cada 90 min
+  - Respiración guiada (primaria, `--accent-calm-light`): 🧘 Ejercicios 3 min
+  - Hablar con Gentle (secundaria, `--bg-primary`): 💬 Chat con asistente
+  - Ver informe detallado (secundaria, `--bg-primary`): 📊 Tendencias y recomendaciones
+  - Cada botón (`BurnoutAction`): icono emoji 40px, nombre, descripción, hover transition 0.2s
+- **Sidebar**: 7 items navegación usando `NavItem` de `icons.tsx` (compartido)
+  - Inicio (`HomeIcon`), Seguimiento (`ChartIcon`), Pausas activo (`ClockIcon`), Acompañamiento (`MessageIcon`), Burnout (`ShieldIcon`), Voz (`MicIcon`), Configuración (`SettingsIcon`)
+  - `minHeight: 44px`, `active` variant con `--accent-calm` + `--accent-calm-light`
+- **Accesibilidad**: ARIA labels en navegación, `aria-hidden="true"` en iconos decorativos, gauge `role="img"`, contraste semántico 4.5:1
+- **Responsive**: Desktop (>1024px) sidebar fija; Tablet (640-1024px) side drawer; Mobile (<640px) bottom nav (4 items)
+- **Patrones**: Estilos inline con design tokens (`var(--space-*)`, `var(--radius-*)`, `var(--accent-*)`), componentes ≤400 líneas
 
 # 5. Estados y manejo de errores
 

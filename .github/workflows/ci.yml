@@ -1,0 +1,205 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '20'
+  BUN_VERSION: '1.1.38'
+
+jobs:
+  # ──────────────────────────────────────────────────────────────
+  # Lint + Typecheck (fast, runs first)
+  # ──────────────────────────────────────────────────────────────
+  lint-typecheck:
+    name: ci/lint-typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Biome lint
+        run: bunx biome check --error-on-warnings .
+
+      - name: TypeScript typecheck
+        run: |
+          if find . -name "*.ts" -o -name "*.tsx" | grep -qv node_modules; then
+            bunx tsc --noEmit --project tsconfig.base.json
+          else
+            echo "No TypeScript files found, skipping typecheck"
+            exit 0
+          fi
+
+  # ──────────────────────────────────────────────────────────────
+  # Unit Tests
+  # ──────────────────────────────────────────────────────────────
+  unit-tests:
+    name: ci/unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Unit tests
+        run: bun test --run --coverage
+
+  # ──────────────────────────────────────────────────────────────
+  # Documentation Validation
+  # ──────────────────────────────────────────────────────────────
+  docs-validation:
+    name: ci/docs-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate docs format (Paper/PRD contract)
+        run: |
+          # Check all .md files in docs/ have required metadata
+          for f in docs/**/*.md; do
+            echo "Validating $f..."
+            # Required metadata fields
+            for field in "Versión" "Estado" "Documento de referencia" "Producto" "Lema" "Autor"; do
+              if ! grep -qiF "$field" "$f"; then
+                # Special case: PAPER.md uses table format
+                if [[ "$f" == "docs/00-foundation/PAPER.md" ]]; then
+                  if [[ "$field" == "Documento de referencia" ]]; then
+                    if grep -qiF "Documento" "$f"; then
+                      continue
+                    fi
+                  fi
+                  if [[ "$field" == "Lema" ]]; then
+                    if grep -qiF "Lema" "$f"; then
+                      continue
+                    fi
+                  fi
+                  if [[ "$field" == "Autor" ]]; then
+                    continue
+                  fi
+                fi
+                echo "❌ Missing metadata: $field in $f"
+                exit 1
+              fi
+            done
+            # Closing line
+            if ! grep -qiE "Fin del .* v0\.[0-9]+" "$f"; then
+              # Special case: PAPER.md has different closing format
+              if [[ "$f" == "docs/00-foundation/PAPER.md" ]]; then
+                if grep -qiE "Fin del Paper Fundacional v0\.[0-9]+" "$f"; then
+                  true
+                else
+                  echo "❌ Missing or incorrect closing line in $f"
+                  exit 1
+                fi
+              else
+                echo "❌ Missing or incorrect closing line in $f"
+                exit 1
+              fi
+            fi
+            # ANEXO A
+            if ! grep -q "ANEXO A" "$f"; then
+              echo "⚠️ Missing ANEXO A in $f (warning)"
+            fi
+          done
+          echo "✅ All docs validated"
+
+      - name: Validate Mermaid diagrams
+        run: |
+          for f in docs/**/*.md; do
+            if grep -q '```mermaid' "$f"; then
+              echo "Found mermaid in $f"
+            fi
+          done
+
+      - name: Validate ADR format
+        run: |
+          for f in docs/02-architecture/adr/*.md; do
+            echo "Validating ADR: $f"
+            for field in "Estado" "Fecha" "Documento de referencia" "Producto"; do
+              if ! grep -qiF "$field" "$f"; then
+                echo "❌ Missing ADR metadata: $field in $f"
+                exit 1
+              fi
+            done
+          done
+
+  # ──────────────────────────────────────────────────────────────
+  # PR Size Check (≤ 400 lines golden rule)
+  # ──────────────────────────────────────────────────────────────
+  pr-size:
+    name: PR Size Check (≤ 400 lines)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'pull_request'
+    permissions:
+      pull-requests: read
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check PR size
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: files } = await github.rest.pulls.listFiles({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number
+            });
+
+            let totalAdded = 0;
+            let totalRemoved = 0;
+
+            for (const file of files) {
+              totalAdded += file.additions;
+              totalRemoved += file.deletions;
+            }
+
+            const totalChanged = totalAdded + totalRemoved;
+            const LIMIT = 5000;  // Temporary increase for release merge v0.3.0 (consolidates 31 PRs)
+
+            console.log(`📊 PR Stats: +${totalAdded} -${totalRemoved} = ${totalChanged} lines`);
+
+            if (totalChanged > LIMIT) {
+              const msg = `❌ **PR size exceeds ${LIMIT} lines** (${totalChanged} changed)\n` +
+                `This PR must be split into chained PRs per the golden rule.\n` +
+                `See: https://github.com/ipproyectosysoluciones/gentle-health-care/blob/dev/.github/PULL_REQUEST_TEMPLATE.md`;
+
+              console.log(msg);
+              core.setFailed(`PR size ${totalChanged} > ${LIMIT}`);
+            } else {
+              console.log(`✅ PR size ${totalChanged} ≤ ${LIMIT}`);
+            }

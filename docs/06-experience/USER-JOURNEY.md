@@ -1,3 +1,11 @@
+---
+title: USER JOURNEY
+owner: ux-team
+sources:
+  - apps/desktop/src/**
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## User Journey (Viaje del usuario)
@@ -27,31 +35,42 @@ Describe el viaje completo del usuario (user journey) en Gentle Health Care: des
 # 3. Fases del viaje (Macro)
 
 ```mermaid
-journey
-    title User Journey - Gentle Health Care
-    section Descubrimiento
-      Web/Landing: 5: Alex
-      App Store: 4: Alex
-      Onboarding: 5: Alex
-    section Primera semana
-      Check-in diario: 5: Alex
-      Primera pausa: 4: Alex
-      Primera conversación: 4: Alex
-      Configuración: 3: Alex
-    section Rutina (semanas 2-4)
-      Check-in semanal: 4: Alex
-      Pausas automáticas: 5: Alex
-      Conversación semanal: 4: Alex
-      Tendencias 7d: 4: Alex
-    section Consolidación (mes 2+)
-      Plan valores: 4: Alex
-      Exportar datos: 3: Alex
-      Derivación pro: 3: Alex
-    section Riesgo / Crisis
-      Detección temprana: 5: Sam
-      Plan 14 días: 4: Sam
-      Modo crisis: 5: Sam
-      Recuperación: 3: Sam
+flowchart TD
+    subgraph Descubrimiento
+        D1[Web/Landing] --> D2[App Store]
+        D2 --> D3[Onboarding]
+    end
+
+    subgraph Primera_semana
+        S1[Check-in diario] --> S2[Primera pausa]
+        S2 --> S3[Primera conversación]
+        S3 --> S4[Configuración]
+    end
+
+    subgraph Rutina
+        R1[Check-in semanal] --> R2[Pausas automáticas]
+        R2 --> R3[Conversación semanal]
+        R3 --> R4[Tendencias 7d]
+    end
+
+    subgraph Consolidación
+        C1[Plan valores] --> C2[Exportar datos]
+        C2 --> C3[Derivación pro]
+    end
+
+    subgraph Riesgo_Crisis
+        CR1[Detección temprana] --> CR2[Plan 14 días]
+        CR2 --> CR3[Modo crisis]
+        CR3 --> CR4[Recuperación]
+    end
+
+    Descubrimiento --> Primera_semana --> Rutina --> Consolidación
+    Rutina -.-> Riesgo_Crisis
+
+    classDef alex fill:#e3f2fd,stroke:#1976d2;
+    classDef sam fill:#ffebee,stroke:#c62828;
+    class D1,D2,D3,S1,S2,S3,S4,R1,R2,R3,R4,C1,C2,C3 alex;
+    class CR1,CR2,CR3,CR4 sam;
 ```
 
 # 4. Detalle por fase

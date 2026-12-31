@@ -1,3 +1,12 @@
+---
+title: RAG KNOWLEDGE POLICY
+owner: knowledge-team
+sources:
+  - packages/core/src/services/burnout-prevention-service.ts
+  - apps/desktop/src/CompanionChat.tsx
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## RAG Knowledge Policy (Política de conocimiento RAG)

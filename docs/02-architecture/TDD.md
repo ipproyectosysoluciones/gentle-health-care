@@ -1,3 +1,12 @@
+---
+title: TDD
+owner: architecture-team
+sources:
+  - packages/core/src/**/*.test.ts
+  - apps/desktop/src/**/*.test.tsx
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Technical Design Document (TDD)

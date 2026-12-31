@@ -1,3 +1,12 @@
+---
+title: BACKUP RECOVERY
+owner: ops-team
+sources:
+  - apps/desktop/src/SettingsPrivacy.tsx
+  - packages/core/src/services/user-service.ts
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Backup and Recovery (Respaldo y recuperación)

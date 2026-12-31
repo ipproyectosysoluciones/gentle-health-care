@@ -1,0 +1,28 @@
+{
+	"compilerOptions": {
+		"target": "ES2022",
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+		"noImplicitReturns": true,
+		"noFallthroughCasesInSwitch": true,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+		"noEmit": true,
+		"baseUrl": ".",
+		"paths": {
+			"@ghc/core/*": ["src/*"],
+			"@ghc/types": ["src/types"],
+			"@ghc/domain": ["src/domain"],
+			"@ghc/repositories": ["src/repositories"],
+			"@ghc/events": ["src/events"],
+			"@ghc/services": ["src/services"],
+			"@ghc/adapters": ["src/adapters"]
+		}
+	},
+	"include": ["src/**/*"],
+	"exclude": ["node_modules", "dist"]
+}

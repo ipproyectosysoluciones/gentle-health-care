@@ -1,3 +1,13 @@
+---
+title: Integration Design
+owner: architecture-team
+sources:
+  - apps/desktop/src/**
+  - packages/core/src/services/**
+verified: 2df65ed
+status: current
+---
+
 # GENTLE HEALTH CARE
 
 ## Integration Design (Diseño de integración)

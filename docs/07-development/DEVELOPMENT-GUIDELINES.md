@@ -1,3 +1,13 @@
+---
+title: DEVELOPMENT GUIDELINES
+owner: dev-team
+sources:
+  - package.json
+  - biome.json
+  - tsconfig.base.json
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Development Guidelines (Guías de desarrollo)

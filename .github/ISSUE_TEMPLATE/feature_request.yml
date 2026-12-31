@@ -1,0 +1,128 @@
+name: Feature Request
+description: Propose a new feature with user story, acceptance criteria, and risk assessment
+title: "[FEAT] "
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a feature. We follow **Organic Driven Development (ODD)**:
+        - Small, understood, low-risk changes run inline (no issue needed)
+        - Larger work gets a feature document with verbatim specs before implementation
+        - Risk tier (1–6) determines review depth and verification
+
+        **Risk tiers (PRD §13):**
+        1. Data / irreversible effects
+        2. Security (auth, permissions, secrets, guards)
+        3. Contracts others consume (public API, CLI, config formats)
+        4. Concurrency
+        5. Delivery / environment (installers, CI, deploy, deps)
+        6. No test would catch a regression
+
+  - type: textarea
+    id: user_story
+    attributes:
+      label: User story
+      description: As a [persona], I want to [action], so that [benefit].
+      placeholder: |
+        As a senior backend developer,
+        I want to set a "no meetings after 17:00" boundary,
+        so that my cognitive load decreases and I can do deep work in the evening.
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria (Given/When/Then)
+      description: One criterion per line. Must be testable.
+      placeholder: |
+        Given I have configured "No meetings after 17:00" in Bienestar Laboral
+        When a calendar event is created after 17:00
+        Then I receive a notification "This conflicts with your boundary"
+        And the event is not auto-accepted
+
+        Given quiet hours are 22:00–08:00
+        When a check-in push is scheduled at 06:00
+        Then the push is delayed until 08:00
+      render: markdown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk_tier
+    attributes:
+      label: Highest risk tier (1–6)
+      description: Select the highest tier this feature touches. "Unclear" counts as high until a bounded look resolves it.
+      options:
+        - "1 — Data/irreversible effects (migrations, format changes, writing without validation)"
+        - "2 — Security (auth, permissions, credentials, secrets, guards)"
+        - "3 — Contracts others consume (public API, CLI flags, config formats, exports)"
+        - "4 — Concurrency"
+        - "5 — Delivery/environment (installers, CI, deploy, dependencies)"
+        - "6 — No test would catch a regression"
+        - "Unclear — Needs bounded investigation first"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: risk_items
+    attributes:
+      label: Specific risk items (check all that apply)
+      options:
+        - label: Migration or schema change (data loss risk)
+        - label: New permission, auth flow, or secret handling
+        - label: Changes public API, CLI, config format, or exported types
+        - label: Introduces concurrent access to shared state
+        - label: Changes installer, CI pipeline, deploy process, or runtime deps
+        - label: Behavior has no existing test coverage and no runnable deterministic test exists
+        - label: None of the above (low risk)
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope & boundaries
+      description: What is IN and OUT of scope. Reference Paper/PRD sections.
+      placeholder: |
+        **In scope:**
+        - Settings UI for boundary rules (time-based, category-based)
+        - Scheduler integration to validate calendar events
+        - Push notification on conflict
+
+        **Out of scope:**
+        - Calendar sync (Google/Outlook) — post-MVP
+        - Auto-decline events — requires user consent per event
+        - Team/org-level boundaries — single local profile only (ADR-003)
+
+        **Refs:** PRD §11 (Bienestar Laboral), ADR-003 (Perfil único local)
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What else was considered and why rejected?
+      placeholder: |
+        1. **Auto-decline via CalDAV** — Rejected: requires calendar write permission, violates local-first
+        2. **Global "focus mode" toggle** — Rejected: too coarse, doesn't express per-user boundaries
+        3. **Manual checklist in reflexión** — Rejected: no proactive protection, relies on memory
+      render: markdown
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I read the Paper Fundacional and PRD to ensure alignment
+          required: true
+        - label: This is not a duplicate of an existing issue or feature
+          required: true
+        - label: If risk tier ≥ 3, I understand an independent verifier will be required
+          required: true
+        - label: If unclear risk, I accept a bounded investigation may be needed first
+          required: true

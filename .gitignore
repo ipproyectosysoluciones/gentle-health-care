@@ -1,0 +1,91 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+*.app
+*.dmg
+*.msi
+*.exe
+*.AppImage
+*.deb
+*.rpm
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/
+**/*.rs.bk
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Test artifacts
+test-results/
+playwright-report/
+.axe/
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+bun-debug.log*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+postgresql/data/
+
+# Ollama models
+ollama/models/
+
+# Engram
+engram/data/
+
+# Backups
+backups/
+*.ghcbackup
+*.ghckey
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# TypeScript
+*.tsbuildinfo
+
+# Turbo
+.turbo/
+
+# Biome
+.biome/
+
+# Gitleaks
+.gitleaks.toml.bak
+
+# Worktrees (created by git worktree add)
+../ghc-*/

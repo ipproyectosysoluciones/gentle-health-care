@@ -1,3 +1,12 @@
+---
+title: DATA ARCHITECTURE
+owner: architecture-team
+sources:
+  - packages/core/src/repositories/**
+  - packages/core/src/services/**
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Data Architecture (Arquitectura de datos)

@@ -1,3 +1,14 @@
+---
+title: Paper Fundacional
+owner: product-team
+sources:
+  - packages/core/src/**
+  - apps/desktop/src/**
+  - apps/cli/src/**
+verified: 2df65ed
+status: current
+---
+
 # GENTLE HEALTH CARE
 
 ## Paper Fundacional

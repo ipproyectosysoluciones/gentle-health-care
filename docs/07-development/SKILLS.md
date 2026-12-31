@@ -1,3 +1,11 @@
+---
+title: SKILLS
+owner: dev-team
+sources:
+  - .gentle-shell/agent/**
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Skills (SKILLS)

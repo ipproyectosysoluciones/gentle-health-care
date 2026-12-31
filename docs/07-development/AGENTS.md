@@ -1,3 +1,12 @@
+---
+title: AGENTS
+owner: dev-team
+sources:
+  - packages/core/**
+  - apps/desktop/**
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Agents (AGENTS)

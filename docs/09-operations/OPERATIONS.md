@@ -1,3 +1,12 @@
+---
+title: OPERATIONS
+owner: ops-team
+sources:
+  - apps/desktop/**
+  - apps/cli/**
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Operations (Operaciones)
@@ -47,20 +56,24 @@ Define el modelo operativo de Gentle Health Care: distribución, actualización,
 # 3. Ciclo de Release
 
 ```mermaid
-gantt
-    title Release Cycle (4 semanas)
-    dateFormat  YYYY-MM-DD
-    
-    section Sprint N
-    Development          :active, dev, 2025-01-06, 14d
-    Code Freeze          :freeze, after dev, 2d
-    RC Build             :rc, after freeze, 1d
-    Staging Testing      :staging, after rc, 2d
-    Beta Release         :beta, after staging, 1d
-    Beta Period          :betap, after beta, 7d
-    Hotfixes (si aplica) :hotfix, after betap, 3d
-    Stable Release       :stable, after betap, 1d
-    Post-release Monitor :monitor, after stable, 7d
+flowchart TD
+    subgraph Sprint_N
+        Dev[Development] --> Freeze[Code Freeze]
+        Freeze --> RC[RC Build]
+        RC --> Staging[Staging Testing]
+        Staging --> Beta[Beta Release]
+        Beta --> BetaPeriod[Beta Period]
+        BetaPeriod --> Hotfix{Hotfixes?}
+        Hotfix -->|Sí| HotfixBranch[Hotfix Branch]
+        HotfixBranch --> Stable[Stable Release]
+        Hotfix -->|No| Stable
+        Stable --> Monitor[Post-release Monitor]
+    end
+
+    classDef release fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    class Stable release;
+    classDef decision fill:#fff3e0,stroke:#ef6c00;
+    class Hotfix decision;
 ```
 
 ## 3.1. Criterios de promoción RC → Beta

@@ -1,0 +1,104 @@
+name: Documentation
+description: Request or track documentation changes with traceability to Paper/PRD
+title: "[DOCS] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Documentation changes follow the **Paper/PRD format contract**:
+        - `# GENTLE HEALTH CARE` title
+        - `## Document Title` subtitle
+        - Metadata block: Versión, Estado, Documento de referencia, Producto, Lema, Autor
+        - Numbered Spanish sections with English acronyms
+        - Tables, Mermaid diagrams where applicable
+        - Closing: `---\n\n**Fin del [Title] v0.2 — Borrador para revisión.**`
+        - ANEXO A with traceable references to Paper/PRD sections
+
+  - type: dropdown
+    id: doc_area
+    attributes:
+      label: Documentation area
+      options:
+        - 00-foundation (Paper Fundacional)
+        - 01-product (PRD)
+        - 02-architecture (SAD, TDD, DB Design, API Spec, ADRs)
+        - 03-security (Privacy, Retention, AI Safety, Clinical Safety)
+        - 04-psychology (Burnout Prevention, Psychological Content)
+        - 05-knowledge (RAG Knowledge Policy)
+        - 06-experience (UX/UI, Design System, Conversation, User Journey)
+        - 07-development (Dev Guidelines, Agents, Skills)
+        - 08-testing (Test Strategy, Test Plan, Security Testing)
+        - 09-operations (Installation, Backup/Recovery, Operations, User Manual)
+        - README / CONTRIBUTING / General
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Type of change
+      options:
+        - New document (create from scratch)
+        - Major rewrite (restructure + new content)
+        - Content update (facts, references, sections)
+        - Format/structure fix (tables, diagrams, metadata)
+        - Traceability update (Paper/PRD refs)
+        - Translation / localization (ES/EN)
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope & specific changes
+      description: What exactly needs to change. Reference specific sections, tables, diagrams.
+      placeholder: |
+        Update BURNOUT-PREVENTION.md §3 (Detección temprana):
+        - Add PHQ-2/GAD-2 screeners alongside WHO-5
+        - Reference Mayo Clinic 8-question screen
+        - Update Table 3.1 with new thresholds
+        - Add Mermaid flowchart for detection → escalation
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: traceability
+    attributes:
+      label: Traceability to Paper/PRD
+      description: Exact section numbers from Paper Fundacional v0.2 and PRD v0.2 this change implements or updates.
+      placeholder: |
+        Paper Fundacional v0.2:
+        - Sección 7.2 (Detección temprana)
+        - Sección 11.3 (Screeners validados)
+
+        PRD v0.2:
+        - RF-018 (Screening burnout semanal)
+        - RF-019 (Plan acción 14 días)
+        - RNF-008 (Evidencia clínica)
+      render: markdown
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Follows Paper/PRD format contract exactly
+          required: true
+        - label: All sections numbered in Spanish with English acronyms
+          required: true
+        - label: Metadata block complete (Versión, Estado, Doc ref, Producto, Lema, Autor)
+          required: true
+        - label: Mermaid diagrams render correctly (if added)
+          required: true
+        - label: Tables use markdown pipes, aligned headers
+          required: true
+        - label: ANEXO A references Paper/PRD by section number
+          required: true
+        - label: Closing line matches: `**Fin del [Title] v0.2 — Borrador para revisión.**`
+          required: true
+        - label: Version bumped in metadata (patch/minor/major)
+          required: true

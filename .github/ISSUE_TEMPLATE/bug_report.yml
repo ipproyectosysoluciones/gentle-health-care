@@ -1,0 +1,129 @@
+name: Bug Report
+description: Report a bug with reproduction steps, logs, and severity
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please fill every section so we can triage quickly.
+        **Severity guide:**
+        - **P0** — Crash, data loss, security breach, safety bypass
+        - **P1** — Core feature broken, accessibility regression, performance regression
+        - **P2** — UX degradation, minor bug, cosmetic issue
+        - **P3** — Polish, nice-to-have
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Exact version from Settings → About or `gentle-health-care --version`
+      placeholder: "0.2.0 (stable/beta/nightly)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Release channel
+      options:
+        - stable
+        - beta
+        - nightly
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 10
+        - Windows 11
+        - macOS 12 (Monterey)
+        - macOS 13 (Ventura)
+        - macOS 14 (Sonoma)
+        - Ubuntu 22.04
+        - Ubuntu 24.04
+        - Fedora 39/40
+        - Arch Linux
+        - Other Linux (specify in description)
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps, minimal reproduction. Include what you clicked, typed, or waited for.
+      placeholder: |
+        1. Open app
+        2. Go to Settings → Notifications
+        3. Toggle "Check-in matutino" OFF
+        4. Close and reopen app
+        5. Observe: toggle is ON again
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen?
+      placeholder: Toggle stays OFF after restart
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happens instead?
+      placeholder: Toggle reverts to ON
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Export from Settings → Diagnostics → "Export diagnostics.json" and paste relevant lines here. Redact any PII.
+      placeholder: |
+        {
+          "timestamp": "2025-01-15T10:30:00.000Z",
+          "level": "error",
+          "component": "settings",
+          "message": "Failed to persist preferences",
+          "error": "SQLITE_CONSTRAINT: UNIQUE constraint failed"
+        }
+      render: json
+    validations:
+      required: false
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity (P0–P3)
+      description: See guide at top
+      options:
+        - P0 (Critical: crash/data loss/security/safety)
+        - P1 (High: core feature broken/a11y/perf)
+        - P2 (Medium: UX degradation/minor bug)
+        - P3 (Low: polish/nice-to-have)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and found no duplicate
+          required: true
+        - label: I can reproduce this on the latest stable/beta/nightly
+          required: true
+        - label: Logs exported from Settings → Diagnostics (no PII)
+          required: false
+        - label: This is a regression (worked in previous version)
+          required: false

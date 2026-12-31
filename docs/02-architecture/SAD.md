@@ -1,3 +1,13 @@
+---
+title: Software Architecture Document (SAD)
+owner: architecture-team
+sources:
+  - packages/core/src/**
+  - apps/desktop/src/**
+verified: 2df65ed
+status: current
+---
+
 # GENTLE HEALTH CARE
 
 ## Software Architecture Document (SAD)
@@ -42,7 +52,7 @@ Gentle Health Care se integra con:
 - Gentle Dot: entorno de ejecución y acceso al asistente.
 - Gentle Shell: infraestructura conversacional.
 - Engram: memoria contextual autorizada.
-- PostgreSQL: almacenamiento protegido de información sensible.
+- engram-psychology (sidecar clínico): almacenamiento protegido y cifrado de información sensible (BadgerDB + índices HNSW/BM25).
 - Gentle AI: distribución, instalación y configuración.
 - Knowledge RAG: contenido científico y psicoeducativo.
 
@@ -55,7 +65,7 @@ Gentle Health Care se integra con:
 | Emotional Services | Gestión de registros y funciones emocionales |
 | Safety Engine | Evaluación de señales y aplicación de protocolos |
 | Knowledge/RAG | Consulta de contenido autorizado |
-| PostgreSQL | Datos sensibles y registros personales |
+| engram-psychology (sidecar) | Datos clínicos sensibles y registros personales (BadgerDB cifrado) |
 | Engram | Preferencias y recuerdos no clínicos autorizados |
 | Gentle Dot | Punto inicial de interacción e integración |
 | Gentle Shell | Infraestructura conversacional |
@@ -66,8 +76,8 @@ Gentle Health Care se integra con:
 | Módulo | Responsabilidad | Almacenamiento |
 |---|---|---|
 | Perfil y preferencias (GH-F01) | Configuración, consentimiento, privacidad | Configuración local / Engram |
-| Emotional Check-in (GH-F02) | Registro voluntario del estado emocional | PostgreSQL |
-| Stress Monitor (GH-F03) | Seguimiento voluntario del estrés | PostgreSQL |
+| Emotional Check-in (GH-F02) | Registro voluntario del estado emocional | engram-psychology |
+| Stress Monitor (GH-F03) | Seguimiento voluntario del estrés | engram-psychology |
 | Active Breaks (GH-F04) | Pausas y descansos | Configuración local |
 | Healthy Work (GH-F05) | Hábitos laborales saludables | Contenido educativo / Engram |
 | Emotional Companion (GH-F06) | Conversación de acompañamiento | Política de retención |
@@ -75,9 +85,9 @@ Gentle Health Care se integra con:
 | Creative Reflection (GH-F08) | Reflexión y organización | Notas personales |
 | Burnout Prevention (GH-F09) | Educación y prevención | RAG |
 | Voice Companion (GH-F10) | Interacción opcional por voz | Local |
-| Personal Insights (GH-F11) | Tendencias personales | PostgreSQL |
+| Personal Insights (GH-F11) | Tendencias personales | engram-psychology |
 | Safety Protocol (GH-F12) | Respuestas ante riesgo | Motor de seguridad |
-| Data Management (GH-F13) | Control de datos | PostgreSQL / Engram / archivos |
+| Data Management (GH-F13) | Control de datos | engram-psychology / Engram / archivos |
 | Notifications (GH-F14) | Recordatorios configurables | Configuración local |
 
 # 5. Arquitectura de datos
@@ -85,7 +95,7 @@ Gentle Health Care se integra con:
 El sistema contempla dos dominios de almacenamiento:
 
 - Memoria contextual: Engram, para preferencias y recuerdos no clínicos autorizados.
-- Información sensible: PostgreSQL, para registros emocionales, estrés, consentimientos, protocolos, retenciones y actividades.
+- Información sensible: sidecar engram-psychology (BadgerDB cifrado AES-256-GCM + índices HNSW/BM25), para registros emocionales, estrés, consentimientos, protocolos, retenciones y actividades.
 
 La separación responde al principio de minimización y al control de retención.
 
@@ -111,7 +121,7 @@ Las decisiones adoptadas se registran como ADR en `docs/02-architecture/adr/`:
 
 - La lógica del producto debe ser independiente del asistente anfitrión.
 - Las interfaces del ecosistema deben validarse antes de usarse.
-- El acceso a PostgreSQL debe limitarse a los servicios autorizados.
+- El acceso al sidecar engram-psychology debe limitarse a los servicios autorizados (bind `127.0.0.1`).
 - La capa RAG no debe incorporar fuentes sin licencia comprobada.
 - Los módulos de seguridad no deben depender exclusivamente de la recuperación documental.
 - No se requiere administración multiusuario dentro de una instalación.
@@ -124,4 +134,4 @@ Las decisiones adoptadas se registran como ADR en `docs/02-architecture/adr/`:
 
 ---
 
-**Fin del Software Architecture Document v0.2 — Borrador para revisión.**
+**Fin del Software Architecture Document v0.3.**

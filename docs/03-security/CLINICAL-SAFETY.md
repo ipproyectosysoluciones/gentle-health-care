@@ -1,3 +1,12 @@
+---
+title: CLINICAL SAFETY
+owner: security-team
+sources:
+  - packages/core/src/services/burnout-prevention-service.ts
+  - apps/desktop/src/BurnoutSafety.tsx.bak
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Clinical Safety Policy (Política de seguridad clínica)

@@ -1,3 +1,13 @@
+---
+title: PSYCHOLOGICAL CONTENT
+owner: psychology-team
+sources:
+  - packages/core/src/services/impostor-exercise-service.ts
+  - packages/core/src/services/check-in-service.ts
+  - apps/desktop/src/CheckInModal.tsx
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Psychological Content (Contenido psicológico)

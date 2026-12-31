@@ -1,9 +1,20 @@
+---
+title: Product Requirements Document (PRD)
+owner: product-team
+sources:
+  - packages/core/src/**
+  - apps/desktop/src/**
+  - apps/cli/src/**
+verified: 2df65ed
+status: current
+---
+
 # GENTLE HEALTH CARE
 ## Product Requirements Document (PRD)
 
-**Versión:** 0.2  
-**Estado:** Borrador funcional para revisión  
-**Documento de referencia:** Paper Fundacional v0.2  
+**Versión:** 0.3  
+**Estado:** Alineado con la arquitectura v0.3 implementada  
+**Documento de referencia:** GENTLE_HEALTH_CARE v0.3  
 **Producto:** Gentle Health Care  
 **Lema:** The human side of technology.  
 **Autor:** IP Proyectos y Soluciones | Bladimir Gerson Parra Bermudez
@@ -16,7 +27,7 @@ Este PRD define los requisitos funcionales y no funcionales de Gentle Health Car
 
 El documento establece qué debe hacer el producto, cómo debe comportarse, cuáles son sus límites, qué condiciones debe cumplir para considerarse aceptable y qué aspectos requieren validación antes de su implementación.
 
-Este PRD deriva del Paper Fundacional v0.2 y no sustituye sus principios científicos, psicológicos, éticos y de privacidad.
+Este PRD deriva del Paper Fundacional y del documento GENTLE_HEALTH_CARE v0.3, y no sustituye sus principios científicos, psicológicos, éticos y de privacidad.
 
 # 2. Descripción del producto
 
@@ -434,7 +445,7 @@ Requisitos:
 - RF-103: Separar información sensible de recuerdos no clínicos.
 - RF-104: Permitir respaldos protegidos.
 - RF-105: Aplicar políticas de retención y eliminación.
-- RF-116: Ejecutar la eliminación del perfil único y sus datos asociados en PostgreSQL, Engram, archivos locales y respaldos, de acuerdo con la política de retención y los requisitos legales aplicables.
+- RF-116: Ejecutar la eliminación del perfil único y sus datos asociados en los almacenes locales (aplicación y sidecar), Engram, archivos locales y respaldos, de acuerdo con la política de retención y los requisitos legales aplicables.
 
 **Criterios de aceptación:**
 
@@ -504,7 +515,7 @@ Cuando una conversación técnica derive en frustración o estrés, podrá atend
 |---|---|---|
 | Preferencias | Idioma, horarios, notificaciones | Configuración local |
 | Datos personales | Perfil e identificador | Almacenamiento local protegido |
-| Datos emocionales | Check-ins, estrés, notas | PostgreSQL protegido |
+| Datos emocionales | Check-ins, estrés, notas | Almacén local cifrado |
 | Conversaciones | Mensajes de acompañamiento | Política específica de retención |
 | Memoria no clínica | Preferencias autorizadas | Engram |
 | Datos de voz | Audio temporal | Procesamiento local preferente |
@@ -578,12 +589,14 @@ Los valores cuantitativos de rendimiento, consumo de memoria y tiempos de respue
 
 | Componente | Responsabilidad |
 |---|---|
-| Gentle Health Care Core | Reglas de negocio y coordinación de módulos |
-| User Interface | Interacción con el usuario |
+| Gentle Health Care Core (@ghc/core) | Reglas de negocio y coordinación de módulos |
+| Aplicación de escritorio (Tauri v2 + React) | Interacción con el usuario |
+| CLI companion | Comandos de consulta y mantenimiento |
 | Emotional Services | Gestión de registros y funciones emocionales |
 | Safety Engine | Evaluación de señales y aplicación de protocolos |
-| Knowledge/RAG | Consulta de contenido autorizado |
-| PostgreSQL | Datos sensibles y registros personales |
+| Sidecar engram-psychology | Base de conocimiento clínica: búsqueda híbrida local (HNSW + BM25 + RRF), detección de patrones de burnout y ejercicios; expuesta por REST y MCP |
+| Almacenamiento local cifrado | SQLite+SQLCipher (aplicación y CLI) y BadgerDB cifrado con AES-256-GCM (sidecar) |
+| Integración MCP | Acceso controlado a la base de conocimiento desde agentes; los datos del usuario son exclusivos del dispositivo |
 | Engram | Preferencias y recuerdos no clínicos autorizados |
 | Gentle Dot | Punto inicial de interacción e integración |
 | Gentle Shell | Infraestructura conversacional, según interfaces verificadas |
@@ -595,19 +608,20 @@ Los valores cuantitativos de rendimiento, consumo de memoria y tiempos de respue
 - La integración con Gentle Dot no debe ser un requisito para ejecutar las funciones locales esenciales.
 - Las interfaces de Gentle Shell, Engram y Gentle AI deben validarse con documentación y pruebas de sus versiones objetivo.
 - No se deben asumir funciones internas que no estén documentadas.
-- El acceso a PostgreSQL debe limitarse a los servicios autorizados.
-- La capa RAG no debe incorporar fuentes sin licencia o derechos de uso comprobados.
+- Las funciones esenciales deben operar sin dependencias externas: el sidecar es un proceso local y las capacidades de red son opcionales.
+- El acceso a los almacenes locales (SQLite+SQLCipher y BadgerDB del sidecar) debe limitarse a los servicios autorizados.
+- La base de conocimiento local no debe incorporar fuentes sin licencia o derechos de uso comprobados.
 - Los módulos de seguridad no deben depender exclusivamente de la recuperación documental.
 - La aplicación debe operar con una única identidad local por instalación.
 - No se requiere una capa de administración de usuarios, selección de perfiles ni aislamiento entre varios perfiles locales.
-- Los registros de PostgreSQL y los recuerdos autorizados de Engram deben pertenecer al mismo perfil local.
+- Los registros de la aplicación, los del sidecar y los recuerdos autorizados de Engram deben pertenecer al mismo perfil local.
 - La eliminación del perfil debe contemplar los datos distribuidos entre los distintos componentes de almacenamiento.
 
 ## 9.3. Modelo de identidad local
 
 El perfil único debe funcionar como referencia de identidad para los módulos de la aplicación.
 
-```mermaid id="profilemodel"
+```mermaid
 flowchart TD
     A[Instalación Gentle Health Care] --> B[Perfil local único]
     B --> C[Preferencias]
@@ -615,7 +629,7 @@ flowchart TD
     B --> E[Registros emocionales]
     B --> F[Conversaciones]
     B --> G[Configuración de bienestar]
-    E --> H[PostgreSQL protegido]
+    E --> H[Almacén local cifrado]
     F --> H
     C --> I[Configuración local]
     D --> I
@@ -624,11 +638,13 @@ flowchart TD
 
 Este modelo no exige que todos los datos residan en una sola base de datos. Establece que los diferentes almacenes pertenecen a una única identidad local.
 
-# 10. Requisitos de RAG y conocimiento
+# 10. Requisitos de conocimiento (base local)
 
 ## 10.1. Objetivo
 
 Proporcionar información educativa y psicológica basada en fuentes confiables, con trazabilidad documental.
+
+La base de conocimiento reside localmente en el sidecar engram-psychology: corpus curado de ejercicios y fichas psicoeducativas con licencia verificada, recuperación local mediante búsqueda híbrida (HNSW + BM25 + RRF sobre embeddings multilingual-e5-base) y sin servicios de búsqueda externos.
 
 ## 10.2. Requisitos
 
@@ -641,7 +657,7 @@ Proporcionar información educativa y psicológica basada en fuentes confiables,
 - RK-007: Diferenciar información científica de material divulgativo.
 - RK-008: Permitir retirar documentos obsoletos.
 - RK-009: Mantener referencias para las respuestas basadas en conocimiento.
-- RK-010: Evitar que el RAG produzca diagnósticos o recomendaciones médicas.
+- RK-010: Evitar que la recuperación de conocimiento produzca diagnósticos o recomendaciones médicas.
 
 ## 10.3. Categorías iniciales
 
@@ -727,7 +743,7 @@ flowchart TD
     C -->|No| D[No almacenar]
     C -->|Sí| E[Asociar al perfil local único]
     E --> F[Clasificar información]
-    F --> G[Almacenar en PostgreSQL protegido]
+    F --> G[Almacenar en almacén local cifrado]
     G --> H[Aplicar política de retención]
     H --> I[Permitir consulta, exportación o eliminación]
 ```
@@ -739,7 +755,7 @@ flowchart TD
     A[Solicitud de eliminación] --> B[Confirmar identidad y solicitud]
     B --> C[Informar alcance de eliminación]
     C --> D[Confirmación del usuario]
-    D --> E[Eliminar datos en PostgreSQL]
+    D --> E[Eliminar datos en los almacenes locales]
     E --> F[Eliminar recuerdos autorizados en Engram]
     F --> G[Eliminar archivos locales asociados]
     G --> H[Aplicar política de respaldos]
@@ -793,7 +809,7 @@ El producto podrá considerarse apto para una primera versión cuando:
 5. La aplicación funcione localmente sin depender de servicios externos para sus funciones esenciales.
 6. El asistente respete los límites de actuación.
 7. El protocolo de seguridad haya sido revisado y aprobado.
-8. Los contenidos RAG tengan procedencia y licencias documentadas.
+8. Los contenidos de la base de conocimiento tengan procedencia y licencias documentadas.
 9. Las notificaciones sean configurables.
 10. La interacción por texto esté disponible sin necesidad de voz.
 11. Las pruebas de privacidad y seguridad sean satisfactorias.
@@ -812,7 +828,7 @@ Indicadores propuestos:
 - Porcentaje de operaciones sensibles protegidas correctamente.
 - Porcentaje de solicitudes de eliminación completadas correctamente.
 - Tasa de cumplimiento de los protocolos de seguridad en pruebas.
-- Porcentaje de contenidos RAG con trazabilidad y licencia documentada.
+- Porcentaje de contenidos de la base de conocimiento con trazabilidad y licencia documentada.
 - Incidencias de privacidad detectadas.
 - Valoración voluntaria de utilidad por parte de usuarios.
 - Tasa de errores funcionales.
@@ -830,7 +846,7 @@ No se utilizarán como indicadores de éxito la cantidad de conversaciones, el t
 | F2 | Acompañamiento | Conversación y reflexión personal |
 | F3 | Prevención | Pausas, hábitos saludables y burnout |
 | F4 | Seguridad | Protocolos de riesgo y pruebas especializadas |
-| F5 | Conocimiento | RAG con fuentes verificadas |
+| F5 | Conocimiento | Base local con fuentes verificadas |
 | F6 | Voz | STT/TTS local opcional |
 | F7 | Integración | Integración con Gentle Dot y distribución mediante Gentle AI |
 
@@ -844,7 +860,7 @@ Antes de cerrar el diseño técnico se deben verificar:
 2. Capacidades de integración de Gentle Shell 4.7.0.
 3. Contratos y mecanismos de persistencia de Engram 3.7.0.
 4. Capacidades de distribución de Gentle AI 4.4.0.
-5. Compatibilidad de PostgreSQL con el entorno local objetivo.
+5. Compatibilidad del sidecar y los almacenes locales (SQLite+SQLCipher, BadgerDB) con el entorno objetivo.
 6. Estrategia de autenticación y protección de datos locales.
 7. Modelos de lenguaje que puedan ejecutarse localmente.
 8. Opciones locales de STT y TTS.
@@ -852,6 +868,8 @@ Antes de cerrar el diseño técnico se deben verificar:
 10. Compatibilidad con los sistemas operativos objetivo.
 11. Mecanismo de identificación y protección del perfil único.
 12. Procedimiento de respaldo, restauración y eliminación integral.
+
+Nota (v0.3): varias de estas decisiones se resolvieron durante la implementación: arquitectura de sidecars especializados sin dependencias externas, embeddings multilingual-e5-base, LLM opcional y enchufable, y almacenamiento local cifrado (SQLite+SQLCipher y BadgerDB con AES-256-GCM).
 
 No se deben cerrar decisiones de implementación hasta comprobar las interfaces reales de las versiones indicadas.
 
@@ -897,4 +915,4 @@ Su propósito es ofrecer un espacio privado para escuchar, reflexionar, reconoce
 
 ---
 
-**Fin del PRD v0.2 — Borrador para revisión.**
+**Fin del PRD v0.3 — Alineado con la arquitectura v0.3 implementada.**

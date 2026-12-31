@@ -1,3 +1,11 @@
+---
+title: Arquitectura Local First
+owner: architecture-team
+sources:
+  - docs/02-architecture/adr/ADR-001-arquitectura-local-first.md
+verified: 2df65ed
+status: current
+---
 # ADR-001: Arquitectura local-first
 
 **Estado:** Aprobado

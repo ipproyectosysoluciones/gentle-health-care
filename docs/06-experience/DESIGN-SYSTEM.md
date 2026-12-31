@@ -1,3 +1,12 @@
+---
+title: DESIGN SYSTEM
+owner: ux-team
+sources:
+  - apps/desktop/src/icons.tsx
+  - apps/desktop/src/BurnoutPrevention.tsx
+verified: 2df65ed
+status: current
+---
 # GENTLE HEALTH CARE
 
 ## Design System (Sistema de diseño)
