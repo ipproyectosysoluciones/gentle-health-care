@@ -456,45 +456,45 @@ async fn psychology_get_exercise(tipo: String, user_id: String, contexto: String
 
 ## Plan de Implementación (Fases)
 
-> **Estado de implementación (2026-12):** la **Fase 1 está completada**. El sidecar `engram-psychology` está implementado en Go —embedder ONNX multilingual-e5-base (int8 local / fp32 VPS), índices HNSW + BM25 con fusión RRF, BadgerDB cifrado AES-256-GCM (clave híbrida keyfile-0600 / Argon2id), API REST en `:7438` y servidor MCP stdio con 6 herramientas clínicas— sobre 4 modelos de dominio (RegistroEmocional, EjercicioPsicologico, PatronBurnout, ConocimientoPsicoeducativo). Entregado en 12 slices revisables (PRs #282–#293, milestone *v0.3 Fase 1*). Las Fases 2–4 permanecen planeadas.
+> **Estado de implementación (2026-12-29):** la **Fase 1 está completada y mergeada** (PR #329, commits 61e5507 + a30d594). El sidecar `engram-psychology` está implementado en Go —embedder ONNX multilingual-e5-base (int8 local / fp32 VPS), índices HNSW + BM25 con fusión RRF, BadgerDB cifrado AES-256-GCM (clave híbrida keyfile-0600 / Argon2id), API REST en `:7438` y servidor MCP stdio con 6 herramientas clínicas— sobre 4 modelos de dominio (RegistroEmocional, EjercicioPsicologico, PatronBurnout, ConocimientoPsicoeducativo). Entregado en 12 slices revisables (PRs #282–#293, milestone *v0.3 Fase 1). **Fase 3: Integración Tauri + Frontend** está activa (milestone #6). Las Fases 2 y 4 están planeadas pero pending.
 
-### Fase 1: Sidecar `engram-psychology` Core (Semanas 1-3)
+### Fase 1: Sidecar `engram-psychology` Core (Semanas 1-3) — **COMPLETADO**
 
-| Semana | Entregable |
-|--------|------------|
-| 1 | **ONNX Embedder**: `LocalEmbedder` con multilingual-e5-base (ONNX Runtime), batch inference, normalización L2 |
-| 2 | **HNSW Index**: Wrapper sobre `github.com/coder/hnsw` (Insert, Search, Export/Import) |
-| 2 | **BM25 Index**: `bleve` o `tantivy` para búsqueda léxica |
-| 3 | **Hybrid Search**: RRF fusion, API `/search`, `/embed`, `/upsert`, `/similar` |
-| 3 | **Models**: `RegistroEmocional`, `EjercicioPsicologico`, `PatronBurnout`, `ConocimientoPsicoeducativo` |
-| 3 | **MCP Server**: 6 herramientas (upsert, search, similar, detect_patterns, get_exercise, complete_exercise) |
+| Semana | Entregable | Estado |
+|--------|------------|--------|
+| 1 | **ONNX Embedder**: `LocalEmbedder` con multilingual-e5-base (ONNX Runtime), batch inference, normalización L2 | ✅ Completado |
+| 2 | **HNSW Index**: Wrapper sobre `github.com/coder/hnsw` (Insert, Search, Export/Import) | ✅ Completado |
+| 2 | **BM25 Index**: `bleve` o `tantivy` para búsqueda léxica | ✅ Completado |
+| 3 | **Hybrid Search**: RRF fusión, API `/search`, `/embed`, `/upsert`, `/similar` | ✅ Completado |
+| 3 | **Models**: `RegistroEmocional`, `EjercicioPsicologico`, `PatronBurnout`, `ConocimientoPsicoeducativo` | ✅ Completado |
+| 3 | **MCP Server**: 6 herramientas (upsert, search, similar, detect_patterns, get_exercise, complete_exercise) | ✅ Completado |
 
-### Fase 2: Knowledge Base Inicial + Validación Clínica (Semanas 4-5)
+### Fase 2: Knowledge Base Inicial + Validación Clínica (Semanas 4-5) — **PENDING**
 
-| Semana | Entregable |
-|--------|------------|
-| 4 | **Seed data**: 50+ ejercicios validados (reframing, evidence_log, strengths, growth), 30+ fichas psicoeducativas |
-| 4 | **Prompts personalizados**: Inyección de contexto usuario en prompts de ejercicios |
-| 5 | **Tests clínicos**: Validación de similitud semántica (casos conocidos → resultados esperados) |
-| 5 | **Detección patrones**: `/patterns` analiza ventana 14/30 días → `PatronBurnout` |
+| Semana | Entregable | Estado |
+|--------|------------|--------|
+| 4 | **Seed data**: 50+ ejercicios validados (reframing, evidence_log, strengths, growth), 30+ fichas psicoeducativas | ⏳ Pending |
+| 4 | **Prompts personalizados**: Inyección de contexto usuario en prompts de ejercicios | ⏳ Pending |
+| 5 | **Tests clínicos**: Validación de similitud semántica (casos conocidos → resultados esperados) | ⏳ Pending |
+| 5 | **Detección patrones**: `/patterns` analiza ventana 14/30 días → `PatronBurnout` | ⏳ Pending |
 
-### Fase 3: Integración Tauri + Frontend (Semanas 6-7)
+### Fase 3: Integración Tauri + Frontend (Semanas 6-7) — **ACTIVO (milestone #6)**
 
-| Semana | Entregable |
-|--------|------------|
-| 6 | **Sidecar manager**: Spawn/health-check `engram-psychology` binary en Tauri |
-| 6 | **Comandos Tauri**: `psychology_search`, `psychology_upsert`, `psychology_get_exercise`, `psychology_complete` |
-| 7 | **Frontend**: Chat Companion usa MCP `engram-psychology`, Dashboard muestra `BurnoutRiskGauge` desde sidecar |
-| 7 | **E2E tests**: Flujo completo usuario → registro → búsqueda → ejercicio → patrón |
+| Semana | Entregable | Estado |
+|--------|------------|--------|
+| 6 | **Sidecar manager**: Spawn/health-check `engram-psychology` binary en Tauri — T1 implementado y mergeado a `dev` | ✅ T1 mergeado (PR #329) |
+| 6 | **Comandos Tauri**: `psychology_search`, `psychology_upsert`, `psychology_get_exercise`, `psychology_complete` + `psychology_patterns`, `psychology_checkin` — 2 PRs secuenciales: (a) **endpoints Go code-ready** en worktree v03 (2 nuevos endpoints `/get_exercise` y `/complete_exercise` registrados, `go vet` pasa), (b) commands Rust en principal — `T2-bloqueado-por-binary` (binary rebuild requiere librería del sistema) | ⏳ T2-binary-pending |
+| 7 | **Frontend**: Companion y Dashboard (`BurnoutRiskGauge`) consumen datos del sidecar vía comandos | ⏳ Pending T2-binary |
+| 7 | **E2E tests**: Flujo completo usuario → registro → búsqueda → ejercicio → patrón | ⏳ Pending T2-binary+T3 |
 
 ### Fase 4: Ecosistema + Polish (Semana 8+)
 
-| Semana | Entregable |
-|--------|------------|
-| 8 | **gentle-dot integration**: Proxy RPC a sidecar psychology |
-| 8 | **gentle-shell-gpui widgets**: `EmotionalTimeline`, `ExerciseLibrary`, `KnowledgeBrowser` |
-| 9 | **Documentación**: ADRs, API docs, guía clínica para profesionales |
-| 9 | **Release**: v0.3.0 con sidecar versionado (`engram-psychology v0.3.0`) |
+| Semana | Entregable | Estado |
+|--------|------------|--------|
+| 8 | **gentle-dot integration**: Proxy RPC a sidecar psychology | ⏳ Pending |
+| 8 | **gentle-shell-gpui widgets**: `EmotionalTimeline`, `ExerciseLibrary`, `KnowledgeBrowser` | ⏳ Pending |
+| 9 | **Documentación**: ADRs, API docs, guía clínica para profesionales | ⏳ Pending |
+| 9 | **Release**: v0.3.0 con sidecar versionado (`engram-psychology v0.3.0`) | ⏳ Pending |
 
 ---
 
