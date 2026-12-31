@@ -252,4 +252,45 @@ describe("CheckInService", () => {
 			if (findResult.ok) expect(findResult.value).toBeNull();
 		});
 	});
+	describe("getLatestByUserId", () => {
+		it("returns latest check-in for user", async () => {
+			const checkIn1Result = await service.create({
+				userId: "user-1",
+				emotionalState: "good",
+				energyLevel: 7,
+				stressLevel: 3,
+			});
+			expect(checkIn1Result.ok).toBe(true);
+			if (!checkIn1Result.ok) throw new Error("Expected success");
+			const checkIn1 = checkIn1Result.value;
+
+			const checkIn2Result = await service.create({
+				userId: "user-1",
+				emotionalState: "low",
+				energyLevel: 3,
+				stressLevel: 8,
+			});
+			expect(checkIn2Result.ok).toBe(true);
+			if (!checkIn2Result.ok) throw new Error("Expected success");
+			const checkIn2 = checkIn2Result.value;
+
+			const latestResult = await service.getLatestByUserId("user-1");
+			expect(latestResult.ok).toBe(true);
+			if (!latestResult.ok) throw new Error("Expected success");
+			const latest = latestResult.value;
+
+			// The mock sorts by createdAt; both creates may share the same
+			// millisecond, so the expected latest is the max by createdAt.
+			const expected =
+				checkIn1.createdAt.getTime() >= checkIn2.createdAt.getTime()
+					? checkIn1
+					: checkIn2;
+			expect(latest?.id).toBe(expected.id);
+		});
+		it("returns null for user with no check-ins", async () => {
+			const result = await service.getLatestByUserId("user-nonexistent");
+			expect(result.ok).toBe(true);
+			if (result.ok) expect(result.value).toBeNull();
+		});
+	});
 });
