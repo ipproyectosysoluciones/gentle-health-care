@@ -42,6 +42,11 @@ const ReflectionsPage = lazy(() =>
 		default: m.ReflectionsPage,
 	})),
 );
+const KnowledgeBrowser = lazy(() =>
+	import("./pages/KnowledgeBrowser").then((m) => ({
+		default: m.KnowledgeBrowser,
+	})),
+);
 const ExerciseLibrary = lazy(() =>
 	import("./pages/ExerciseLibrary").then((m) => ({
 		default: m.ExerciseLibrary,
@@ -73,6 +78,11 @@ function Sidebar() {
 					label="Acompañamiento"
 				/>
 				<NavItem to="/burnout" icon={<ShieldIcon />} label="Burnout" />
+				<NavItem
+					to="/knowledge"
+					icon={<LightbulbIcon />}
+					label="Conocimiento"
+				/>
 				<NavItem
 					to="/exercise-library"
 					icon={<BookIcon />}
@@ -269,6 +279,21 @@ const BookIcon = () => (
 		<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
 	</svg>
 );
+const LightbulbIcon = () => (
+	<svg
+		width="20"
+		height="20"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth="2"
+		aria-hidden="true"
+	>
+		<path d="M9 18h6" />
+		<path d="M10 22h4" />
+		<path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z" />
+	</svg>
+);
 const SettingsIcon = () => (
 	<svg
 		width="20"
@@ -321,6 +346,7 @@ function AppRoutes() {
 			<Route path="/tracking" element={<StressMonitorPage />} />
 			<Route path="/breaks" element={<BreaksPage />} />
 			<Route path="/burnout" element={<BurnoutPage />} />
+			<Route path="/knowledge" element={<KnowledgeBrowser />} />
 			<Route path="/exercise-library" element={<ExerciseLibrary />} />
 			<Route path="/timeline" element={<EmotionalTimeline />} />
 			<Route path="/companion" element={<CompanionPage />} />
