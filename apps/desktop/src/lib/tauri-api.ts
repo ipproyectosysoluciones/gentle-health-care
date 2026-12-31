@@ -229,6 +229,56 @@ export interface SystemHealthResponse {
 	overall: string;
 }
 
+// ============================================
+// Psychology (engram-psychology sidecar, RPC contract #330)
+// Parity with docs/02-architecture/PSYCHOLOGY-RPC-CONTRACT.md and the
+// psychology_* Tauri commands in src-tauri/src/psychology.rs.
+// ============================================
+
+export interface PsychologySearchResponse {
+	result: string;
+	count: number;
+}
+
+export interface PsychologyUpsertRecord {
+	id: string;
+	text: string;
+	kind: string;
+}
+
+export interface PsychologyUpsertResponse {
+	tok: boolean;
+	id: string;
+}
+
+export interface PsychologyGetExerciseResponse {
+	result: string;
+	count: number;
+}
+
+export interface PsychologyCompleteExerciseResponse {
+	tok: boolean;
+	id: string;
+}
+
+export interface PsychologyPatternsResponse {
+	result: string;
+}
+
+export interface PsychologyCheckinInput {
+	perfil_id: string;
+	estado_emocional: string;
+	nivel_estres: number;
+	nivel_energia: number;
+	categorias_emocionales?: string[];
+	comentario?: string;
+}
+
+export interface PsychologyCheckinResponse {
+	ok: boolean;
+	id: string;
+}
+
 export interface AppInfoResponse {
 	name: string;
 	version: string;
@@ -449,6 +499,50 @@ export async function assessBurnoutRisk(
 	perfil_id: string,
 ): Promise<BurnoutRiskResponse> {
 	return invoke("assess_burnout_risk", { perfil_id });
+}
+
+// Psychology sidecar (engram-psychology :7438, RPC contract #330)
+export async function psychologySearch(
+	query: string,
+	k?: number,
+): Promise<PsychologySearchResponse> {
+	return invoke("psychology_search", { query, k });
+}
+
+export async function psychologyUpsert(
+	record: PsychologyUpsertRecord,
+): Promise<PsychologyUpsertResponse> {
+	return invoke("psychology_upsert", {
+		id: record.id,
+		text: record.text,
+		kind: record.kind,
+	});
+}
+
+export async function psychologyGetExercise(
+	query: string,
+	k?: number,
+): Promise<PsychologyGetExerciseResponse> {
+	return invoke("psychology_get_exercise", { query, k });
+}
+
+export async function psychologyComplete(
+	id: string,
+	response?: string,
+): Promise<PsychologyCompleteExerciseResponse> {
+	return invoke("psychology_complete", { id, response });
+}
+
+export async function psychologyPatterns(
+	windowDays?: number,
+): Promise<PsychologyPatternsResponse> {
+	return invoke("psychology_patterns", { window_days: windowDays });
+}
+
+export async function psychologyCheckin(
+	input: PsychologyCheckinInput,
+): Promise<PsychologyCheckinResponse> {
+	return invoke("psychology_checkin", { input });
 }
 
 // Sidecar
