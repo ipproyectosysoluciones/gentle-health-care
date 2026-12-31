@@ -189,7 +189,7 @@ jobs:
             }
 
             const totalChanged = totalAdded + totalRemoved;
-            const LIMIT = 2000;  // Temporary increase for foundational CI infrastructure PR
+            const LIMIT = 5000;  // Temporary increase for release merge v0.3.0 (consolidates 31 PRs)
 
             console.log(`📊 PR Stats: +${totalAdded} -${totalRemoved} = ${totalChanged} lines`);
 
