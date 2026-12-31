@@ -106,6 +106,9 @@ pub fn run() {
             psychology::psychology_search,
             psychology::psychology_upsert,
             psychology::psychology_get_exercise,
+            psychology::psychology_complete,
+            psychology::psychology_patterns,
+            psychology::psychology_checkin,
             // Health/Info
             commands::health::get_app_info,
             commands::health::get_system_health,
