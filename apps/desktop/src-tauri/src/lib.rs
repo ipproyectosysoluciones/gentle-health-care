@@ -9,6 +9,7 @@ mod sidecars;
 mod commands;
 mod database;
 mod error;
+mod psychology;
 
 use crate::error::AppError;
 use crate::sidecars::{SidecarManager, SidecarConfig};
@@ -101,6 +102,10 @@ pub fn run() {
             commands::reflection::get_reflection,
             // Core service commands (BurnoutPrevention)
             commands::burnout::assess_burnout_risk,
+            // Psychology sidecar commands (RPC contract, issue #330)
+            psychology::psychology_search,
+            psychology::psychology_upsert,
+            psychology::psychology_get_exercise,
             // Health/Info
             commands::health::get_app_info,
             commands::health::get_system_health,
