@@ -1,9 +1,21 @@
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useAppContext } from "../context/AppContext";
+import { usePsychology } from "../hooks/usePsychology";
+
+const CANNED_RESPONSES = [
+	"Entiendo cómo te sientes. ¿Quieres hablar más sobre lo que te preocupa?",
+	"Gracias por compartir eso conmigo. A veces solo necesitamos que alguien nos escuche.",
+	"¿Has probado hacer una pausa corta? A veces 5 minutos de respiración ayudan mucho.",
+	"Recuerda que no estás solo en esto. Estoy aquí para acompañarte.",
+	"¿Te gustaría hacer un ejercicio de respiración guiada de 3 minutos?",
+];
 
 export function CompanionPage() {
 	const { user } = useAppContext();
+	// Sidecar clínico opcional (#330): si está caído, search devuelve null y
+	// el chat degrada a las respuestas locales sin romperse.
+	const { search: psychologySearch } = usePsychology();
 	const [messages, setMessages] = useState<
 		Array<{ role: "user" | "assistant"; content: string; timestamp: Date }>
 	>([]);
@@ -28,22 +40,24 @@ export function CompanionPage() {
 		setInput("");
 		setLoading(true);
 
-		setTimeout(() => {
-			const responses = [
-				"Entiendo cómo te sientes. ¿Quieres hablar más sobre lo que te preocupa?",
-				"Gracias por compartir eso conmigo. A veces solo necesitamos que alguien nos escuche.",
-				"¿Has probado hacer una pausa corta? A veces 5 minutos de respiración ayudan mucho.",
-				"Recuerda que no estás solo en esto. Estoy aquí para acompañarte.",
-				"¿Te gustaría hacer un ejercicio de respiración guiada de 3 minutos?",
-			];
-			const randomResponse =
-				responses[Math.floor(Math.random() * responses.length)] ?? "Entendido.";
-			setMessages((prev) => [
-				...prev,
-				{ role: "assistant", content: randomResponse, timestamp: new Date() },
-			]);
-			setLoading(false);
-		}, 1000);
+		const sidecarResult = await psychologySearch(userMessage, 1);
+		const sidecarContent = sidecarResult?.result.trim();
+		const content = sidecarContent
+			? `Encontré contenido clínico relacionado (${sidecarContent}). ¿Quieres que lo exploremos juntos?`
+			: (CANNED_RESPONSES[
+					Math.floor(Math.random() * CANNED_RESPONSES.length)
+				] ?? "Entendido.");
+
+		setTimeout(
+			() => {
+				setMessages((prev) => [
+					...prev,
+					{ role: "assistant", content, timestamp: new Date() },
+				]);
+				setLoading(false);
+			},
+			sidecarResult ? 300 : 1000,
+		);
 	};
 
 	const handleQuickReply = (text: string) => {
