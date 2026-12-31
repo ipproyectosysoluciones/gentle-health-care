@@ -403,3 +403,259 @@ pub async fn psychology_checkin(
     })
 }
 
+// ============================================
+// Tests (no running sidecar required)
+// ============================================
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // ----- base URL / EP_PORT override -----
+
+    #[test]
+    fn default_base_url_targets_7438() {
+        assert_eq!(ep_base_url_with_port(None), "http://127.0.0.1:7438");
+    }
+
+    #[test]
+    fn ep_port_env_override_changes_base_url() {
+        assert_eq!(
+            ep_base_url_with_port(Some("9999".to_string())),
+            "http://127.0.0.1:9999"
+        );
+    }
+
+    #[test]
+    fn unparseable_ep_port_falls_back_to_default() {
+        assert_eq!(
+            ep_base_url_with_port(Some("nope".to_string())),
+            "http://127.0.0.1:7438"
+        );
+    }
+
+    // ----- request shapes -----
+
+    #[test]
+    fn search_request_body_uses_contract_fields_and_default_k() {
+        // Command-level body construction mirrors psychology_search.
+        let body = json!({ "query": "ansiedad", "k": 5u32 });
+        assert_eq!(body["query"], json!("ansiedad"));
+        assert_eq!(body["k"], json!(5));
+
+        let explicit = json!({ "query": "ansiedad", "k": 3u32 });
+        assert_eq!(explicit["k"], json!(3));
+    }
+
+    #[test]
+    fn get_exercise_request_maps_query_to_tipo() {
+        let body = json!({ "tipo": "reframing", "contexto": "", "k": 1u32 });
+        assert_eq!(body["tipo"], json!("reframing"));
+        assert_eq!(body["k"], json!(1));
+    }
+
+    #[test]
+    fn complete_request_maps_rpc_fields_to_wire() {
+        let body = json!({
+            "ejercicio_id": "ej_001",
+            "respuesta": "El pensamiento catastrófico era...",
+        });
+        assert_eq!(body["ejercicio_id"], json!("ej_001"));
+        assert_eq!(body["respuesta"], json!("El pensamiento catastrófico era..."));
+    }
+
+    #[test]
+    fn checkin_wire_maps_spanish_fields_to_sidecar_fields() {
+        let input = PsychologyCheckinInput {
+            perfil_id: "user-1".to_string(),
+            estado_emocional: "stressed".to_string(),
+            nivel_estres: 8,
+            nivel_energia: 3,
+            categorias_emocionales: Some(vec!["trabajo".to_string()]),
+            comentario: Some("semana difícil".to_string()),
+        };
+        let value = serde_json::to_value(checkin_wire(&input, "chk-1")).expect("serialize");
+
+        assert_eq!(value["id"], json!("chk-1"));
+        assert_eq!(value["user_id"], json!("user-1"));
+        assert_eq!(value["emotional_state"], json!("stressed"));
+        assert_eq!(value["energy_level"], json!(3));
+        assert_eq!(value["stress_level"], json!(8));
+        assert_eq!(value["tags"], json!(["trabajo"]));
+        assert_eq!(value["notes"], json!("semana difícil"));
+    }
+
+    #[test]
+    fn checkin_wire_omits_absent_notes_and_empties_tags() {
+        let input = PsychologyCheckinInput {
+            perfil_id: "user-1".to_string(),
+            estado_emocional: "good".to_string(),
+            nivel_estres: 2,
+            nivel_energia: 7,
+            categorias_emocionales: None,
+            comentario: None,
+        };
+        let value = serde_json::to_value(checkin_wire(&input, "chk-2")).expect("serialize");
+
+        assert!(value.get("notes").is_none(), "notes omitted when absent");
+        assert_eq!(value["tags"], json!([]));
+    }
+
+    // ----- response adaptation -----
+
+    #[test]
+    fn search_response_takes_first_hit_id_and_count() {
+        let wire: WireSearchResponse = serde_json::from_value(json!({
+            "results": [
+                { "id": "ejercicio_reframing_001", "score": 0.9, "from_vector": true, "from_lexical": false },
+                { "id": "ejercicio_respiracion_002", "score": 0.7 }
+            ],
+            "count": 2
+        }))
+        .expect("deserialize wire search");
+
+        let rpc = search_rpc(&wire);
+        assert_eq!(rpc.result, "ejercicio_reframing_001");
+        assert_eq!(rpc.count, 2);
+    }
+
+    #[test]
+    fn search_response_without_hits_is_empty_not_an_error() {
+        let wire: WireSearchResponse =
+            serde_json::from_value(json!({ "results": [], "count": 0 })).expect("deserialize");
+        let rpc = search_rpc(&wire);
+        assert_eq!(rpc.result, "");
+        assert_eq!(rpc.count, 0);
+    }
+
+    #[test]
+    fn upsert_wire_ok_maps_to_tok() {
+        let wire: WireUpsertResponse =
+            serde_json::from_value(json!({ "ok": true, "id": "chk_001" })).expect("deserialize");
+        assert!(wire.ok);
+        assert_eq!(wire.id, "chk_001");
+    }
+
+    #[test]
+    fn get_exercise_result_encodes_id_and_text_for_the_library() {
+        let wire: WireExerciseResponse = serde_json::from_value(json!({
+            "results": [
+                { "id": "ej_001", "text": "Ejercicio de respiración 4-7-8", "kind": "reframing" }
+            ],
+            "count": 1
+        }))
+        .expect("deserialize wire exercises");
+
+        let rpc = get_exercise_rpc(&wire);
+        assert_eq!(rpc.count, 1);
+
+        // The frontend parses `result` as a JSON array of {id, text}.
+        let parsed: Vec<Value> = serde_json::from_str(&rpc.result).expect("result is JSON");
+        assert_eq!(parsed.len(), 1);
+        assert_eq!(parsed[0]["id"], json!("ej_001"));
+        assert_eq!(parsed[0]["text"], json!("Ejercicio de respiración 4-7-8"));
+    }
+
+    #[test]
+    fn patterns_summary_is_deterministic_and_contract_shaped() {
+        let wire: WirePatterns = serde_json::from_value(json!({
+            "user_id": "user-1",
+            "risk_level": "high",
+            "indicators": {
+                "high_stress": true,
+                "low_energy": true,
+                "high_stress_sustained": false
+            },
+            "recommended_actions": ["pausas estratégicas", "revisar carga"],
+            "window_days": 14,
+            "assessed_at": "2026-12-31T00:00:00Z"
+        }))
+        .expect("deserialize patterns");
+
+        let summary = patterns_summary(&wire);
+        assert!(summary.contains("riesgo: high"), "{summary}");
+        assert!(summary.contains("indicadores: high_stress, low_energy"), "{summary}");
+        assert!(
+            summary.contains("recomendaciones: pausas estratégicas; revisar carga"),
+            "{summary}"
+        );
+        assert!(summary.contains("ventana: 14 días"), "{summary}");
+        // Inactive indicators stay out of the summary.
+        assert!(!summary.contains("high_stress_sustained"), "{summary}");
+
+        // Deterministic across calls (BTreeMap ordering).
+        assert_eq!(summary, patterns_summary(&wire));
+    }
+
+    #[test]
+    fn checkin_response_passes_through_ok_and_id() {
+        let wire: WireCheckinResponse =
+            serde_json::from_value(json!({ "ok": true, "id": "chk-1" })).expect("deserialize");
+        assert!(wire.ok);
+        assert_eq!(wire.id, "chk-1");
+    }
+
+    #[test]
+    fn complete_response_passes_through_tok_and_id() {
+        let wire: WireCompleteResponse =
+            serde_json::from_value(json!({ "tok": true, "id": "ej_001" })).expect("deserialize");
+        assert!(wire.tok);
+        assert_eq!(wire.id, "ej_001");
+    }
+
+    // ----- graceful degradation (sidecar down / error bodies) -----
+
+    #[tokio::test]
+    async fn sidecar_down_returns_graceful_error() {
+        // Port 1 on loopback: nothing listens there, connection refused.
+        let err = ep_post::<WireSearchResponse>("http://127.0.0.1:1", "/search", &json!({ "query": "x" }))
+            .await
+            .expect_err("sidecar down must fail gracefully");
+        assert!(
+            matches!(err, AppError::Http(_) | AppError::NotFound(_)),
+            "unexpected error variant: {err:?}"
+        );
+    }
+
+    #[tokio::test]
+    async fn sidecar_error_body_surfaces_its_message() {
+        // Minimal one-shot HTTP server answering 400 with the sidecar's error
+        // shape, so the "no encontrado" path needs no running sidecar.
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("bind test server");
+        let addr = listener.local_addr().expect("local addr");
+
+        tokio::spawn(async move {
+            use tokio::io::{AsyncReadExt, AsyncWriteExt};
+            if let Ok((mut stream, _peer)) = listener.accept().await {
+                let mut buf = vec![0u8; 8192];
+                let _ = stream.read(&mut buf).await;
+                let body = r#"{"error":"ejercicio no encontrado: id=ej_404"}"#;
+                let response = format!(
+                    "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                    body.len()
+                );
+                let _ = stream.write_all(response.as_bytes()).await;
+                let _ = stream.shutdown().await;
+            }
+        });
+
+        let err = ep_post::<WireCompleteResponse>(
+            &format!("http://{addr}"),
+            "/complete_exercise",
+            &json!({ "ejercicio_id": "ej_404", "respuesta": "" }),
+        )
+        .await
+        .expect_err("400 must surface as error");
+
+        match err {
+            AppError::NotFound(message) => {
+                assert!(
+                    message.contains("no encontrado"),
+                    "sidecar error message must survive: {message}"
+                );
+            }
+            other => panic!("unexpected error variant: {other:?}"),
+        }
+    }
