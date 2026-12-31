@@ -353,3 +353,131 @@ interface PatternsInput {
 
 ---
 
+## 3. Ejemplos de Solicitud y Respuesta
+
+### Ejemplo 1: Registrar Check-in Emocional
+
+**Solicitud (cURL):**
+```bash
+curl -X POST http://localhost:7438/checkin \
+  -H "Content-Type: application/json" \
+  -d '{
+    "perfil_id": "user_abc123",
+    "estado_emocional": "estresado",
+    "nivel_estres": 7,
+    "nivel_energia": 3,
+    "categorias_emocionales": ["trabajo", "familia"],
+    "comentario": "Mucha presión por los plazos"
+  }'
+```
+
+**Respuesta:**
+```json
+{
+  "ok": true,
+  "id": "chk_20261230_001",
+  "timestamp": "2026-12-30T10:30:00Z"
+}
+```
+
+### Ejemplo 2: Buscar Ejercicios de Respiración
+
+**Solicitud (fetch API):**
+```javascript
+const response = await fetch('http://localhost:7438/get_exercise', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ query: 'respiracion', k: 1 })
+});
+
+const data = await response.json();
+console.log(data.result); // "Ejercicio de respiración 4-7-8..."
+console.log(data.count);  // 1
+```
+
+### Ejemplo 3: Detectar Patrones de Burnout
+
+**Solicitud (async/await):**
+```javascript
+const result = await invoke("psychology_patterns", { window_days: 30 });
+console.log(result.result);
+// "Patrón: high_stress_sustained detectado en 6/30 días..."
+```
+
+---
+
+## 4. Manejo de Errores
+
+Todos los endpoints siguen un patrón consistente de manejo de errores:
+
+### 4.1 Códigos de Error Comunes
+
+| Código | Significado | Acción Recomendada |
+|---|---|---|
+| `ok: false` | Operación fallida | Revisar mensaje de `error` en la respuesta |
+| `status: "error"` | Sidecar no disponible | Verificar que el sidecar `engram-psychology` esté corriendo |
+| `error: "ID no encontrado"` | Recurso inexistente | Verificar el ID o listar recursos disponibles |
+| `error: "validación fallida"` | Parámetros inválidos | Revisar requisitos de cada endpoint |
+
+### 4.2 Formato de Error Estándar
+
+```json
+{
+  "ok": false,
+  "error": "descripción del error",
+  "sugerencia": "acción recomendada para resolver el problema",
+  "código": "error-code-opcional"
+}
+```
+
+---
+
+## 5. Control de Versiones
+
+### 5.1 Versión de la API
+
+- **Versión actual:** v0.3.0
+- **Archivo de versión:** `docs/02-architecture/API-REFERENCE-PSYCHOLOGY.md`
+- **Cambios de versión mayor/minor/patch:**
+  - **v0.3.0:** Lanzamiento inicial con los 6 endpoints psychology
+  - **v0.3.1:** (Planificado) Agregar validación de parámetros mejorada
+  - **v1.0.0:** (Roadmap) Contrato RPC estable con versionado semántico
+
+### 5.2 Control de Cambios
+
+Todos los cambios en los endpoints psychology deben:
+1. Actualizar este documento `API-REFERENCE-PSYCHOLOGY.md`
+2. Actualizar los tipos TypeScript en `apps/desktop/src/lib/tauri-api.ts`
+3. Mantener compatibilidad hacia atrás con endpoints v0.3.0
+4. Documentar breaking changes en el changelog
+
+### 5.3 Changelog Parcial - Psychology
+
+| Fecha | Cambio | Impacto |
+|---|---|---|
+| 2026-12-29 | Lanzamiento inicial v0.3.0 | Todos los 6 endpoints nuevos |
+| | - /health (verificación) | Bajo |
+| | - /checkin (registro emocional) | Bajo |
+| | - /search (búsqueda vectorial) | Medio |
+| | - /upsert (registro de datos) | Medio |
+| | - /get_exercise (obtener ejercicio) | Medio |
+| | - /complete_exercise (marcar completado) | Medio |
+| | - /patterns (detectar patrones) | Alto - nueva funcionalidad |
+
+---
+
+## Referencias Cruzadas
+
+- `docs/02-architecture/PSYCHOLOGY-RPC-CONTRACT.md` - Contrato RPC formal definiedo
+- `docs/architecture/GENTLE_HEALTH_CARE_v0.3.md` - Arquitectura general, Fase 3-4
+- `apps/desktop/src/lib/tauri-api.ts` - Tipos TypeScript implementados
+- `apps/desktop/src/hooks/usePsychology.ts` - Hooks frontend usando los endpoints
+- `apps/desktop/src/hooks/usePsychologyE2E.ts` - Tests E2E flow psychology
+- `internal/api/server.go` - Endpoints Go implementados para T2
+- `odd/tasks/tauri-sidecar-fase3.md` - Bitácora de desarrollo T1-T5
+
+---
+
+**Propietario:** architecture-team | IP Proyectos y Soluciones  
+**Revisado por:** @lordastaroth (reviewer of record)  
+**Próxima revisión:** Post-release v0.3.0 o ante cambios significativos en endpoints
