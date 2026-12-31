@@ -43,6 +43,8 @@ func New(engine *search.Engine) *Server {
 	s.mux.HandleFunc("POST /similar", s.withEngine(s.handleSimilar))
 	s.mux.HandleFunc("POST /checkin", s.withEngine(s.handleCheckin))
 	s.mux.HandleFunc("POST /patterns", s.withEngine(s.handlePatterns))
+	s.mux.HandleFunc("POST /get_exercise", s.withEngine(s.handleGetExercise))
+	s.mux.HandleFunc("POST /complete_exercise", s.withEngine(s.handleCompleteExercise))
 	return s
 }
 
@@ -122,6 +124,50 @@ func (s *Server) handlePatterns(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, patterns.Detect(checkins, window, now))
+}
+
+// handleGetExercise obtiene un ejercicio psicológico por tipo y contexto
+func (s *Server) handleGetExercise(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		Tipo      string `json:"tipo"`
+		Contexto  string `json:"contexto"`
+		K         int    `json:"k"`
+	}
+	if err := decode(r, &req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	if req.K == 0 {
+		req.K = 1
+	}
+	hits, err := s.engine.GetExercise(req.Tipo, req.Contexto, req.K)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"results": hits, "count": len(hits)})
+}
+
+// handleCompleteExercise marca un ejercicio como completado con la respuesta del usuario
+func (s *Server) handleCompleteExercise(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		EjercicioID string `json:"ejercicio_id"`
+		Respuesta   string `json:"respuesta"`
+	}
+	if err := decode(r, &req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	if req.EjercicioID == "" {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "ejercicio_id es requerido"})
+		return
+	}
+	tok, id, err := s.engine.CompleteExercise(req.EjercicioID, req.Respuesta)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"tok": tok, "id": id})
 }
 
 func (s *Server) handleEmbed(w http.ResponseWriter, r *http.Request) {

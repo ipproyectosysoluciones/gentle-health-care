@@ -30,8 +30,10 @@ type Record struct {
 	ID        string    `json:"id"`
 	Text      string    `json:"text"`
 	Kind      string    `json:"kind"` // registro | ejercicio | fichas | unknown
+	Contexto  string    `json:"contexto,omitempty"`
+	Respuesta string    `json:"respuesta,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
+	ActualizadoEn time.Time `json:"actualizado_en,omitempty"`
 }
 
 // Hit is a fused search result.
@@ -99,7 +101,7 @@ func (e *Engine) Upsert(id, text, kind string) error {
 	defer e.mu.Unlock()
 
 	now := time.Now().UTC()
-	rec := Record{ID: id, Text: text, Kind: kind, CreatedAt: now, UpdatedAt: now}
+	rec := Record{ID: id, Text: text, Kind: kind, CreatedAt: now, ActualizadoEn: now}
 	// en updates, preserva el CreatedAt original del record persistido
 	if prev, err := e.st.Get(id); err == nil {
 		var old Record
@@ -262,6 +264,102 @@ func (e *Engine) CheckinsInRange(start, end time.Time) ([]models.RegistroEmocion
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].CreatedAt.Before(out[j].CreatedAt) })
 	return out, nil
+}
+
+// GetExercise busca ejercicios psicológicos por tipo y contexto opcional.
+// kind: "reframing", "evidence_log", "strengths_inventory", "growth_mindset"
+// contexto: opcional, para filtrar por contexto del usuario
+// k: cantidad de resultados a retornar (default 1)
+func (e *Engine) GetExercise(tipo, contexto string, k int) ([]Record, error) {
+	if k <= 0 {
+		k = 1
+	}
+	var out []Record
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	err := e.st.List(func(id string, value []byte) error {
+		var rec Record
+		if err := json.Unmarshal(value, &rec); err != nil {
+			return nil
+		}
+		if rec.Kind != tipo {
+			return nil
+		}
+		if contexto != "" && rec.Contexto != contexto {
+			return nil
+		}
+		out = append(out, rec)
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("get exercise: %w", err)
+	}
+	// Simple sort by created_at desc, then take top k
+	sort.Slice(out, func(i, j int) bool { return out[i].CreatedAt.After(out[j].CreatedAt) })
+	if len(out) > k {
+		out = out[:k]
+	}
+	return out, nil
+}
+
+// CompleteExercise marca un ejercicio como completado y guarda la respuesta.
+// Retorna (tok, id) donde tok indica éxito y id es el registro actualizado.
+func (e *Engine) CompleteExercise(ejercicioID, respuesta string) (bool, string, error) {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	// Buscar el ejercicio por ID usando List
+	var foundID string
+	err := e.st.List(func(id string, value []byte) error {
+		var rec Record
+		if err := json.Unmarshal(value, &rec); err != nil {
+			return nil
+		}
+		if rec.ID == ejercicioID && rec.Kind == "ejercicio" {
+			foundID = id
+			return nil // stop iteration
+		}
+		return nil
+	})
+	if err != nil {
+		return false, "", fmt.Errorf("error searching exercise: %w", err)
+	}
+	if foundID == "" {
+		return false, "", fmt.Errorf("ejercicio no encontrado: id=%s", ejercicioID)
+	}
+	// Actualizar la respuesta del ejercicio existente
+	var rec Record
+	err = json.Unmarshal([]byte(""), &rec) // dummy to get zero values
+	// Re-read the found record from store using Put with the updated data
+	// We need to get the existing record first - use List to find it, then Put
+	// Actually, we already found it in the List above, but we need to re-fetch or use the found values
+	// Since List returns all matching records, let's do a second pass to get the specific one
+	// For simplicity, we'll use Put with a constructed record
+	// First, let's get the existing record data by reading it back
+	var existing Record
+ readErr := e.st.List(func(id string, value []byte) error {
+	 if id == foundID {
+		 if err := json.Unmarshal(value, &existing); err == nil {
+			 return nil // found it, stop
+		 }
+	 }
+	 return nil
+ })
+	if readErr != nil {
+		return false, "", fmt.Errorf("error re-reading exercise: %w", readErr)
+	}
+	// Update the response
+	existing.Respuesta = respuesta
+	existing.ActualizadoEn = time.Now().UTC()
+	// Guardar usando Put
+	data, marshalErr := json.Marshal(existing)
+	if marshalErr != nil {
+		return false, "", fmt.Errorf("marshal ejercicio: %w", marshalErr)
+	}
+	err = e.st.Put(foundID, data)
+	if err != nil {
+		return false, "", fmt.Errorf("guardar ejercicio completado: %w", err)
+	}
+	return true, foundID, nil
 }
 
 // Embed exposes the embedder for the /embed endpoint (requires embedder).
