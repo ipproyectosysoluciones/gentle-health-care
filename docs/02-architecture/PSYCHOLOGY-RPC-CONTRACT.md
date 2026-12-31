@@ -329,3 +329,6 @@ Adicionalmente, el sidecar expone 6 herramientas mediante MCP stdio para agentes
 **Próxima revisión:** Después de completar F2 (widgets gpui) y F3 (release v0.3.0)  
 **Fecha de creación:** 2026-12-29  
 **Propietario:** architecture-team | IP Proyectos y Soluciones
+---
+
+*Fin del documento PSYCHOLOGY-RPC-CONTRACT v0.3.0*

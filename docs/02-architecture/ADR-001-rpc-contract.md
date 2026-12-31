@@ -91,3 +91,6 @@ Adicionalmente, el sidecar expone las mismas 6 herramientas mediante MCP stdio p
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-29 | Creación inicial del ADR y contrato RPC | architecture-team |
+---
+
+*Fin del documento ADR-001-rpc-contract v0.3.0*
